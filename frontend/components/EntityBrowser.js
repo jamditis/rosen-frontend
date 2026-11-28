@@ -1,11 +1,11 @@
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { html } from '../html.js?v=3.8.84';
+import { html } from '../html.js?v=3.8.85';
 import { Users, Building2, Lightbulb, BookOpen, MapPin, Calendar, Search, ArrowUpDown, ChevronDown, ChevronRight, X, ExternalLink, AlertTriangle, RotateCw } from 'lucide-react';
-import { fetchEntitiesData, getRecordsByEntity, resolveEntityId } from '../services/archiveService.js?v=3.8.84';
-import { getEntityScope } from '../services/queryComposition.js?v=3.8.84';
-import { COLORS, ENTITY_TYPE_CONFIG } from '../constants.js?v=3.8.84';
-import { normalizeForSearch } from '../utils/searchNormalize.js?v=3.8.84';
+import { fetchEntitiesData, getRecordsByEntity, resolveEntityId } from '../services/archiveService.js?v=3.8.85';
+import { getEntityScope } from '../services/queryComposition.js?v=3.8.85';
+import { COLORS, ENTITY_TYPE_CONFIG } from '../constants.js?v=3.8.85';
+import { normalizeForSearch } from '../utils/searchNormalize.js?v=3.8.85';
 
 // Add icons to shared config
 const TYPE_ICONS = {

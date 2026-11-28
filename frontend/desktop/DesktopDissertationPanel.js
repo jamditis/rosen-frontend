@@ -1,6 +1,6 @@
-import { html } from '../html.js?v=3.8.84';
-import DissertationPage from '../components/DissertationPage.js?v=3.8.84';
-import { resolveSitePath } from '../utils/pathResolver.js?v=3.8.84';
+import { html } from '../html.js?v=3.8.85';
+import DissertationPage from '../components/DissertationPage.js?v=3.8.85';
+import { resolveSitePath } from '../utils/pathResolver.js?v=3.8.85';
 
 const DesktopDissertationPanel = ({ onOpenStandard }) => html`
   <div className="desktop-dissertation-panel archive-density--compact">
