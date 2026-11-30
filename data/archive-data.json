@@ -1,7 +1,55 @@
 {
   "version": "1.1.0",
-  "generated": "2026-11-30T18:52:42.673Z",
+  "generated": "2026-11-30T23:45:18.509Z",
   "records": [
+    {
+      "id": "RECORD-01109",
+      "title": "In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why",
+      "author": "Matthew Ricketson",
+      "date": "2026-11-27",
+      "year": "2026",
+      "era": "Platform Transition & Future Models (2021-Present)",
+      "pub": "The Conversation",
+      "url": "https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838",
+      "summary": "Matthew Ricketson reviews Going Digital: The Transformation of the ABC, Margaret Simons’ history of the ABC under Mark Scott from 2006 to 2016. In her account of the ABC’s Black Saturday bushfire coverage, Simons writes that “the people formerly known as the audience were in fear of their lives,” and Ricketson identifies the phrase as Jay Rosen’s description of how new media reframed the relationship between the media and its audience.",
+      "quote": "In this, she was referring to journalism academic Jay Rosen’s description of new media’s reframing of the relationship between the media and its audience.",
+      "categories": [
+        "Audience & Public Engagement",
+        "Technology & Digital Media",
+        "Press & Media Criticism"
+      ],
+      "concepts": [
+        "The People Formerly Known as the Audience",
+        "user-generated content",
+        "public broadcasting",
+        "digital transformation"
+      ],
+      "tags": [
+        "Matthew Ricketson",
+        "The Conversation",
+        "Margaret Simons",
+        "Going Digital",
+        "ABC",
+        "Mark Scott",
+        "Black Saturday",
+        "Book Review",
+        "Jay Rosen",
+        "Australia"
+      ],
+      "verified": true,
+      "needsReview": false,
+      "type": "article",
+      "relatedIds": [
+        "O2250",
+        "P2718",
+        "W1264",
+        "P2713",
+        "C0098",
+        "P0005",
+        "O0474",
+        "P2714"
+      ]
+    },
     {
       "id": "THREAD-00020",
       "title": "George Packer, Big Thinker for the Atlantic, has apologized to American democracy.",
@@ -803543,6 +803591,28 @@
       "prominence": 6,
       "firstMentionRecordId": "RECORD-01108",
       "totalMentions": 1
+    },
+    {
+      "id": "P2718",
+      "type": "Person",
+      "name": "Matthew Ricketson",
+      "normalizedName": "matthew ricketson",
+      "role": "Professor of communication",
+      "affiliation": "Deakin University",
+      "prominence": 6,
+      "firstMentionRecordId": "RECORD-01109",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2250",
+      "type": "Organization",
+      "name": "The Conversation",
+      "normalizedName": "the conversation",
+      "role": "Online publication of academic journalism",
+      "affiliation": "",
+      "prominence": 6,
+      "firstMentionRecordId": "RECORD-01109",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -808785,6 +808855,7 @@
     "Black Americans",
     "Black Friday coverage",
     "Black Lives Matter",
+    "Black Saturday",
     "Black and Brown media",
     "Black community",
     "Black community issues",
@@ -814382,6 +814453,7 @@
     "Go to pressthink...",
     "Goes beyond signaling, although that’s part of it",
     "Goes with the territory",
+    "Going Digital",
     "Going Digital: The People Formerly Known as the Audience",
     "Going Digital: The Transformation of the ABC",
     "Going Direct",
@@ -819984,6 +820056,7 @@
     "In the comments at my site, I was asked why people make such a big deal out of...",
     "In the comments, one of the Times reporters replies",
     "In the coverage of Trump we learned that if the existing code of newsworthiness...",
+    "In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why",
     "In the end, barely $13 of your $100 buys real airtime or digital ads...",
     "In the end, they boiled it down to 10 questions for every candidate",
     "In the heyday of the metro newspaper, you didn't see many investigations of car...",
@@ -823772,6 +823845,7 @@
     "Matthew L. Wald",
     "Matthew Miller",
     "Matthew R. Baise",
+    "Matthew Ricketson",
     "Matthew Sheffield",
     "Matthew Stinson",
     "Matthew Yglesias",
@@ -854487,6 +854561,7 @@
     "mastheads and tweets",
     "material for analysis",
     "mathematical error",
+    "matthew ricketson",
     "maxim",
     "maximize trust",
     "may have some recommendations",
@@ -863182,6 +863257,7 @@
     "the 11 layers of citizen journalism",
     "the big lie",
     "the bro or the row",
+    "the conversation",
     "the hindu",
     "the idea race",
     "the masses",

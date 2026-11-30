@@ -11480,3 +11480,10 @@ RECORD-01108_REL_003,RECORD-01108,W1266,The Vivisectors,Authored By,P2717,Missou
 RECORD-01108_REL_004,RECORD-01108,P2716,Vasudevan Mukunth,Cites,C0004,View from Nowhere,"The review opens with the ‘view from nowhere’, “to use critic Jay Rosen’s turn of phrase”.",0.95,2026-11-08
 RECORD-01108_REL_005,RECORD-01108,P2716,Vasudevan Mukunth,Mentions,P0005,Jay Rosen,The review names Jay Rosen as the critic who coined the phrase.,0.95,2026-11-08
 RECORD-01108_REL_006,RECORD-01108,P2716,Vasudevan Mukunth,Criticizes,C0050,Objectivity,The review argues that striving for objectivity leads only to mistaken ideals.,0.95,2026-11-08
+RECORD-01109_REL_001,RECORD-01109,P2718,Matthew Ricketson,Published In,O2250,The Conversation,The Conversation byline lists Matthew Ricketson as the author of the review.,0.95,2026-11-30
+RECORD-01109_REL_002,RECORD-01109,P2718,Matthew Ricketson,Discusses,W1264,Going Digital: The Transformation of the ABC,The article reviews Going Digital: The Transformation of the ABC by Margaret Simons.,0.95,2026-11-30
+RECORD-01109_REL_003,RECORD-01109,W1264,Going Digital: The Transformation of the ABC,Authored By,P2713,Margaret Simons,Going Digital: The Transformation of the ABC is a new book by journalist Margaret Simons.,0.95,2026-11-30
+RECORD-01109_REL_004,RECORD-01109,P2713,Margaret Simons,Cites,C0098,The people formerly known as the audience,"“The people formerly known as the audience were in fear of their lives,” writes Simons.",0.95,2026-11-30
+RECORD-01109_REL_005,RECORD-01109,P0005,Jay Rosen,Originated By,C0098,The people formerly known as the audience,Ricketson says Simons was referring to journalism academic Jay Rosen’s description of new media’s reframing of the relationship between the media and its audience.,0.95,2026-11-30
+RECORD-01109_REL_006,RECORD-01109,P2718,Matthew Ricketson,Mentions,P0005,Jay Rosen,The review names journalism academic Jay Rosen as the source of the phrase.,0.95,2026-11-30
+RECORD-01109_REL_007,RECORD-01109,P2714,Mark Scott,Affiliated With,O0474,Australian Broadcasting Corporation,The decade to 2016 coincides with Mark Scott’s two terms as ABC managing director.,0.95,2026-11-30

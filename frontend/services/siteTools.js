@@ -9,15 +9,15 @@ import {
   fetchEntitiesData,
   fetchRecordDetails,
   loadSearchIndex,
-} from './archiveService.js?v=3.8.86';
-import { sortRecords, RECORD_SORTS } from '../utils/recordSort.js?v=3.8.86';
+} from './archiveService.js?v=3.8.87';
+import { sortRecords, RECORD_SORTS } from '../utils/recordSort.js?v=3.8.87';
 import {
   buildSearchText,
   matchesParsedSearchText,
   normalizeForSearch,
   parseSearchQuery,
   searchLoadedIndexes,
-} from '../utils/searchNormalize.js?v=3.8.86';
+} from '../utils/searchNormalize.js?v=3.8.87';
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 20;
