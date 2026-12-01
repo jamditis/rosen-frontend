@@ -205,6 +205,8 @@ const ROUTES = [
   { slug: 'about',              url: '/#about' },
   // Hidden extra (#754); the curator cleared it for audit artifacts in #876.
   { slug: 'nowhere',            url: '/#nowhere' },
+  // The typewriter extra turns on only in answer to typed input, so the audit types it.
+  { slug: 'archive-typewriter', url: '/', dismissWelcome: true, typePressthink: true },
   { slug: 'analytics',          url: '/#analytics' },
   { slug: 'analytics-query-results', url: '/#analytics', verifyQueryResults: true },
   { slug: 'record-article',     url: '/?record=RECORD-00802', archiveDetails: 'require', verifyRecordReading: 'article' },
@@ -1444,6 +1446,17 @@ async function auditOne(page, route, viewport, setApplicationNetworkCapture = ()
       await dismissWelcome.click();
       await dismissWelcome.waitFor({ state: 'hidden' });
     }
+  }
+  if (route.typePressthink) {
+    // Type outside any form field, as a reader would, then confirm the treatment.
+    await page.evaluate(() => {
+      if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    });
+    await page.keyboard.type('pressthink');
+    await page.waitForFunction(() => document.body.classList.contains('archive-typewriter-egg'), null, { timeout: 3000 })
+      .catch(() => {
+        throw new Error(`${route.slug}: typing "pressthink" did not turn on the typewriter treatment`);
+      });
   }
   if (route.screenshotResults) {
     await page.locator('.archive-results-toolbar').scrollIntoViewIfNeeded();

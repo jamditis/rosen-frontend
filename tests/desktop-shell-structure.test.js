@@ -73,7 +73,7 @@ describe('desktop route wiring', () => {
     const desktopAuditSlugs = auditSlugs.filter((slug) => (
       slug === 'archive-desktop' || slug.startsWith('desktop-')
     ));
-    assert.equal(auditSlugs.length, 42, 'the preview audit expects 42 routes per viewport');
+    assert.equal(auditSlugs.length, 43, 'the preview audit expects 43 routes per viewport');
     assert.equal(new Set(auditSlugs).size, auditSlugs.length, 'audit route slugs must stay unique');
     assert.equal(desktopAuditSlugs.length, 17, 'the review handoff expects 17 desktop rows per viewport');
     assert.match(audit, /slug: 'start-here',[\s\S]*verifyDesktopEntry: true/,
