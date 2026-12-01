@@ -11475,3 +11475,16 @@ RECORD-00162_REL_014,RECORD-00162,P2719,Rodney Benson,Cites,P2720,Pierre Bourdie
 RECORD-00162_REL_015,RECORD-00162,P2719,Rodney Benson,Cites,P0178,Herbert Gans,"Sociologist Herbert Gans, who wrote the classic newsroom organizational study Deciding What’s News, has said that the American press could do more to promote democracy if it were less concerned with objectivity, and more concerned with presenting multiple viewpoints.",0.95,2026-11-30
 RECORD-00162_REL_016,RECORD-00162,W0032,Deciding What's News,Authored By,P0178,Herbert Gans,"Sociologist Herbert Gans, who wrote the classic newsroom organizational study Deciding What’s News",0.95,2026-11-30
 RECORD-00162_REL_017,RECORD-00162,P2719,Rodney Benson,Criticizes,C0239,Public Sphere,"The French case also shows that Habermas’s notion of the “public sphere”—in which cool, critical reason is supposed to replace emotion—sets up an impossible, perhaps even a negative ideal.",0.95,2026-11-30
+RECORD-00600_REL_001,RECORD-00600,P0005,Jay Rosen,Affiliated With,O0049,NYU,I am retiring from the blog—and from NYU.,0.9,2026-12-01
+RECORD-00600_REL_002,RECORD-00600,P0005,Jay Rosen,Affiliated With,O0033,PressThink,This will be my last post at PressThink.,0.9,2026-12-01
+RECORD-00636_REL_001,RECORD-00636,P0005,Jay Rosen,Discusses,C0777,Climate change,"the limited role that journalism can play in “solving” big public problems like, say, climate change",0.9,2026-12-01
+RECORD-00911_REL_001,RECORD-00911,P0005,Jay Rosen,Originated By,C0042,Citizens agenda,Citizens Agenda is a reporting process developed by New York University journalism professor and media critic Jay Rosen.,0.9,2026-12-01
+RECORD-00911_REL_002,RECORD-00911,P2721,Jon Bauer,Affiliated With,O2252,Cascadia Daily News,Help CDN pin down candidates on issues that matter to you,0.9,2026-12-01
+RECORD-00913_REL_001,RECORD-00913,W0057,The Impossible Press,Authored By,P0005,Jay Rosen,"About Jay Rosen’s 1986 PhD dissertation, “The Impossible Press”",0.9,2026-12-01
+RECORD-00914_REL_001,RECORD-00914,P0005,Jay Rosen,Affiliated With,O1737,Rebooting the News,Authors: Jay Rosen; Dave Winer,0.9,2026-12-01
+RECORD-00914_REL_002,RECORD-00914,P0290,Dave Winer,Affiliated With,O1737,Rebooting the News,Authors: Jay Rosen; Dave Winer,0.9,2026-12-01
+RECORD-00915_REL_001,RECORD-00915,P0005,Jay Rosen,Affiliated With,O2253,Carnegie Council for Ethics in International Affairs,Publisher: Carnegie Council for Ethics in International Affairs,0.9,2026-12-01
+RECORD-00916_REL_001,RECORD-00916,P0005,Jay Rosen,Affiliated With,O0049,NYU,NYU’s Jay Rosen on why news needs subsidies,0.9,2026-12-01
+RECORD-00916_REL_002,RECORD-00916,P2722,Brian Morrissey,Mentions,P0005,Jay Rosen,Host: Brian Morrissey
+Guest: Jay Rosen,0.9,2026-12-01
+RECORD-00917_REL_001,RECORD-00917,P2723,Ben Orner,Affiliated With,O0568,Roanoke Times,Inform Roanoke Times coverage,0.9,2026-12-01

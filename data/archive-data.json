@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T03:41:21.661Z",
+  "generated": "2026-12-01T03:54:56.529Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -2210,7 +2210,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0568",
+        "P2723"
+      ]
     },
     {
       "id": "BSKY-03266",
@@ -3339,7 +3342,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C0042",
+        "P0005",
+        "O2252",
+        "P2721"
+      ]
     },
     {
       "id": "BSKY-03208",
@@ -8916,7 +8924,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "W0057"
+      ]
     },
     {
       "id": "BSKY-00101",
@@ -10382,7 +10393,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0049",
+        "P0005",
+        "O0033"
+      ]
     },
     {
       "id": "BSKY-00153",
@@ -171923,7 +171938,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0049",
+        "P0005",
+        "P2722"
+      ]
     },
     {
       "id": "TWTR-19684",
@@ -681503,7 +681522,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C0777",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-01010",
@@ -686108,7 +686130,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1737",
+        "P0005",
+        "P0290"
+      ]
     },
     {
       "id": "RECORD-00942",
@@ -695180,7 +695206,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O2253",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00693",
@@ -805725,6 +805754,61 @@
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00162",
       "totalMentions": 1
+    },
+    {
+      "id": "O2252",
+      "type": "Organization",
+      "name": "Cascadia Daily News",
+      "normalizedName": "cascadia daily news",
+      "role": "Bellingham, Washington, news organization",
+      "affiliation": "",
+      "prominence": 5,
+      "firstMentionRecordId": "RECORD-00911",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2721",
+      "type": "Person",
+      "name": "Jon Bauer",
+      "normalizedName": "jon bauer",
+      "role": "Journalist",
+      "affiliation": "Cascadia Daily News",
+      "prominence": 4,
+      "firstMentionRecordId": "RECORD-00911",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2253",
+      "type": "Organization",
+      "name": "Carnegie Council for Ethics in International Affairs",
+      "normalizedName": "carnegie council for ethics in international affairs",
+      "role": "Ethics nonprofit and video publisher",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "RECORD-00915",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2722",
+      "type": "Person",
+      "name": "Brian Morrissey",
+      "normalizedName": "brian morrissey",
+      "role": "Host of The Rebooting Show",
+      "affiliation": "The Rebooting",
+      "prominence": 4,
+      "firstMentionRecordId": "RECORD-00916",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2723",
+      "type": "Person",
+      "name": "Ben Orner",
+      "normalizedName": "ben orner",
+      "role": "Journalist",
+      "affiliation": "Roanoke Times",
+      "prominence": 4,
+      "firstMentionRecordId": "RECORD-00917",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -811966,6 +812050,7 @@
     "Carlton Sherwood",
     "Carnegie Corporation",
     "Carnegie Council",
+    "Carnegie Council for Ethics in International Affairs",
     "Carnegie Knight Deans",
     "Carnegie-Knight Initiative",
     "Carnegie-Knight initiative",
@@ -847552,6 +847637,7 @@
     "believability",
     "bellingcat",
     "belonging",
+    "ben orner",
     "benchmarking",
     "benefit of the doubt",
     "benwerd",
@@ -847812,6 +847898,7 @@
     "brevity in discourse",
     "brevity in journalism",
     "brevity in social media",
+    "brian morrissey",
     "brianstelter",
     "bridging divides",
     "bridging gaps",
@@ -848161,9 +848248,11 @@
     "careful reporting",
     "careful writing",
     "carelessness",
+    "carnegie council for ethics in international affairs",
     "caroline o'donovan",
     "cartoon commentary",
     "cartoonist",
+    "cascadia daily news",
     "case analysis",
     "case exposure",
     "case of detained journalist",
@@ -854366,6 +854455,7 @@
     "joining team",
     "joint statement",
     "joke",
+    "jon bauer",
     "journal register company",
     "journalese",
     "journalism",

@@ -89,14 +89,15 @@ describe('PressThink entity dedup (#859)', () => {
     // RECORD-00912_REL_003 publication assertion adds one more reference. The
     // 2026-12-01 duplicate rulings (#864) retired RECORD-00387, whose one
     // reference goes with it. RECORD-00700, the copy that stays, has none.
+    // RECORD-00600_REL_002 (2026-12-01, Jay's last PressThink post) adds one back.
     const relationships = await loadRelationships();
     const referencingO0033 = relationships.filter(
       (row) => row.source_entity_id === 'O0033' || row.target_entity_id === 'O0033',
     );
     assert.equal(
       referencingO0033.length,
-      233,
-      `expected exactly 233 relationship rows referencing O0033 after the merge and introduction repair, got ${referencingO0033.length}`,
+      234,
+      `expected exactly 234 relationship rows referencing O0033 after the merge and introduction repair, got ${referencingO0033.length}`,
     );
   });
 
