@@ -159,6 +159,7 @@ Identify the destination before deciding whether a release is complete:
 | PressThink Bluesky publication | Bluesky stewardship publisher workflow | Successful publication, accepted receipt, and healthy ingestion status |
 | PressThink article intake | `pressthink-stewardship.yml`, daily 19:47 UTC | Full publication, public byte verification and a healthy WordPress source receipt |
 | Reviewed publisher feeds | `publisher-feeds-stewardship.yml`, daily 20:47 UTC | All three serial jobs succeed, with each source receipt and discovery status verified |
+| Source-discovery Worker (`rosen-source-discovery.jamditis.workers.dev`) | `source-discovery-deploy.yml`: push to `main` that changes `workers/source-discovery/**`, or manual dispatch; a daily drift check compares live `manifestVersion` with `main` | Successful D1 migrations and `wrangler deploy`, and `/health` `manifestVersion` equal to the merged `SOURCE_MANIFEST_VERSION` |
 
 The current `deploy.yml` does not have a push trigger. The
 `post-merge.yml` dashboard notification runs only when
