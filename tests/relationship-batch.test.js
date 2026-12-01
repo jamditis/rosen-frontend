@@ -7,7 +7,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { planBatch } from '../data/fixes/apply-relationship-batch.js';
+import { batchState, planBatch } from '../data/fixes/apply-relationship-batch.js';
 
 const registry = {
   'Affiliated With': { status: 'accepted', allowedSourceTypes: ['Person'], allowedTargetTypes: ['Organization'] },
@@ -52,5 +52,22 @@ describe('relationship batch planning', () => {
     assert.throws(() => planBatch([
       { record: 'R1', source: 'O0179', type: 'Affiliated With', target: 'P0005', snippet: 'Studio 20 with Jay Rosen' },
     ], base()), /does not allow Organization -> Person/);
+  });
+});
+
+describe('relationship batch state', () => {
+  const row = { record: 'R1', type: 'Mentions', snippet: 'Jay Rosen' };
+  const existing = [{ source_record_id: 'R1', relationship_type: 'Mentions', context_snippet: 'Jay Rosen' }];
+
+  it('reports a batch whose every row exists as applied', () => {
+    assert.equal(batchState([row], existing), 'applied');
+  });
+
+  it('reports a batch with no rows written as new, even when its record has other relationships', () => {
+    assert.equal(batchState([{ ...row, snippet: 'Studio 20' }], existing), 'new');
+  });
+
+  it('refuses a batch that is only partly applied', () => {
+    assert.throws(() => batchState([row, { ...row, snippet: 'Studio 20' }], existing), /partly applied/);
   });
 });

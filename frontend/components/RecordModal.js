@@ -1,15 +1,15 @@
 
 import { useEffect, useRef, useState } from 'react';
-import { html } from '../html.js?v=3.8.95';
+import { html } from '../html.js?v=3.8.96';
 import { X, ExternalLink, ArrowLeft, ArrowRight, Quote, CheckCircle, Link, Share2, Loader2, AlertTriangle, RefreshCw, Sparkles } from 'lucide-react';
-import { fetchRecordDetails, fetchEntitiesData, areEntitiesLoaded, calculateEntityConnectionStrength, getEntitiesByRecord } from '../services/archiveService.js?v=3.8.95';
-import { ThreadModal } from './ThreadModal.js?v=3.8.95';
-import { splitUrlsForLinkify } from '../utils/linkify.js?v=3.8.95';
-import { sanitizeHref } from '../utils/sanitizeHref.js?v=3.8.95';
-import { recordNeedsReview } from '../utils/needsReview.js?v=3.8.95';
-import { canonicalRecordUrl, shareRecordUrl } from '../utils/recordDeepLink.js?v=3.8.95';
-import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.8.95';
-import { requestSemanticNeighbors, selectSemanticRecords } from '../services/semanticRecall.js?v=3.8.95';
+import { fetchRecordDetails, fetchEntitiesData, areEntitiesLoaded, calculateEntityConnectionStrength, getEntitiesByRecord } from '../services/archiveService.js?v=3.8.96';
+import { ThreadModal } from './ThreadModal.js?v=3.8.96';
+import { splitUrlsForLinkify } from '../utils/linkify.js?v=3.8.96';
+import { sanitizeHref } from '../utils/sanitizeHref.js?v=3.8.96';
+import { recordNeedsReview } from '../utils/needsReview.js?v=3.8.96';
+import { canonicalRecordUrl, shareRecordUrl } from '../utils/recordDeepLink.js?v=3.8.96';
+import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.8.96';
+import { requestSemanticNeighbors, selectSemanticRecords } from '../services/semanticRecall.js?v=3.8.96';
 
 const linkifyText = (text) => {
   const parts = splitUrlsForLinkify(text);
