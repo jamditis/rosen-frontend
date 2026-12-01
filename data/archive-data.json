@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:09:30.529Z",
+  "generated": "2026-12-01T04:17:06.020Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -689199,7 +689199,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "C1333",
+        "E0477"
+      ]
     },
     {
       "id": "TUMBLR-00125",
@@ -689223,7 +689228,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1649",
+        "P2731"
+      ]
     },
     {
       "id": "RECORD-00658",
@@ -689382,7 +689390,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C1082",
+        "W1070",
+        "P0168",
+        "P2164"
+      ]
     },
     {
       "id": "TUMBLR-00122",
@@ -689482,7 +689495,14 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "E0352",
+        "P1838",
+        "P1839",
+        "O0304",
+        "P1836"
+      ]
     },
     {
       "id": "TUMBLR-00118",
@@ -689507,7 +689527,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O2255",
+        "W1276",
+        "E0476"
+      ]
     },
     {
       "id": "TUMBLR-00117",
@@ -689673,7 +689699,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "P0290",
+        "W1039",
+        "O0002"
+      ]
     },
     {
       "id": "TUMBLR-00114",
@@ -689701,7 +689733,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "W0059",
+        "P1226",
+        "C0372"
+      ]
     },
     {
       "id": "TUMBLR-00113",
@@ -689724,7 +689760,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2728",
+        "O2258",
+        "O0068"
+      ]
     },
     {
       "id": "RECORD-00456",
@@ -690115,7 +690156,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2729",
+        "O0736"
+      ]
     },
     {
       "id": "TUMBLR-00107",
@@ -690260,7 +690305,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0306",
+        "O0214"
+      ]
     },
     {
       "id": "TUMBLR-00102",
@@ -690286,7 +690335,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "W1275",
+        "O0033"
+      ]
     },
     {
       "id": "TUMBLR-00103",
@@ -690625,7 +690679,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "C0586",
+        "E0475"
+      ]
     },
     {
       "id": "TUMBLR-00095",
@@ -690649,7 +690708,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "O0213"
+      ]
     },
     {
       "id": "TUMBLR-00092",
@@ -806182,6 +806245,83 @@
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00088",
       "totalMentions": 1
+    },
+    {
+      "id": "E0475",
+      "type": "Event",
+      "name": "Social Media Week",
+      "normalizedName": "social media week",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00097",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1275",
+      "type": "Work",
+      "name": "The Quest for Innocence and the Loss of Reality in Political Journalism",
+      "normalizedName": "the quest for innocence and the loss of reality in political journalism",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00102",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1276",
+      "type": "Work",
+      "name": "Be counted: Black America and the 2010 Census",
+      "normalizedName": "be counted: black america and the 2010 census",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00118",
+      "totalMentions": 1
+    },
+    {
+      "id": "E0476",
+      "type": "Event",
+      "name": "2010 United States Census",
+      "normalizedName": "2010 united states census",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00118",
+      "totalMentions": 1
+    },
+    {
+      "id": "C1333",
+      "type": "Concept",
+      "name": "Self-informing public",
+      "normalizedName": "self-informing public",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00124",
+      "totalMentions": 1
+    },
+    {
+      "id": "E0477",
+      "type": "Event",
+      "name": "140 Characters Conference",
+      "normalizedName": "140 characters conference",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00124",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2731",
+      "type": "Person",
+      "name": "David Friedman",
+      "normalizedName": "david friedman",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00125",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -808173,6 +808313,8 @@
     "12 reasons 'bitter' is bad for Obama",
     "12News",
     "14 Posts",
+    "140 Characters Conference",
+    "140 characters conference",
     "1619 Project",
     "18th-century politics",
     "1960 Democratic Convention",
@@ -808272,6 +808414,8 @@
     "2008 talk",
     "2008 u.s. presidential campaign",
     "2009",
+    "2010 United States Census",
+    "2010 united states census",
     "2010S",
     "2012 Election",
     "2012 Presidential Election",
@@ -811061,6 +811205,7 @@
     "Bbc",
     "Bbc Interview",
     "Be advised that it is extremely difficult to establish that something has not...",
+    "Be counted: Black America and the 2010 Census",
     "Be sure to include \"lede.\"",
     "Be the press",
     "Beacon",
@@ -813900,6 +814045,7 @@
     "David Fahrenthold",
     "David Folkenflik",
     "David French",
+    "David Friedman",
     "David Froomkin",
     "David Frum",
     "David G. Savage",
@@ -834951,6 +835097,7 @@
     "Self-Reliance",
     "Self-absorption",
     "Self-examination",
+    "Self-informing public",
     "Self-presentation",
     "Self-reflection = navel gazing is a dumb idea",
     "Self-sealing, yes",
@@ -835457,6 +835604,7 @@
     "Social Media Migration",
     "Social Media Platforms",
     "Social Media Summit",
+    "Social Media Week",
     "Social Network Journalism",
     "Social Networks",
     "Social Responsibility Theory",
@@ -839225,6 +839373,7 @@
     "The Public and its Problems",
     "The Publisher of the New York Times, A.G",
     "The Pundits Blow It",
+    "The Quest for Innocence and the Loss of Reality in Political Journalism",
     "The Rachel Maddow Show",
     "The Rachel Maddow show",
     "The Rational Liberal",
@@ -847995,6 +848144,7 @@
     "basic set of facts",
     "basketball fandom",
     "battleground states",
+    "be counted: black america and the 2010 census",
     "bearing",
     "beat expansion",
     "beat expertise",
@@ -850386,6 +850536,7 @@
     "database of members",
     "date metadata",
     "dateline nbc",
+    "david friedman",
     "de Blasio",
     "de-centering",
     "de-centering Trump",
@@ -864309,6 +864460,7 @@
     "self-inflicted damage",
     "self-inflicted wounds",
     "self-information",
+    "self-informing public",
     "self-interest",
     "self-invited coach",
     "self-love",
@@ -864815,6 +864967,7 @@
     "social media video",
     "social media virality",
     "social media watchdogs",
+    "social media week",
     "social medias role",
     "social movements",
     "social network impact",
@@ -865881,6 +866034,7 @@
     "the point",
     "the public",
     "the public notebook",
+    "the quest for innocence and the loss of reality in political journalism",
     "the role of the press",
     "the studio 20 @ nyu explainer",
     "the view from nowhere",
