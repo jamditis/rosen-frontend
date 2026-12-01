@@ -123,12 +123,29 @@ describe('live deployment verifier', () => {
           const relativePath = new URL(url).pathname.replace('/j/rosen-archive/', '');
           return new Response(relativePath === stalePath
             ? 'stale payload'
-            : `current:${relativePath}`);
+            : `current:${relativePath}`, {
+            headers: relativePath.endsWith('.wasm')
+              ? { 'content-type': 'application/wasm' }
+              : {},
+          });
         },
         attempts: 1,
         sleep: async () => {},
       }), error => error.message.startsWith(`${stalePath} did not match`));
     }
+  });
+
+  it('rejects WebAssembly served with any type other than application/wasm', async () => {
+    const wasm = 'frontend/vendor/sql-wasm-1.10.3.wasm';
+    await assert.rejects(verifyLiveArtifacts({
+      artifactPaths: [wasm],
+      readLocal: async () => Buffer.from('wasm bytes'),
+      fetchImpl: async () => new Response('wasm bytes', {
+        headers: { 'content-type': 'application/octet-stream' },
+      }),
+      attempts: 1,
+      sleep: async () => {},
+    }), error => error.message.includes('is not application/wasm'));
   });
 
   it('uses the fixed archive root and verifies exact bytes with cache-busted URLs', async () => {

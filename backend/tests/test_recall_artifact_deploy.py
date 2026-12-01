@@ -7,8 +7,10 @@ import errno
 import hashlib
 import importlib.util
 import io
+import stat
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -63,6 +65,33 @@ class MemoryRemote:
 
     def mkdir(self, path):
         self.directories.add(path)
+
+    def rmdir(self, path):
+        assert not any(
+            p.startswith(f"{path}/") for p in (*self.files, *self.directories)
+        )
+        self.directories.remove(path)
+        self.history.append((f"rmdir {path}", dict(self.files)))
+
+    def listdir_attr(self, path):
+        if path not in self.directories:
+            raise IOError(errno.ENOENT, path)
+        entries = []
+        for child in sorted(self.files):
+            parent, _, name = child.rpartition("/")
+            if parent == path:
+                entries.append(
+                    SimpleNamespace(
+                        filename=name,
+                        st_mode=stat.S_IFREG,
+                        st_size=len(self.files[child]),
+                    )
+                )
+        for child in sorted(self.directories):
+            parent, _, name = child.rpartition("/")
+            if parent == path:
+                entries.append(SimpleNamespace(filename=name, st_mode=stat.S_IFDIR))
+        return entries
 
     def put(self, local, remote):
         self.files[remote] = Path(local).read_bytes()
@@ -193,7 +222,6 @@ def test_pair_publish_replaces_both_files_and_cleans_transaction_paths(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -213,7 +241,6 @@ def test_social_pair_uses_the_same_atomic_publish_path(tmp_path, monkeypatch):
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -242,7 +269,6 @@ def test_existing_pair_stays_readable_while_backups_are_prepared(tmp_path, monke
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is True
@@ -267,7 +293,6 @@ def test_ftps_replacement_failure_keeps_the_live_pair_readable(tmp_path, monkeyp
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -296,7 +321,6 @@ def test_unchanged_pair_skips_ftps_no_overwrite_switch(tmp_path, monkeypatch):
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -320,7 +344,6 @@ def test_unchanged_pair_does_not_probe_private_transaction_root(tmp_path, monkey
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -344,7 +367,6 @@ def test_first_publish_falls_back_to_rename_when_target_is_absent(
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -367,7 +389,6 @@ def test_first_publish_does_not_probe_private_transaction_root(tmp_path, monkeyp
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -400,7 +421,6 @@ def test_retained_backups_stay_outside_the_public_site(tmp_path, monkeypatch):
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -429,7 +449,6 @@ def test_changed_pair_requires_a_private_transaction_root(tmp_path, monkeypatch)
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -460,7 +479,6 @@ def test_legacy_backup_recovery_does_not_create_new_public_rollback_files(
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -482,7 +500,6 @@ def test_missing_cleanup_stats_before_generic_ftps_delete(tmp_path, monkeypatch)
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result == {"ok": True, "files_pushed": 2, "error": None}
@@ -503,7 +520,6 @@ def test_cleanup_does_not_swallow_unknown_stat_failures(tmp_path, monkeypatch):
         [binary, sidecar],
         tmp_path,
         cfg,
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -529,7 +545,6 @@ def test_unknown_stat_failure_aborts_before_changing_the_live_pair(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -555,7 +570,6 @@ def test_sidecar_publish_failure_restores_the_previous_complete_pair(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -588,7 +602,6 @@ def test_failed_rollback_keeps_both_backups_for_the_next_deploy(tmp_path, monkey
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -615,7 +628,6 @@ def test_retry_restores_an_interrupted_pair_before_staging_new_bytes(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -649,7 +661,6 @@ def test_retry_restores_copy_backups_when_both_mixed_finals_remain(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -688,7 +699,6 @@ def test_completed_pair_with_stale_backups_is_not_rolled_back_on_next_failure(
         [binary, sidecar],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False
@@ -711,7 +721,6 @@ def test_pair_manifest_must_include_both_members(tmp_path, monkeypatch):
         [binary],
         tmp_path,
         _cfg(root),
-        remote_prune_dirs=(),
     )
 
     assert result["ok"] is False

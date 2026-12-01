@@ -3,9 +3,12 @@
 """Pillar 3c full-site deploy over verified SFTP or explicit FTPS.
 
 Invoked from `.github/workflows/deploy.yml` on workflow_dispatch. Walks the
-hardcoded manifest below, uploads every file through the shared remote adapter
-with an atomic temporary-file rename, then removes explicitly non-public remote
-directories.
+hardcoded manifest below and uploads every file through the shared remote
+adapter with an atomic temporary-file rename. Large compressible assets are
+stored as .gz (see submission_runtime/compressed_assets.py); each raw copy is
+deleted after its .gz lands, or before it when the host has no space. After
+every upload succeeds, remote files under the site path that the build does
+not upload are deleted.
 It aborts on the first transfer failure (a partial deploy is worse than no
 deploy — half the page would resolve to v3.4.0 imports while the other half
 stayed on v3.3.0, pinning visitors into a broken half-updated state).
@@ -34,7 +37,11 @@ list must all appear here.
 
 Usage::
 
-    python backend/scripts/deploy_full_site.py [--dry-run]
+    python backend/scripts/deploy_full_site.py [--dry-run [--remote]]
+
+``--dry-run`` prints the upload plan offline. ``--dry-run --remote`` also lists
+the remote site path (read-only) and prints the files it will delete, the
+space it frees, and the free space the upload needs at its peak.
 
 Exit codes:
     0 — success, or --dry-run completed
@@ -54,7 +61,7 @@ import stat
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 logging.basicConfig(
     level=logging.INFO,
@@ -70,7 +77,7 @@ from submission_runtime.record_pages import (  # noqa: E402
     RECORD_SHELL_RE,
     generate_record_pages,
 )
-from submission_runtime import remote_transfer  # noqa: E402
+from submission_runtime import compressed_assets, remote_transfer  # noqa: E402
 
 
 # ---------- Manifest --------------------------------------------------------
@@ -110,33 +117,11 @@ _DEPLOY_DIRS: Tuple[str, ...] = (
     "data/feeds",
 )
 
-# Prune retired pages after all current files upload so a transfer failure
-# cannot remove working pages before the replacement site is in place. Missing
-# directories are treated as already pruned.
-_REMOTE_PRUNE_DIRS: Tuple[str, ...] = (
-    "dissertation/comparison",
-    "dissertation/concepts",
-    "dissertation/context",
-    "dissertation/excerpts",
-    "dissertation/glossary",
-    "dissertation/timeline",
-    "features/status-report",
-)
-
-# The hardened data explorer source remains in the repository as an internal
-# prototype, but any old manually uploaded copy must not remain a hidden public
-# endpoint. Keep this distinct from retired routes so dry-run output records the
-# product decision rather than implying that the source itself was deleted.
-_REMOTE_INTERNAL_PRUNE_DIRS: Tuple[str, ...] = ("tools/active/dataexplorer",)
-_REMOTE_PRUNE_TARGETS: Tuple[str, ...] = (
-    *_REMOTE_PRUNE_DIRS,
-    *_REMOTE_INTERNAL_PRUNE_DIRS,
-)
-
-# Exact retired files need separate reconciliation because the surrounding
-# frontend directory remains public. Remove them only after replacement uploads
-# succeed, using the same archive-root scope validation as every upload.
-_REMOTE_PRUNE_FILES: Tuple[str, ...] = ("frontend/components/RiverOfNews.js",)
+# Retired routes and files (dissertation/comparison, concepts, context,
+# excerpts, glossary, timeline; features/status-report; the internal
+# tools/active/dataexplorer prototype; frontend/components/RiverOfNews.js) are
+# absent from this manifest. A full deploy removes every remote file under the
+# site path that the build does not upload, so no separate prune list exists.
 
 # features/making-of is intentionally omitted. That page is a draft pending
 # curator sign-off, and its handoff chapter carries approval-gated disclosures,
@@ -458,76 +443,6 @@ def _ensure_remote_dir(sftp, remote_dir: str, cache: Set[str]) -> None:
             except IOError:
                 raise exc
     cache.add(remote_dir)
-
-
-def _remove_remote_tree(sftp, remote_dir: str) -> bool:
-    """Remove a remote directory tree, returning False when already absent."""
-    try:
-        entries = sftp.listdir_attr(remote_dir)
-    except IOError:
-        try:
-            sftp.stat(remote_dir)
-        except IOError as exc:
-            if exc.errno == errno.ENOENT:
-                return False
-            raise
-        raise
-
-    for entry in entries:
-        child = f"{remote_dir}/{entry.filename}"
-        if stat.S_ISDIR(entry.st_mode):
-            _remove_remote_tree(sftp, child)
-        else:
-            sftp.remove(child)
-    sftp.rmdir(remote_dir)
-    return True
-
-
-def _remove_remote_file(sftp, remote_path: str) -> bool:
-    """Remove one retired remote file, returning False when already absent."""
-    try:
-        sftp.stat(remote_path)
-    except IOError as exc:
-        if exc.errno == errno.ENOENT:
-            return False
-        raise
-    try:
-        sftp.remove(remote_path)
-    except IOError as exc:
-        if exc.errno == errno.ENOENT:
-            return False
-        raise
-    return True
-
-
-def _prune_remote_record_shells(
-    sftp,
-    remote_dir: str,
-    expected_names: Set[str],
-) -> int:
-    """Remove stale generated shells while preserving all unrelated entries."""
-    try:
-        entries = sftp.listdir_attr(remote_dir)
-    except IOError:
-        try:
-            sftp.stat(remote_dir)
-        except IOError as exc:
-            if exc.errno == errno.ENOENT:
-                return 0
-            raise
-        raise
-
-    removed = 0
-    for entry in entries:
-        if not stat.S_ISREG(entry.st_mode):
-            continue
-        if not RECORD_SHELL_RE.fullmatch(entry.filename):
-            continue
-        if entry.filename in expected_names:
-            continue
-        sftp.remove(f"{remote_dir}/{entry.filename}")
-        removed += 1
-    return removed
 
 
 def _remote_exists(remote, path: str) -> bool:
@@ -894,33 +809,245 @@ def _publish_recall_artifact_pair(
         _remove_remote_if_exists(remote, entry["private_backup"])
 
 
+# ---------- Stored form and remote plan --------------------------------------
+
+# Entry points are small and flip in a fixed order. The recall pairs stay raw
+# because the pair publisher reads the live sidecar by its own name.
+_KEEP_RAW: frozenset = frozenset(
+    {*_ENTRY_POINTS, *(member for pair in _RECALL_ARTIFACT_PAIRS for member in pair)}
+)
+
+
+def plan_uploads(
+    files: List[Path], repo_root: Path, staging_dir: Path
+) -> List[Tuple[str, Path]]:
+    """Return (remote relpath, local source) for each file, in upload order.
+
+    A qualifying asset is stored as ``<relpath>.gz`` from ``staging_dir``; the
+    archive .htaccess serves it at the original URL.
+    """
+    uploads: List[Tuple[str, Path]] = []
+    for local in files:
+        rel = local.relative_to(repo_root).as_posix()
+        packed = None
+        if rel not in _KEEP_RAW:
+            packed = compressed_assets.compressed_copy(local, rel, staging_dir)
+        uploads.append((f"{rel}.gz", packed) if packed else (rel, local))
+    return uploads
+
+
+def list_remote_tree(
+    remote, site_path: str
+) -> Tuple[Dict[str, int], Set[str], Set[str]]:
+    """List the site path: files (relpath -> bytes), directories, other entries.
+
+    Only ``listdir_attr`` is called, so the dry run can pass a list-only remote.
+    Symlinks and other special entries are reported and never followed.
+    """
+    files: Dict[str, int] = {}
+    dirs: Set[str] = set()
+    others: Set[str] = set()
+    pending = [""]
+    while pending:
+        rel = pending.pop()
+        path = (
+            remote_transfer.scoped_archive_child(site_path, rel) if rel else site_path
+        )
+        for entry in remote.listdir_attr(path):
+            if entry.filename in (".", ".."):
+                continue
+            child = f"{rel}/{entry.filename}" if rel else entry.filename
+            if stat.S_ISDIR(entry.st_mode):
+                dirs.add(child)
+                pending.append(child)
+            elif stat.S_ISREG(entry.st_mode):
+                files[child] = int(getattr(entry, "st_size", 0) or 0)
+            else:
+                others.add(child)
+    return files, dirs, others
+
+
+class RemotePlan(NamedTuple):
+    """What a deploy deletes and how much space it uses, in push order."""
+
+    replaced: List[str]
+    delete_after: List[str]
+    remove_dirs: List[str]
+    current_bytes: int
+    upload_bytes: int
+    final_bytes: int
+    peak_extra_bytes: int
+
+
+def _operations(
+    uploads: List[Tuple[str, Path]], replaced: List[str]
+) -> List[Tuple[str, str]]:
+    """Order uploads and deletes so no URL goes unserved on the normal path.
+
+    When raw files are replaced by stored .gz files, the new .htaccess uploads
+    first, then each .gz (largest raw first) followed by the delete of its raw
+    copy. If an upload in this phase runs out of space, push_files deletes a
+    replaced raw file before retrying (_upload_or_free_space).
+    """
+    targets = [target for target, _ in uploads]
+    done: Set[str] = set()
+    ops: List[Tuple[str, str]] = []
+    if replaced and ".htaccess" in targets:
+        ops.append(("upload", ".htaccess"))
+        done.add(".htaccess")
+    for raw in replaced:
+        ops.append(("upload", f"{raw}.gz"))
+        ops.append(("delete", raw))
+        done.add(f"{raw}.gz")
+    ops.extend(("upload", target) for target in targets if target not in done)
+    return ops
+
+
+def _is_no_space(exc: BaseException) -> bool:
+    """FTPS reports a full disk as 452; SFTP and local errors use ENOSPC."""
+    message = str(exc).lower()
+    return (
+        getattr(exc, "errno", None) == errno.ENOSPC
+        or message.startswith("452")
+        or "no space left" in message
+    )
+
+
+def _upload_or_free_space(
+    remote,
+    local: Path,
+    rel: str,
+    site: str,
+    dir_cache: Set[str],
+    pending_raw: List[str],
+) -> None:
+    """Upload one file; on a full disk delete one replaced raw file and retry.
+
+    The raw file freed is this .gz's own raw copy when it is still pending,
+    otherwise the largest pending one. Its URL is unserved until its .gz lands.
+    """
+    remote_final = remote_transfer.scoped_archive_child(site, rel)
+    try:
+        _upload_one(remote, local, remote_final, dir_cache)
+        return
+    except Exception as exc:
+        if not (pending_raw and _is_no_space(exc)):
+            raise
+        own_raw = rel[: -len(".gz")] if rel.endswith(".gz") else None
+        raw = own_raw if own_raw in pending_raw else pending_raw[0]
+        logger.warning(f"No space for {rel}; removing {raw} first and retrying")
+    # Accepted risk (coordinator ruling, loj-rosengz, Dec. 1, 2026): if the
+    # retry below also fails, this raw URL stays unserved until the next
+    # deploy, which uploads its .gz. No copy can be kept: the disk is full and
+    # the raw copy is larger than its .gz. Only a full disk reaches this path;
+    # a normal deploy uploads every .gz before its raw copy goes.
+    _remove_remote_if_exists(remote, f"{remote_final}.tmp")
+    _remove_remote_if_exists(remote, remote_transfer.scoped_archive_child(site, raw))
+    pending_raw.remove(raw)
+    _upload_one(remote, local, remote_final, dir_cache)
+
+
+def plan_remote(
+    uploads: List[Tuple[str, Path]],
+    remote_files: Dict[str, int],
+    remote_dirs: Set[str],
+    remote_others: Set[str],
+    prune: bool,
+) -> RemotePlan:
+    """Plan deletes and simulate disk use for one deploy."""
+    sizes = {target: local.stat().st_size for target, local in uploads}
+    targets = set(sizes)
+    replaced = sorted(
+        (
+            target[: -len(".gz")]
+            for target in targets
+            if target.endswith(".gz")
+            and target[: -len(".gz")] in remote_files
+            and target[: -len(".gz")] not in targets
+        ),
+        key=lambda rel: (-remote_files[rel], rel),
+    )
+    first = set(replaced)
+    delete_after: List[str] = []
+    remove_dirs: List[str] = []
+    if prune:
+        delete_after = sorted(
+            rel for rel in remote_files if rel not in targets and rel not in first
+        )
+        remaining = (
+            (set(remote_files) - first - set(delete_after)) | targets | remote_others
+        )
+        remove_dirs = sorted(
+            (
+                directory
+                for directory in remote_dirs
+                if not any(path.startswith(f"{directory}/") for path in remaining)
+            ),
+            key=lambda directory: (-directory.count("/"), directory),
+        )
+
+    state = dict(remote_files)
+    current = used = peak = sum(state.values())
+    pair_of = {member: pair for pair in _RECALL_ARTIFACT_PAIRS for member in pair}
+    for op, rel in _operations(uploads, replaced):
+        if op == "delete":
+            used -= state.pop(rel, 0)
+            continue
+        members = pair_of.get(rel, (rel,))
+        if any(member not in sizes for member in members):
+            members = (rel,)
+        if rel in pair_of and members[0] != rel:
+            continue  # the pair moved as one unit at its first member
+        # New copies land beside the old ones; a pair also backs up its old
+        # members before the swap.
+        extra = sum(sizes[m] for m in members)
+        if len(members) > 1:
+            extra += sum(state.get(m, 0) for m in members)
+        peak = max(peak, used + extra)
+        for member in members:
+            used += sizes[member] - state.get(member, 0)
+            state[member] = sizes[member]
+    final = used - sum(remote_files[rel] for rel in delete_after)
+    return RemotePlan(
+        replaced=replaced,
+        delete_after=delete_after,
+        remove_dirs=remove_dirs,
+        current_bytes=current,
+        upload_bytes=sum(sizes.values()),
+        final_bytes=final,
+        peak_extra_bytes=max(0, peak - current),
+    )
+
+
+def _upload_one(remote, local: Path, remote_final: str, dir_cache: Set[str]) -> None:
+    remote_tmp = f"{remote_final}.tmp"
+    _ensure_remote_dir(remote, remote_final.rsplit("/", 1)[0], dir_cache)
+    remote.put(str(local), remote_tmp)
+    try:
+        remote.posix_rename(remote_tmp, remote_final)
+    except (IOError, AttributeError):
+        try:
+            remote.remove(remote_final)
+        except IOError:
+            pass
+        remote.rename(remote_tmp, remote_final)
+
+
 def push_files(
     files: List[Path],
     repo_root: Path,
     cfg: Dict[str, Any],
-    remote_prune_dirs: Iterable[str] = _REMOTE_PRUNE_TARGETS,
-    record_shells: Optional[Iterable[Path]] = None,
-    remote_prune_files: Iterable[str] = _REMOTE_PRUNE_FILES,
+    prune_remote: bool = False,
 ) -> Dict[str, Any]:
-    """Upload files atomically, then reconcile non-public remote content.
+    """Upload files atomically and reconcile the remote site path.
 
-    Returns {ok, files_pushed, error}. The atomic-rename guarantee mirrors
-    backend/submission_runtime/sftp_push.py — readers on the live site
-    never see a half-written file. ``record_shells=None`` disables record-shell
-    reconciliation; an empty iterable intentionally clears every safe shell.
+    Returns {ok, files_pushed, error}. A raw file that the build now stores as
+    .gz is deleted after its .gz lands; when an upload in that phase hits a
+    full disk, one raw file is deleted first and the upload retried. With
+    ``prune_remote`` (a full manifest only), every other remote file under the
+    site path that the build does not upload is deleted after all uploads
+    succeed, and directories left empty are removed.
     """
-    expected_record_shells: Optional[Set[str]] = None
-    if record_shells is not None:
-        expected_record_shells = set()
-        for page in record_shells:
-            name = Path(page).name
-            if not RECORD_SHELL_RE.fullmatch(name):
-                return {
-                    "ok": False,
-                    "files_pushed": 0,
-                    "error": f"unsafe record shell name: {name!r}",
-                }
-            expected_record_shells.add(name)
     try:
         cfg["site_path"] = remote_transfer.validate_archive_root(
             cfg["site_path"], cfg.get("protocol", "sftp")
@@ -960,72 +1087,71 @@ def push_files(
 
     pushed = 0
     error: Optional[str] = None
-    # The archive root already exists. Treat it as the mkdir boundary so the
-    # publisher never stats or creates its broader parent (the account can see
-    # more of PressThink than this automation is authorized to touch).
-    dir_cache: Set[str] = {cfg["site_path"]}
+    site = cfg["site_path"]
     remote = None
 
-    try:
-        remote = remote_transfer.connect_remote(cfg)
-        for local in files:
-            rel = local.relative_to(repo_root).as_posix()
-            if rel in pair_by_trigger:
-                artifact_pair = pair_by_trigger[rel]
-                _publish_recall_artifact_pair(
-                    remote, local_by_relpath, cfg, dir_cache, artifact_pair
-                )
-                pushed += len(artifact_pair)
+    with tempfile.TemporaryDirectory(prefix="rosen-deploy-") as staging:
+        try:
+            uploads = plan_uploads(files, repo_root, Path(staging))
+            local_by_target = dict(uploads)
+            remote = remote_transfer.connect_remote(cfg)
+            remote_files, remote_dirs, remote_others = list_remote_tree(remote, site)
+            plan = plan_remote(
+                uploads, remote_files, remote_dirs, remote_others, prune_remote
+            )
+            # The archive root already exists. Treat it and every listed
+            # directory as known so the publisher never stats or creates the
+            # broader parent (the account can see more of PressThink than this
+            # automation is authorized to touch).
+            dir_cache: Set[str] = {site} | {
+                remote_transfer.scoped_archive_child(site, d) for d in remote_dirs
+            }
+            pending_raw = list(plan.replaced)
+            for op, rel in _operations(uploads, plan.replaced):
+                if op == "delete":
+                    if rel in pending_raw:
+                        _remove_remote_if_exists(
+                            remote, remote_transfer.scoped_archive_child(site, rel)
+                        )
+                        pending_raw.remove(rel)
+                    logger.info(f"Removed {rel} (stored as .gz from now on)")
+                    continue
+                if rel in pair_by_trigger:
+                    artifact_pair = pair_by_trigger[rel]
+                    _publish_recall_artifact_pair(
+                        remote, local_by_relpath, cfg, dir_cache, artifact_pair
+                    )
+                    pushed += len(artifact_pair)
+                elif rel in pair_by_member:
+                    continue
+                else:
+                    _upload_or_free_space(
+                        remote,
+                        local_by_target[rel],
+                        rel,
+                        site,
+                        dir_cache,
+                        pending_raw,
+                    )
+                    pushed += 1
                 if pushed % 25 == 0 or pushed == len(files):
                     logger.info(f"Pushed {pushed}/{len(files)} files")
-                continue
-            if rel in pair_by_member:
-                continue
 
-            remote_final = remote_transfer.scoped_archive_child(cfg["site_path"], rel)
-            remote_tmp = f"{remote_final}.tmp"
-            remote_dir = remote_final.rsplit("/", 1)[0]
-            _ensure_remote_dir(remote, remote_dir, dir_cache)
-            remote.put(str(local), remote_tmp)
-            try:
-                remote.posix_rename(remote_tmp, remote_final)
-            except (IOError, AttributeError):
-                try:
-                    remote.remove(remote_final)
-                except IOError:
-                    pass
-                remote.rename(remote_tmp, remote_final)
-            pushed += 1
-            if pushed % 25 == 0 or pushed == len(files):
-                logger.info(f"Pushed {pushed}/{len(files)} files")
-
-        if expected_record_shells is not None:
-            remote_record_dir = remote_transfer.scoped_archive_child(
-                cfg["site_path"], "r"
-            )
-            removed = _prune_remote_record_shells(
-                remote, remote_record_dir, expected_record_shells
-            )
-            if removed:
-                logger.info(f"Removed {removed} stale record metadata shells")
-
-        for relpath in remote_prune_files:
-            remote_file = remote_transfer.scoped_archive_child(
-                cfg["site_path"], relpath
-            )
-            if _remove_remote_file(remote, remote_file):
-                logger.info(f"Removed retired file: {relpath}")
-
-        for relpath in remote_prune_dirs:
-            remote_dir = remote_transfer.scoped_archive_child(cfg["site_path"], relpath)
-            if _remove_remote_tree(remote, remote_dir):
-                logger.info(f"Removed non-public directory: {relpath}")
-    except Exception as exc:
-        error = f"Transfer error: {exc}"
-        logger.error(error)
-    finally:
-        if remote is not None:
-            remote.close()
+            for rel in plan.delete_after:
+                _remove_remote_if_exists(
+                    remote, remote_transfer.scoped_archive_child(site, rel)
+                )
+            if plan.delete_after:
+                logger.info(f"Removed {len(plan.delete_after)} files not in the build")
+            for directory in plan.remove_dirs:
+                remote.rmdir(remote_transfer.scoped_archive_child(site, directory))
+                logger.info(f"Removed empty directory: {directory}")
+        except Exception as exc:
+            error = f"Transfer error: {exc}"
+            logger.error(error)
+        finally:
+            if remote is not None:
+                remote.close()
 
     return {
         "ok": error is None and pushed == len(files),
@@ -1037,6 +1163,119 @@ def push_files(
 # ---------- CLI -------------------------------------------------------------
 
 
+def _mb(size: int) -> str:
+    return f"{size / 1_000_000:.1f} MB"
+
+
+class _ListOnlyRemote:
+    """Expose only directory listing, so the dry run cannot write."""
+
+    def __init__(self, remote):
+        self._remote = remote
+
+    def listdir_attr(self, path: str):
+        return self._remote.listdir_attr(path)
+
+
+def _print_local_plan(
+    files: List[Path], uploads: List[Tuple[str, Path]], repo_root: Path
+) -> None:
+    print(f"dry-run: would upload {len(uploads)} files from {repo_root}")
+    for target, _ in uploads:
+        print(f"  {target}")
+    by_suffix: Dict[str, List[int]] = {}
+    for local, (target, stored) in zip(files, uploads):
+        if target.endswith(".gz"):
+            totals = by_suffix.setdefault(Path(target[: -len(".gz")]).suffix, [0, 0, 0])
+            totals[0] += 1
+            totals[1] += local.stat().st_size
+            totals[2] += stored.stat().st_size
+    print("stored as .gz:")
+    for suffix, (count, raw, packed) in sorted(by_suffix.items()):
+        print(f"  {suffix}: {count} files, {_mb(raw)} -> {_mb(packed)}")
+    raw_total = sum(local.stat().st_size for local in files)
+    stored_total = sum(stored.stat().st_size for _, stored in uploads)
+    print(f"upload size: {_mb(raw_total)} raw, {_mb(stored_total)} as stored")
+
+
+def _print_remote_plan(plan: RemotePlan, remote_files: Dict[str, int], others) -> None:
+    def listing(title: str, paths: List[str]) -> None:
+        size = sum(remote_files.get(path, 0) for path in paths)
+        print(f"{title}: {len(paths)} files, {_mb(size)}")
+        for path in paths:
+            print(f"  {path} ({_mb(remote_files.get(path, 0))})")
+
+    print(f"remote now: {len(remote_files)} files, {_mb(plan.current_bytes)}")
+    listing(
+        "replaced by .gz (each deleted after its .gz lands, or before it "
+        "if the upload runs out of space)",
+        plan.replaced,
+    )
+    print(f"upload: {_mb(plan.upload_bytes)}")
+    listing("delete after upload (not in the build)", plan.delete_after)
+    print(f"remove empty directories: {len(plan.remove_dirs)}")
+    for directory in plan.remove_dirs:
+        print(f"  {directory}")
+    if others:
+        print(f"left alone (not regular files): {', '.join(sorted(others))}")
+    print(
+        f"remote after deploy: {_mb(plan.final_bytes)} "
+        f"(frees {_mb(plan.current_bytes - plan.final_bytes)})"
+    )
+    # A listing cannot see digests, so an unchanged recall pair (which writes
+    # nothing) is still charged for its new copies and backups.
+    print(
+        f"free space needed at the peak: {_mb(plan.peak_extra_bytes)} "
+        "(upper bound; an unchanged recall pair writes nothing)"
+    )
+
+
+def _config_or_exit() -> Tuple[Optional[Dict[str, Any]], int]:
+    try:
+        cfg = _read_env()
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return None, 2
+    if cfg is None:
+        print(
+            "error: required transfer env vars missing — set ROSEN_SFTP_HOST, "
+            "ROSEN_SFTP_USER, ROSEN_SFTP_SITE_PATH, and valid authentication "
+            "for the selected protocol",
+            file=sys.stderr,
+        )
+        return None, 2
+    return cfg, 0
+
+
+def _dry_run(files: List[Path], repo_root: Path, remote_plan: bool) -> int:
+    with tempfile.TemporaryDirectory(prefix="rosen-deploy-plan-") as staging:
+        uploads = plan_uploads(files, repo_root, Path(staging))
+        _print_local_plan(files, uploads, repo_root)
+        if not remote_plan:
+            print("remote deletes and space: run with --dry-run --remote")
+            return 0
+        cfg, code = _config_or_exit()
+        if cfg is None:
+            return code
+        try:
+            site = remote_transfer.validate_archive_root(
+                cfg["site_path"], cfg.get("protocol", "sftp")
+            )
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        remote = remote_transfer.connect_remote(cfg)
+        try:
+            remote_files, remote_dirs, others = list_remote_tree(
+                _ListOnlyRemote(remote), site
+            )
+        finally:
+            remote.close()
+        plan = plan_remote(uploads, remote_files, remote_dirs, others, prune=True)
+        _print_remote_plan(plan, remote_files, others)
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Push the full Jay Rosen archive site to pressthink.org.",
@@ -1045,7 +1284,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--dry-run",
         action="store_true",
         default=False,
-        help="Print the file list and exit without connecting",
+        help="Print the upload plan and exit without connecting",
+    )
+    parser.add_argument(
+        "--remote",
+        action="store_true",
+        default=False,
+        help=(
+            "With --dry-run: list the remote site path (read-only) and print "
+            "the files to delete and the space freed and used"
+        ),
     )
     parser.add_argument(
         "--repo-root",
@@ -1053,6 +1301,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Override repo root (defaults to the path two parents up from this script)",
     )
     args = parser.parse_args(argv)
+    if args.remote and not args.dry_run:
+        parser.error("--remote needs --dry-run")
 
     if args.repo_root:
         repo_root = Path(args.repo_root).resolve()
@@ -1064,42 +1314,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     files = collect_local_files(repo_root)
 
     if args.dry_run:
-        print(f"dry-run: would upload {len(files)} files from {repo_root}")
-        for f in files:
-            print(f"  {f.relative_to(repo_root).as_posix()}")
-        print(
-            f"would remove {len(_REMOTE_PRUNE_DIRS)} retired directories "
-            "after upload"
-        )
-        for relpath in _REMOTE_PRUNE_DIRS:
-            print(f"  {relpath}")
-        print(
-            f"would remove {len(_REMOTE_INTERNAL_PRUNE_DIRS)} internal "
-            "prototype directory after upload"
-        )
-        for relpath in _REMOTE_INTERNAL_PRUNE_DIRS:
-            print(f"  {relpath}")
-        print(f"would remove {len(_REMOTE_PRUNE_FILES)} retired file " "after upload")
-        for relpath in _REMOTE_PRUNE_FILES:
-            print(f"  {relpath}")
-        return 0
+        return _dry_run(files, repo_root, args.remote)
 
-    try:
-        cfg = _read_env()
-    except ValueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
+    cfg, code = _config_or_exit()
     if cfg is None:
-        print(
-            "error: required transfer env vars missing — set ROSEN_SFTP_HOST, "
-            "ROSEN_SFTP_USER, ROSEN_SFTP_SITE_PATH, and valid authentication "
-            "for the selected protocol",
-            file=sys.stderr,
-        )
-        return 2
+        return code
 
     logger.info(f'Deploying {len(files)} files to {cfg["host"]}:{cfg["site_path"]}')
-    result = push_files(files, repo_root, cfg, record_shells=record_pages)
+    result = push_files(files, repo_root, cfg, prune_remote=True)
     if result["ok"]:
         logger.info(f'Deploy complete: {result["files_pushed"]} files pushed')
         return 0

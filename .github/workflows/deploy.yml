@@ -150,7 +150,7 @@ jobs:
           ROSEN_SFTP_KNOWN_HOSTS: ${{ secrets.ROSEN_SFTP_KNOWN_HOSTS }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            poetry run python scripts/deploy_full_site.py --dry-run
+            poetry run python scripts/deploy_full_site.py --dry-run --remote
           else
             poetry run python scripts/deploy_full_site.py
           fi

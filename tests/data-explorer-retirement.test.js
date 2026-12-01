@@ -23,22 +23,7 @@ test('retains the hardened data explorer source as an internal prototype', () =>
 
 test('excludes the prototype from uploads and prunes a stale public copy', () => {
   assert.ok(!pythonTuple('_DEPLOY_DIRS').includes('tools/active/dataexplorer'));
-  assert.deepEqual(
-    pythonTuple('_REMOTE_INTERNAL_PRUNE_DIRS'),
-    ['tools/active/dataexplorer'],
-  );
-  assert.match(
-    deploy,
-    /_REMOTE_PRUNE_TARGETS\s*:[^=]*=\s*\(\s*\*_REMOTE_PRUNE_DIRS,\s*\*_REMOTE_INTERNAL_PRUNE_DIRS,\s*\)/,
-  );
-  assert.match(
-    deploy,
-    /remote_prune_dirs:\s*Iterable\[str\]\s*=\s*_REMOTE_PRUNE_TARGETS/,
-  );
-  assert.match(
-    deploy,
-    /len\(_REMOTE_INTERNAL_PRUNE_DIRS\)[\s\S]*internal[\s\S]*prototype director/,
-  );
+  assert.match(deploy, /push_files\(files, repo_root, cfg, prune_remote=True\)/);
   assert.match(deploymentGuide, /tools\/active\/dataexplorer\/.*Internal prototype/s);
 });
 

@@ -195,7 +195,7 @@ class FTPSRemote:
     def listdir_attr(self, remote_path: str):
         entries = []
         try:
-            listing = self._ftp.mlsd(remote_path)
+            listing = self._ftp.mlsd(remote_path, facts=["type", "size"])
             for filename, facts in listing:
                 entry_type = facts.get("type", "").lower()
                 if entry_type in {"cdir", "pdir"}:
@@ -206,7 +206,13 @@ class FTPSRemote:
                     mode = stat.S_IFLNK
                 else:
                     mode = stat.S_IFREG
-                entries.append(SimpleNamespace(filename=filename, st_mode=mode))
+                try:
+                    size = int(facts.get("size", 0) or 0)
+                except ValueError:
+                    size = 0
+                entries.append(
+                    SimpleNamespace(filename=filename, st_mode=mode, st_size=size)
+                )
         except ftplib.error_perm as exc:
             raise _ftp_error(exc, remote_path) from exc
         return entries
