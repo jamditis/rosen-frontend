@@ -218,8 +218,9 @@ done here.
 2. Done on 2026-12-01: `RECORD-00032` holds the panel's video description in
    place of the ABC transcript. The video has no captions, so a full
    transcript would have to be made by hand.
-3. Rule on the three duplicate pairs: `RECORD-00387`/`RECORD-00700`,
-   `RECORD-00068`/`RECORD-00069`, `RECORD-00749`/`RECORD-00777`.
+3. Done on 2026-12-01: the curator kept `RECORD-00700`, `RECORD-00069`, and
+   `RECORD-00749`, and retired `RECORD-00387`, `RECORD-00068`, and `RECORD-00777`.
+   `data/fixes/apply-2026-12-01-duplicate-rulings.js` applies the rulings.
 4. Clean capture chrome out of `raw_text` for the boilerplate groups, starting
    with the 19 Wayback page captures. Where the article starts and ends inside
    each capture is a per-site judgment, and some captures may hold no article
