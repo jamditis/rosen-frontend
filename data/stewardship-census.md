@@ -2,7 +2,7 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `ac8213d81319e1066ac19192ccee000b74b5c86a` (input files clean)
+Input commit: `933b037e52c601b3ce6de0250b2137cda4bbfe10` (input files clean)
 
 ## Record reconciliation
 
@@ -48,7 +48,7 @@ Classification is `first_match`; every omitted source row appears in exactly one
 
 ## Graph coverage
 
-Entities: 7,487 source, 7,487 runtime. Relationship assertions: 11,202.
+Entities: 7,486 source, 7,486 runtime. Relationship assertions: 11,202.
 
 | Group | Source rows | Source rows with assertions | Assertions | Published rows | Published rows with assertions |
 | --- | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Baseline data commit: `5d3d5351346a9712de4f54d95e69ba0f410c6efd`.
 | generated thread containers | 8 | 10 | +2 |
 | injected records | 1 | 1 | 0 |
 | published total | 26,616 | 27,064 | +448 |
-| entities | 8,150 | 7,487 | -663 |
+| entities | 8,150 | 7,486 | -664 |
 | relationships | 12,556 | 11,202 | -1,354 |
 
 - PR #751 verified the previously held curated batch and regenerated the runtime corpus.
