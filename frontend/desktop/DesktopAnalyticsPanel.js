@@ -1,5 +1,5 @@
-import { html } from '../html.js?v=3.8.89';
-import AnalyticsDashboard from '../components/AnalyticsDashboard.js?v=3.8.89';
+import { html } from '../html.js?v=3.8.90';
+import AnalyticsDashboard from '../components/AnalyticsDashboard.js?v=3.8.90';
 
 const DesktopAnalyticsPanel = ({ onRecordResults, onOpenStandard }) => html`
   <div className="desktop-analytics-panel archive-density--compact">

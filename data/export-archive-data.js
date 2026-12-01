@@ -108,7 +108,8 @@ export function processRecord(row, index, type, relationshipsMap, authoredExcerp
   const tags = cleanTags(rawTags);
   const date = formatDate(rawDate);
   const pub = rawPub.trim();
-  const title = rawTitle.trim();
+  // Some social source titles carry the post's line breaks; a title is one line.
+  const title = rawTitle.replace(/\s+/g, ' ').trim();
 
   const displayTitle = (type === 'social' && title.length > 100)
     ? title.substring(0, 100) + '...'
@@ -522,7 +523,7 @@ async function main() {
     const firstRow = posts[0].row;
     const rootId = firstRow.id || firstRow.ID;
     const threadId = threadIdByRoot.get(rootId);
-    let titleText = (firstRow.raw_text || firstRow.excerpt || '').trim();
+    let titleText = (firstRow.raw_text || firstRow.excerpt || '').replace(/\s+/g, ' ').trim();
     titleText = titleText.replace(/https?:\/\/\S+/g, '').replace(/^(@\S+\s*)+/, '').trim();
     const sentEnd = titleText.search(/[.!?]\s/);
     if (sentEnd > 0 && sentEnd < 100) {
@@ -651,7 +652,7 @@ async function main() {
       if (record.title === '[Bluesky Thread]' || record.title.startsWith('[Bluesky Thread]')) {
         const firstPost = record.thread_data.posts[0];
         if (firstPost && firstPost.content) {
-          let titleText = firstPost.content.trim();
+          let titleText = firstPost.content.replace(/\s+/g, ' ').trim();
           titleText = titleText.replace(/https?:\/\/\S+/g, '').trim();
           titleText = titleText.replace(/^(@\S+\s*)+/, '').trim();
           const sentenceEnd = titleText.search(/[.!?]\s/);
