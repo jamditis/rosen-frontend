@@ -124,4 +124,12 @@ describe('shared-opening audit corrections (#864)', () => {
     assert.ok(!panel.raw_text.includes(ABC_TRANSCRIPT_OPENING), 'the CUNY panel must not carry the ABC transcript');
     assert.ok(panel.raw_text.includes(panel.pull_quote), 'the pull quote comes from the panel text');
   });
+
+  it('dates RECORD-00691 by the posting line in its own capture', () => {
+    const record = byId.get('RECORD-00691');
+    const posted = /Posted (\w+ \d{1,2}, \d{4})/.exec(record.raw_text);
+    assert.ok(posted, 'the HuffPost capture carries a posting line');
+    const iso = new Date(`${posted[1]} UTC`).toISOString().slice(0, 10);
+    assert.equal(record.publication_date, iso);
+  });
 });

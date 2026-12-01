@@ -228,9 +228,13 @@ done here.
    the archive CSV through the csv-parse reader in
    `pressthink_2004_2008_gap.py`, so its row count and title index match the
    archive.
-6. Two dates that turned up on the way: `RECORD-00691` is dated 2008-01-01, but
-   the post it mirrors, `RECORD-00361`, is 2008-06-16. `RECORD-00678` is dated
-   2005-12-01 against `RECORD-00355`'s Q&A of 2005-12-13.
+6. Two dates that turned up on the way. `RECORD-00691` was dated 2008-01-01, a
+   placeholder; its capture says "Posted June 16, 2008", so on 2026-12-01
+   `data/fixes/fix-2026-12-record-00691-date.js` set it to 2008-06-16, the date of
+   `RECORD-00361`. `RECORD-00678` is still dated 2005-12-01 against
+   `RECORD-00355`'s Q&A of 2005-12-13. Its capture has no posting line, but it
+   links to a 2005-12-14 item and Wayback captured it on 2005-12-16, so it was
+   posted between those two days. A curator needs to set the exact date.
 
 ## Reproducing
 
