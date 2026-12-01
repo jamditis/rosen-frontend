@@ -3,8 +3,9 @@
  *
  * Some social source rows carry line breaks in their title column, copied
  * from the opening of the post. A record card, a browser tab, and a feed item
- * all expect one line, so the exporter collapses runs of whitespace in every
- * title it writes, generated thread titles included.
+ * all expect one line, so the exporter turns each line break, with the spaces
+ * around it, into one space. Other spacing, such as the non-breaking spaces some
+ * titles use on purpose, is left alone.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,6 +22,16 @@ describe('exported titles', () => {
       raw_text: 'Three of the most powerful words in journalism:\n\n"Help us investigate."',
     }, 0, 'social', {});
     assert.equal(record.title, 'Three of the most powerful words in journalism: "Help us investigate..."');
+  });
+
+  it('keeps non-breaking spaces a source title uses on purpose', () => {
+    const record = processRecord({
+      id: 'RECORD-99999',
+      title: 'Why Trump Is Winning and the\u00a0Press\u00a0Is\u00a0Losing',
+      url: 'https://example.invalid/essay',
+      publication_date: '2016-01-01',
+    }, 0, 'article', {});
+    assert.equal(record.title, 'Why Trump Is Winning and the\u00a0Press\u00a0Is\u00a0Losing');
   });
 
   it('leaves no published title with a line break', () => {
