@@ -1,6 +1,6 @@
-import { html } from '../html.js?v=3.8.91';
-import RecordModal from './RecordModal.js?v=3.8.91';
-import { deriveNavFlags } from '../utils/modalNav.js?v=3.8.91';
+import { html } from '../html.js?v=3.8.92';
+import RecordModal from './RecordModal.js?v=3.8.92';
+import { deriveNavFlags } from '../utils/modalNav.js?v=3.8.92';
 
 /**
  * Single owner for "render the selected record."

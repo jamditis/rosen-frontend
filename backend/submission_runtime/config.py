@@ -31,9 +31,13 @@ MAX_SHEET_ROW = positive_int_from_env("ROSEN_MAX_SHEET_ROW", 5_000_000)
 
 THEMATIC_CATEGORIES = [
     "Audience & Public Engagement",
+    "Campaign & Election Coverage",
     "Journalism Education",
     "Journalism Theory & Practice",
+    "Objectivity & the View from Nowhere",
     "Politics & Democracy",
     "Press & Media Criticism",
+    "Public & Civic Journalism",
+    "Savvy & Insider Journalism",
     "Technology & Digital Media",
 ]

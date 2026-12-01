@@ -1,6 +1,6 @@
-import { html } from '../html.js?v=3.8.91';
+import { html } from '../html.js?v=3.8.92';
 import { Compass, ExternalLink, Sparkles } from 'lucide-react';
-import StartHerePage, { SelectedFindings } from '../components/StartHerePage.js?v=3.8.91';
+import StartHerePage, { SelectedFindings } from '../components/StartHerePage.js?v=3.8.92';
 
 const DesktopStartPanel = ({
   mode = 'start',

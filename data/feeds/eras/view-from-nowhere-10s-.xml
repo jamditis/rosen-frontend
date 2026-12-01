@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the View from Nowhere (10s) era</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 02:21:05 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:32:58 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/view-from-nowhere-10s-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -16,6 +16,7 @@
     <description>Rosen and Brandel call on newsrooms to adopt a &apos;citizens agenda&apos; model for campaign coverage, centering voters&apos; information needs rather than horse race narratives. They announce a partnership between Hearken and the Membership Puzzle Project to support newsrooms willing to rethink election coverage.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Is your organization thinking about membership? Take some ideas and maybe some money from the Membership Puzzle Project</title>
@@ -80,6 +81,8 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Technology &amp; Digital Media</category>
     <category>Politics &amp; Democracy</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Center for Media at Risk launch symposium</title>
@@ -117,6 +120,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Is trust-based journalism the future? Jay Rosen thinks so</title>
@@ -136,6 +140,7 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Technology &amp; Digital Media</category>
     <category>Politics &amp; Democracy</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>NYU to launch Membership Puzzle Project</title>
@@ -182,6 +187,7 @@
     <description>Extended transcript of Rosen&apos;s interview with Peter Kafka covering the press under Trump. Rosen discusses threat modeling for press freedom, the weakening of reality as a constraint in politics, why journalists should stop interviewing Kellyanne Conway without journalistic rationale, and the lessons of David Fahrenthold&apos;s transparent reporting methods.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Maximize trust: Jay Rosen on covering the Trump administration</title>
@@ -236,6 +242,7 @@
     <description>On the Media features Rosen explaining why &apos;the view from nowhere&apos; -- journalism&apos;s claim to a God&apos;s-eye objectivity -- is a harmful myth that undermines trust and prevents reporters from telling audiences what they actually know to be true.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>NYU and De Correspondent launch new laboratory for community supported investigative news</title>
@@ -253,6 +260,7 @@
     <description>Stowe Boyd discusses and amplifies Rosen&apos;s concept of &apos;the view from nowhere,&apos; explaining how journalism&apos;s claim to objectivity masks real ideological choices and why this matters more than ever in the Trump era.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>The thin legitimacy of social media as a news source</title>
@@ -272,6 +280,9 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Civic journalism, engaged journalism: Tracing the connections</title>
@@ -281,6 +292,7 @@
     <description>Geneva Overholser traces the connections between the 1990s civic journalism movement and the 2010s engaged journalism practices for the Democracy Fund. She argues that while civic journalism was resisted by newsrooms in the 1990s (only 7% of AP managing editors strongly agreed with it), its core principle of richer conversation with audiences has come into widespread practice. The piece positions engaged journalism as a &apos;much-evolved descendant&apos; of civic journalism.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Donald Trump is crashing the system. Journalists need to build a new one.</title>
@@ -291,6 +303,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Jay Rosen&apos;s NYU students dig deeper into disruption of news business</title>
@@ -325,6 +338,8 @@
     <pubDate>Tue, 24 Feb 2015 00:00:00 GMT</pubDate>
     <description>Article discusses the Brian Williams controversy over false reporting and mentions Jay Rosen in relation to media credibility issues. The piece appears to reference Rosen&apos;s commentary on the Williams situation.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Journalism Professor Rosen on changing nature of news</title>
@@ -353,6 +368,7 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Blogging and the new public intellectual</title>
@@ -389,6 +405,7 @@
     <description>Nieman Lab highlights Rosen&apos;s PressThink blog post using the Old and New Testaments as a framework for discussing the age of mass media. Rosen argues that journalism&apos;s &apos;new testament fundamentalism&apos; -- its rigid objectivity -- was &apos;arrogance born of monopoly&apos; that is now giving way as journalists begin blogging, using social media, and recognizing that their business model is broken.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Summer reading 2013: Getting the connections right</title>
@@ -398,6 +415,7 @@
     <description>Nieman Lab excerpts Rosen&apos;s 1996 book &apos;Getting the Connections Right&apos; as part of its Summer Reading series. The excerpt contrasts journalism&apos;s obsession with &apos;getting the separations right&apos; (editorial vs. business, facts vs. values, news vs. opinion) with Rosen&apos;s argument that the deeper challenge is getting the connections right -- between journalism and the public, between facts and values, between the editorial product and civic life.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Defining journalists - and their rights</title>
@@ -407,6 +425,7 @@
     <description>Article discusses the definition of journalists and their rights in the context of citizen journalism and blogger protections. Mentions Jay Rosen of NYU&apos;s journalism program in the context of discussing citizen journalism and how it relates to traditional journalism.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Press Publish 3: Jay Rosen on the public, how the press thinks, and the production of innocence</title>
@@ -416,6 +435,8 @@
     <description>Joshua Benton interviews Rosen for the Nieman Lab Press Publish podcast, covering his entry into journalism academia, the influence of James Carey and Neil Postman, the Lippmann-Dewey debate, the rise and quasi-fall of civic journalism, why horse race journalism needs improvement, and what Rosen calls &apos;the production of innocence&apos; -- journalism&apos;s way of distancing itself from its own role in political outcomes.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Don&apos;t bust bogus &quot;hype&quot;</title>
@@ -434,6 +455,7 @@
     <description>A Wonkblog post by Rosen about how political polarization has undermined the press. The original content is no longer available at this URL.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Jay Rosen on our media malaise: Who will tell the people?</title>
@@ -452,6 +474,8 @@
     <description>Nieman Lab covers the launch of a citizens agenda project between The Guardian and NYU&apos;s Studio 20, led by Rosen and Amanda Michel. The project applies civic journalism principles to the 2012 election, asking voters what issues matter most rather than following the horse race. Digital First Media partners to tailor findings to local coverage.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Jay Rosen called NPR report on abortion &apos;he said she said&apos; journalism</title>
@@ -460,6 +484,7 @@
     <pubDate>Wed, 14 Sep 2011 00:00:00 GMT</pubDate>
     <description>NPR&apos;s public editor responds to Rosen&apos;s critique that an NPR abortion report exemplified &apos;he said, she said&apos; journalism. While the editor defends the reporter, he partly agrees with Rosen that NPR should directly investigate the safety claims rather than leaving the matter only to the courts.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   </channel>
 </rss>

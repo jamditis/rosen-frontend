@@ -24,6 +24,22 @@
       {
         "name": "Audience & Public Engagement",
         "description": "Reader/viewer participation, community interaction, audience evolution from passive consumers to active participants, user-generated content, public journalism, and the changing relationship between journalists and their audiences. Includes the shift from broadcast to participatory media."
+      },
+      {
+        "name": "Objectivity & the View from Nowhere",
+        "description": "Critiques of objectivity as practiced: the view from nowhere, he said/she said reporting, false balance, both-sides framing, and the production of innocence."
+      },
+      {
+        "name": "Public & Civic Journalism",
+        "description": "Public journalism, civic journalism, and the effort to connect the press to public life, including audience atomization overcome and the citizens' role in news."
+      },
+      {
+        "name": "Savvy & Insider Journalism",
+        "description": "The church of the savvy, access journalism, verification in reverse, rollout journalism, and press coverage that adopts the insider's view of politics."
+      },
+      {
+        "name": "Campaign & Election Coverage",
+        "description": "How the press covers campaigns and elections: horse-race journalism, the citizens agenda, and \"not the odds but the stakes.\""
       }
     ],
     "key_concepts": [

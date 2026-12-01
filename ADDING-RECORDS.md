@@ -104,6 +104,10 @@ Pick from these (use the exact spelling):
 - `Audience & Public Engagement`
 - `Technology & Digital Media`
 - `Journalism Education`
+- `Objectivity & the View from Nowhere`
+- `Public & Civic Journalism`
+- `Savvy & Insider Journalism`
+- `Campaign & Election Coverage`
 
 You can combine them: `Press & Media Criticism, Politics & Democracy`
 
