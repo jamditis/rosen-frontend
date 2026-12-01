@@ -107,13 +107,20 @@ export function interviewText(htmlBytes) {
   const start = page.indexOf('<div class="date">');
   const end = page.indexOf('<div class="comments-head">');
   if (start < 0 || end < start) throw new Error('the page no longer has the expected post markup');
-  const text = page.slice(start, end)
-    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
+  let markup = page.slice(start, end)
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|h\d|blockquote|li|div)>/gi, '\n\n')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<\/(p|h\d|blockquote|li|div)>/gi, '\n\n');
+  // Strip until nothing changes, so a tag rebuilt by one pass is caught by the next.
+  let previous;
+  do {
+    previous = markup;
+    markup = markup.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<[^>]*>/g, '');
+  } while (markup !== previous);
+  // &lt; and &gt; stay encoded, so decoding cannot create a tag; the check below
+  // refuses any entity left undecoded.
+  const text = markup
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\r/g, '')
     .replace(/[ \t]+/g, ' ')
@@ -128,7 +135,7 @@ export function interviewText(htmlBytes) {
   if (!body.endsWith('Posted by Jay Rosen at December 5, 2003 6:26 PM')) {
     throw new Error('the post does not end with its byline');
   }
-  if (/&[a-z]+;|�/.test(body)) throw new Error('the body still holds an undecoded character');
+  if (/&[a-z]+;|�|[<>]/.test(body)) throw new Error('the body still holds markup or an undecoded character');
   return body;
 }
 
