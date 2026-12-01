@@ -141,6 +141,6 @@ describe('archival research and data surfaces', () => {
       /for \(const viewport of VIEWPORTS\) \{\s*const page = await context\.newPage\(\);\s*try \{[\s\S]*?for \(const route of ROUTES\)[\s\S]*?finally \{\s*await page\.close\(\);\s*\}/,
       'each viewport must use a fresh page so session history cannot reach Chromium\'s cap',
     );
-    assert.match(guide, /walks 41 route states at mobile, tablet, and desktop/);
+    assert.match(guide, /walks 44 route states at mobile, tablet, and desktop/);
   });
 });

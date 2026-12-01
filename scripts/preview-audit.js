@@ -203,6 +203,12 @@ const ROUTES = [
     verifyEntityRecordFlow: true,
   },
   { slug: 'about',              url: '/#about' },
+  // Hidden extra (#754); the curator cleared it for audit artifacts in #876.
+  { slug: 'nowhere',            url: '/#nowhere' },
+  // The typewriter extra turns on only in answer to typed input, so the audit types it.
+  { slug: 'archive-typewriter', url: '/', dismissWelcome: true, typePressthink: true },
+  // Five fast clicks on one category raise the broken-record note.
+  { slug: 'archive-broken-record', url: '/', dismissWelcome: true, repeatCategory: 'Journalism Education' },
   { slug: 'analytics',          url: '/#analytics' },
   { slug: 'analytics-query-results', url: '/#analytics', verifyQueryResults: true },
   { slug: 'record-article',     url: '/?record=RECORD-00802', archiveDetails: 'require', verifyRecordReading: 'article' },
@@ -1442,6 +1448,34 @@ async function auditOne(page, route, viewport, setApplicationNetworkCapture = ()
       await dismissWelcome.click();
       await dismissWelcome.waitFor({ state: 'hidden' });
     }
+  }
+  if (route.typePressthink) {
+    // Type outside any form field, as a reader would, then confirm the treatment.
+    await page.evaluate(() => {
+      if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    });
+    await page.keyboard.type('pressthink');
+    await page.waitForFunction(() => document.body.classList.contains('archive-typewriter-egg'), null, { timeout: 3000 })
+      .catch(() => {
+        throw new Error(`${route.slug}: typing "pressthink" did not turn on the typewriter treatment`);
+      });
+  }
+  if (route.repeatCategory) {
+    // Below the lg breakpoint the filters sit in a drawer, so open it first.
+    const openFilters = page.getByRole('button', { name: 'Open archive filters' });
+    const compact = await openFilters.isVisible().catch(() => false);
+    if (compact) await openFilters.click();
+    const category = page.getByRole('checkbox', { name: route.repeatCategory, exact: true }).first();
+    await category.scrollIntoViewIfNeeded();
+    for (let click = 0; click < 5; click += 1) await category.click();
+    if (compact) await page.getByRole('button', { name: 'Close archive filters' }).click();
+    const note = page.locator('.archive-egg-note').first();
+    await note.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {
+      throw new Error(`${route.slug}: five clicks on ${route.repeatCategory} did not raise the broken-record note`);
+    });
+    // Let the record grid finish its brief skip before the screenshot and scan.
+    await page.waitForTimeout(1000);
+    await note.scrollIntoViewIfNeeded();
   }
   if (route.screenshotResults) {
     await page.locator('.archive-results-toolbar').scrollIntoViewIfNeeded();

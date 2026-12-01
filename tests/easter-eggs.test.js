@@ -416,3 +416,28 @@ describe('the house rules', () => {
     );
   });
 });
+
+// #876: the curator cleared #nowhere for audit artifacts (2026-11-08), so the
+// hidden route gets the same WCAG and layout-shift checks as every other page.
+it('the preview audit covers the hidden #nowhere route', () => {
+  const audit = fs.readFileSync(new URL('../scripts/preview-audit.js', import.meta.url), 'utf8');
+  assert.match(audit, /slug: 'nowhere',\s*url: '\/#nowhere'/);
+});
+
+it('the preview audit types the typewriter sequence and checks its treatment', () => {
+  const audit = fs.readFileSync(new URL('../scripts/preview-audit.js', import.meta.url), 'utf8');
+  const typewriter = fs.readFileSync(new URL('../frontend/services/typewriterEgg.js', import.meta.url), 'utf8');
+  const treatmentClass = /TYPEWRITER_CLASS = '([^']+)'/.exec(typewriter)[1];
+  assert.match(audit, /slug: 'archive-typewriter',[^\n]*typePressthink: true/);
+  assert.match(audit, /keyboard\.type\('pressthink'\)/);
+  assert.ok(audit.includes(`classList.contains('${treatmentClass}')`), 'the audit waits for the real treatment class');
+});
+
+it('the preview audit raises the broken-record note with the real click count', () => {
+  const audit = fs.readFileSync(new URL('../scripts/preview-audit.js', import.meta.url), 'utf8');
+  const eggs = fs.readFileSync(new URL('../frontend/utils/easterEggs.js', import.meta.url), 'utf8');
+  const clicks = Number(/BROKEN_RECORD_CLICKS = (\d+)/.exec(eggs)[1]);
+  assert.match(audit, /slug: 'archive-broken-record',[^\n]*repeatCategory: '/);
+  assert.ok(audit.includes(`click < ${clicks};`), `the audit clicks the category ${clicks} times`);
+  assert.match(audit, /\.archive-egg-note/);
+});
