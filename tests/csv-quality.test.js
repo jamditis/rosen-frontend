@@ -2695,7 +2695,8 @@ describe('extracted_entities.csv', () => {
       ['P1050', { recordId: 'RECORD-00137', phrase: 'Dan Gillmor' }],
       ['P1929', { recordId: 'RECORD-00544', phrase: 'Karen Schneider' }],
       ['P2092', { recordId: 'RECORD-00410', phrase: 'Danny Schecter' }],
-      ['P2178', { recordId: 'RECORD-00673', phrase: 'Jules Boykoff' }],
+      // P2178 (Jules M. Boykoff) was read from a related-articles byline around
+      // RECORD-00673; the 2026-12-01 chrome trim removed it with its evidence (#864).
       ['W0571', { recordId: 'RECORD-00123', phrase: 'article about the Sacramento Bee' }],
       ['W0573', { recordId: 'RECORD-00487', phrase: 'PowerLine' }],
     ]);

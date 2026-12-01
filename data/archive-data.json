@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T03:24:25.131Z",
+  "generated": "2026-12-01T03:29:50.873Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -771759,17 +771759,6 @@
       "totalMentions": 1
     },
     {
-      "id": "P2178",
-      "type": "Person",
-      "name": "Jules M. Boykoff",
-      "normalizedName": "Jules M. Boykoff",
-      "role": "Media Scholar",
-      "affiliation": "None",
-      "prominence": 5,
-      "firstMentionRecordId": "RECORD-00673",
-      "totalMentions": 1
-    },
-    {
       "id": "P2179",
       "type": "Person",
       "name": "Steve Inskeep",
@@ -824616,7 +824605,6 @@
     "Judy Woodruff",
     "Jules",
     "Jules Crittenden",
-    "Jules M. Boykoff",
     "Jules Witcover",
     "Julia Angwin",
     "Julia Croner",
