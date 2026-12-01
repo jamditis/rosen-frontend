@@ -102,3 +102,9 @@ several issues into one pull request. Do not spawn subagents on the Fable model.
 
 Joe merges and deploys. When a pull request is green, start the next issue on a
 branch stacked on it. Report at the end, not after each pull request.
+
+## Deploy once per work session, not per merge
+
+Each PressThink deploy uploads the whole site. Merge PRs as they go green, then
+deploy once when the session's batch of work is done, or leave it to Friday's
+scheduled run.
