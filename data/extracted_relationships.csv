@@ -11488,3 +11488,93 @@ RECORD-00916_REL_001,RECORD-00916,P0005,Jay Rosen,Affiliated With,O0049,NYU,NYU�
 RECORD-00916_REL_002,RECORD-00916,P2722,Brian Morrissey,Mentions,P0005,Jay Rosen,Host: Brian Morrissey
 Guest: Jay Rosen,0.9,2026-12-01
 RECORD-00917_REL_001,RECORD-00917,P2723,Ben Orner,Affiliated With,O0568,Roanoke Times,Inform Roanoke Times coverage,0.9,2026-12-01
+TUMBLR-00002_REL_001,TUMBLR-00002,W1268,The Euro Crisis Song,Published In,O0158,The Guardian,"The Euro Crisis Song, brought to you by The Guardian and Studio 20.",0.85,2026-12-01
+TUMBLR-00002_REL_002,TUMBLR-00002,W1268,The Euro Crisis Song,Published In,O0179,Studio 20,"The Euro Crisis Song, brought to you by The Guardian and Studio 20.",0.85,2026-12-01
+TUMBLR-00004_REL_001,TUMBLR-00004,W1269,My Water’s On Fire Tonight (The Fracking Song),Published In,O0179,Studio 20,Studio 20 & ProPublica present….
+My Water’s On Fire Tonight (The Fracking Song).,0.85,2026-12-01
+TUMBLR-00004_REL_002,TUMBLR-00004,W1269,My Water’s On Fire Tonight (The Fracking Song),Published In,O0115,ProPublica,Studio 20 & ProPublica present….
+My Water’s On Fire Tonight (The Fracking Song).,0.85,2026-12-01
+TUMBLR-00004_REL_003,TUMBLR-00004,P2724,Abrahm Lustgarten,Affiliated With,O0115,ProPublica,by Abrahm Lustgarten and the rest of ProPublica’s frack squad.,0.85,2026-12-01
+TUMBLR-00005_REL_001,TUMBLR-00005,P0762,David Carr,Affiliated With,O0002,The New York Times,"David Carr
+, New York Times.",0.85,2026-12-01
+TUMBLR-00005_REL_002,TUMBLR-00005,P0762,David Carr,Discusses,W1269,My Water’s On Fire Tonight (The Fracking Song),"Investigative reporting with a back beat.
+David Carr
+, New York Times. May 11th, 2011 via Twitter, after seeing My Water’s on Fire Tonight.",0.85,2026-12-01
+TUMBLR-00009_REL_001,TUMBLR-00009,P1225,Jason Samuels,Affiliated With,O0179,Studio 20,Studio 20 Professor Jason Samuels produced Soledad O'Brien’s live one-hour exclusive interview,0.85,2026-12-01
+TUMBLR-00009_REL_002,TUMBLR-00009,P1225,Jason Samuels,Affiliated With,O0015,CNN,"last night on CNN, Studio 20 Professor Jason Samuels produced Soledad O'Brien’s live one-hour exclusive interview",0.85,2026-12-01
+TUMBLR-00009_REL_003,TUMBLR-00009,P0109,Soledad O'Brien,Interviewed,P2725,Feisal Abdul Rauf,Soledad O'Brien’s live one-hour exclusive interview with Imam Feisal of the controversial Park 51 project,0.85,2026-12-01
+TUMBLR-00009_REL_004,TUMBLR-00009,P2725,Feisal Abdul Rauf,Affiliated With,O2254,Park51,Imam Feisal of the controversial Park 51 project,0.85,2026-12-01
+TUMBLR-00017_REL_001,TUMBLR-00017,P2515,Tim Stenovec,Affiliated With,O0179,Studio 20,Congratulations to Studio 20’s Tim Stenovec for getting his Local East Village video,0.85,2026-12-01
+TUMBLR-00017_REL_002,TUMBLR-00017,P2515,Tim Stenovec,Published In,O0034,The Huffington Post,Tim Stenovec for getting his Local East Village video on a makeshift Hare Krishna center
+picked up
+by the Huffington Post!,0.85,2026-12-01
+TUMBLR-00020_REL_001,TUMBLR-00020,W1270,The Studio 20 @ NYU Explainer,Discusses,O0179,Studio 20,Wonder why we say Studio 20 is unlike any other journalism program out there? Curious about what we do?,0.85,2026-12-01
+TUMBLR-00039_REL_001,TUMBLR-00039,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,Listen to an interview with Studio 20 Professor Jay Rosen from the Blog World and New Media Expo in Las Vegas.,0.85,2026-12-01
+TUMBLR-00039_REL_002,TUMBLR-00039,P0005,Jay Rosen,Discusses,O0179,Studio 20,Rosen talks about the Studio 20 program near the end.,0.85,2026-12-01
+TUMBLR-00040_REL_001,TUMBLR-00040,W1039,Rebooting the News,Authored By,P0005,Jay Rosen,A weekly podcast on news and technology with Studio 20 Professor Jay Rosen and Dave Winer.,0.85,2026-12-01
+TUMBLR-00040_REL_002,TUMBLR-00040,W1039,Rebooting the News,Authored By,P0290,Dave Winer,A weekly podcast on news and technology with Studio 20 Professor Jay Rosen and Dave Winer.,0.85,2026-12-01
+TUMBLR-00041_REL_001,TUMBLR-00041,P2726,Dean Olsher,Affiliated With,O0179,Studio 20,Studio 20 Professor Dean Olsher is also a musician.,0.85,2026-12-01
+TUMBLR-00042_REL_001,TUMBLR-00042,P2726,Dean Olsher,Affiliated With,O0179,Studio 20,This question is at the heart of Studio 20
+Professor Dean Olsher
+’s debut book.,0.85,2026-12-01
+TUMBLR-00043_REL_001,TUMBLR-00043,W1043,National Explainer,Authored By,P0005,Jay Rosen,What’s an explainer? Studio 20
+Professor Jay Rosen
+explores a new niche in journalism.
+Read his detailed post,0.85,2026-12-01
+TUMBLR-00043_REL_002,TUMBLR-00043,W1043,National Explainer,Published In,O0033,PressThink,Read his detailed post
+on PressThink.,0.85,2026-12-01
+TUMBLR-00043_REL_003,TUMBLR-00043,P0005,Jay Rosen,Discusses,C1047,Explainer journalism,What’s an explainer? Studio 20
+Professor Jay Rosen
+explores a new niche in journalism.,0.85,2026-12-01
+TUMBLR-00044_REL_001,TUMBLR-00044,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,Keep up with Studio 20 on Twitter.
+Professors
+Jay Rosen
+and
+Jason Samuels,0.85,2026-12-01
+TUMBLR-00044_REL_002,TUMBLR-00044,P1225,Jason Samuels,Affiliated With,O0179,Studio 20,Keep up with Studio 20 on Twitter.
+Professors
+Jay Rosen
+and
+Jason Samuels,0.85,2026-12-01
+TUMBLR-00045_REL_001,TUMBLR-00045,P0005,Jay Rosen,Affiliated With,O0049,NYU,"I teach journalism at NYU, write the blog PressThink",0.85,2026-12-01
+TUMBLR-00045_REL_002,TUMBLR-00045,P0005,Jay Rosen,Published In,O0033,PressThink,"I teach journalism at NYU, write the blog PressThink",0.85,2026-12-01
+TUMBLR-00045_REL_003,TUMBLR-00045,P0005,Jay Rosen,Affiliated With,O0456,NewAssignment.Net,"write the blog PressThink, direct NewAssignment.Net, and try to grok new media.",0.85,2026-12-01
+TUMBLR-00045_REL_004,TUMBLR-00045,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,"Jay Rosen, Studio 20 Professor",0.85,2026-12-01
+TUMBLR-00046_REL_001,TUMBLR-00046,P0005,Jay Rosen,Originated By,C1331,Mindcasting,"On Twitter, mindcasting is the new lifecasting
+The L.A. TImes interviewed Studio 20
+Professor Jay Rosen
+about the term he coined",0.85,2026-12-01
+TUMBLR-00046_REL_002,TUMBLR-00046,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,The L.A. TImes interviewed Studio 20
+Professor Jay Rosen,0.85,2026-12-01
+TUMBLR-00047_REL_001,TUMBLR-00047,P0005,Jay Rosen,Discusses,C1200,Read-write Web,"traditional reporters from really exploring what the Web — the two-way Web, the read-write, back-and-forth nature of the Web — can do for their reporting.",0.85,2026-12-01
+TUMBLR-00047_REL_002,TUMBLR-00047,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,"Jay Rosen
+, Studio 20 Professor.",0.85,2026-12-01
+TUMBLR-00048_REL_001,TUMBLR-00048,P1225,Jason Samuels,Affiliated With,O0179,Studio 20,Studio 20 Professor
+Jason Samuels
+was named senior producer,0.85,2026-12-01
+TUMBLR-00048_REL_002,TUMBLR-00048,W1271,Heart of the City,Published In,O2255,Black Entertainment Television,"Heart of the City
+,” a prime time documentary airing on Black Entertainment Television.",0.85,2026-12-01
+TUMBLR-00049_REL_001,TUMBLR-00049,P0005,Jay Rosen,Discusses,C0614,Ethic of the Link,Watch Studio 20
+Professor Jay Rosen
+discuss the ethic of the link.,0.85,2026-12-01
+TUMBLR-00049_REL_002,TUMBLR-00049,P0005,Jay Rosen,Affiliated With,O0179,Studio 20,Watch Studio 20
+Professor Jay Rosen,0.85,2026-12-01
+TUMBLR-00050_REL_001,TUMBLR-00050,W1039,Rebooting the News,Authored By,P0005,Jay Rosen,"Professor Jay Rosen
+,
+Dave Winer
+and special guest
+Jeff Jarvis
+discuss live web search, web sites becoming streams, and Studio 20 on their weekly podcast,
+Rebooting The News",0.85,2026-12-01
+TUMBLR-00050_REL_002,TUMBLR-00050,W1039,Rebooting the News,Authored By,P0290,Dave Winer,"Professor Jay Rosen
+,
+Dave Winer
+and special guest
+Jeff Jarvis
+discuss live web search, web sites becoming streams, and Studio 20 on their weekly podcast,
+Rebooting The News",0.85,2026-12-01
+TUMBLR-00050_REL_003,TUMBLR-00050,W1039,Rebooting the News,Mentions,P0010,Jeff Jarvis,Dave Winer
+and special guest
+Jeff Jarvis
+discuss live web search,0.85,2026-12-01
+TUMBLR-00050_REL_004,TUMBLR-00050,P0005,Jay Rosen,Discusses,O0179,Studio 20,"discuss live web search, web sites becoming streams, and Studio 20 on their weekly podcast",0.85,2026-12-01
