@@ -224,9 +224,10 @@ done here.
    with the 19 Wayback page captures. Where the article starts and ends inside
    each capture is a per-site judgment, and some captures may hold no article
    at all, so a curator should review it rather than leave it to a regex.
-5. `backend/scripts/pressthink_sitemap_gap.py` reads the archive CSV with the
-   same Python reader and has the same row split. It has no fingerprint tier,
-   but its row count and title index are affected.
+5. Done on 2026-12-01: `backend/scripts/pressthink_sitemap_gap.py` now reads
+   the archive CSV through the csv-parse reader in
+   `pressthink_2004_2008_gap.py`, so its row count and title index match the
+   archive.
 6. Two dates that turned up on the way: `RECORD-00691` is dated 2008-01-01, but
    the post it mirrors, `RECORD-00361`, is 2008-06-16. `RECORD-00678` is dated
    2005-12-01 against `RECORD-00355`'s Q&A of 2005-12-13.
