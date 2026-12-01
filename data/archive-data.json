@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:03:16.464Z",
+  "generated": "2026-12-01T04:09:30.529Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -690673,7 +690673,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0305"
+      ]
     },
     {
       "id": "TUMBLR-00093",
@@ -690762,7 +690765,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O2255"
+      ]
     },
     {
       "id": "RECORD-00652",
@@ -690833,7 +690840,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0049",
+        "P0290",
+        "O0179"
+      ]
     },
     {
       "id": "TUMBLR-00088",
@@ -690857,7 +690868,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O0023",
+        "P2730"
+      ]
     },
     {
       "id": "TUMBLR-00089",
@@ -690881,7 +690897,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "O0002",
+        "O1142"
+      ]
     },
     {
       "id": "TUMBLR-00085",
@@ -691094,7 +691115,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0736",
+        "P2729"
+      ]
     },
     {
       "id": "TUMBLR-00074",
@@ -691120,7 +691144,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0310",
+        "P0005",
+        "O0049",
+        "W1274"
+      ]
     },
     {
       "id": "TUMBLR-00075",
@@ -691143,7 +691172,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2728",
+        "O2258"
+      ]
     },
     {
       "id": "TUMBLR-00072",
@@ -691168,7 +691201,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0002",
+        "P2575"
+      ]
     },
     {
       "id": "RECORD-00656",
@@ -691350,7 +691386,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O2255",
+        "W1271",
+        "C1332"
+      ]
     },
     {
       "id": "TUMBLR-00068",
@@ -691486,7 +691528,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "W1039"
+      ]
     },
     {
       "id": "TUMBLR-00066",
@@ -691541,7 +691587,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2727",
+        "P0005"
+      ]
     },
     {
       "id": "TUMBLR-00063",
@@ -691904,7 +691954,14 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O2256",
+        "W1272",
+        "O0003",
+        "W1273"
+      ]
     },
     {
       "id": "TUMBLR-00055",
@@ -691929,7 +691986,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "O2257"
+      ]
     },
     {
       "id": "TUMBLR-00051",
@@ -691955,7 +692015,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O1502"
+      ]
     },
     {
       "id": "TUMBLR-00049",
@@ -805997,6 +806061,127 @@
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00048",
       "totalMentions": 1
+    },
+    {
+      "id": "W1272",
+      "type": "Work",
+      "name": "A Pattern of Suspicion",
+      "normalizedName": "a pattern of suspicion",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00054",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2256",
+      "type": "Organization",
+      "name": "Dateline NBC",
+      "normalizedName": "dateline nbc",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00054",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1273",
+      "type": "Work",
+      "name": "Without Fear or Favor: The Best in Broadcast Journalism",
+      "normalizedName": "without fear or favor: the best in broadcast journalism",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00054",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2257",
+      "type": "Organization",
+      "name": "Boston MediaNEXT",
+      "normalizedName": "boston medianext",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00055",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2727",
+      "type": "Person",
+      "name": "Sarah D. Wire",
+      "normalizedName": "sarah d. wire",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00064",
+      "totalMentions": 1
+    },
+    {
+      "id": "C1332",
+      "type": "Concept",
+      "name": "Public school dropout crisis",
+      "normalizedName": "public school dropout crisis",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00070",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1274",
+      "type": "Work",
+      "name": "Primary Sources",
+      "normalizedName": "primary sources",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00074",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2728",
+      "type": "Person",
+      "name": "James Matthews",
+      "normalizedName": "james matthews",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00075",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2258",
+      "type": "Organization",
+      "name": "Overseas Press Club Foundation",
+      "normalizedName": "overseas press club foundation",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00075",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2729",
+      "type": "Person",
+      "name": "Suemedha Sood",
+      "normalizedName": "suemedha sood",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00076",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2730",
+      "type": "Person",
+      "name": "Travis Fox",
+      "normalizedName": "travis fox",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00088",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -808596,6 +808781,7 @@
     "A News Organization That Rejects the View From Nowhere",
     "A POW Story",
     "A POW Story: Politics, Pressure and the Media",
+    "A Pattern of Suspicion",
     "A Phoenix TV station ran a lunatic quiz asking viewers their opinion on whether...",
     "A Politico editor?",
     "A Politico for tech is coming",
@@ -811435,6 +811621,7 @@
     "Boston Globe",
     "Boston Herald",
     "Boston Institute for Nonprofit Journalism",
+    "Boston MediaNEXT",
     "Boston Phoenix",
     "Boston University",
     "Boston University Journalism Department",
@@ -813649,6 +813836,7 @@
     "Data point: From everything I hear, Baquet has solid support across the Times...",
     "Data reporting",
     "Data visualization",
+    "Dateline NBC",
     "Dateline-Saigon",
     "Dave",
     "Dave Anderson",
@@ -823751,6 +823939,7 @@
     "James Inhofe",
     "James Joyner",
     "James Lileks",
+    "James Matthews",
     "James Miller",
     "James Murdoch",
     "James O'Keefe",
@@ -830536,6 +830725,7 @@
     "Overheat this",
     "Overly cautious reporting",
     "Overmatched by the phenomenon he's writing about",
+    "Overseas Press Club Foundation",
     "Overton Window",
     "Owner of the Los Angeles Times, Patrick Soon-Shiong \"has instituted a new...",
     "Ownership Models",
@@ -832017,6 +832207,7 @@
     "Preview of what happens when you try to jam the Big Lie into the pre-existing...",
     "Pricing access to the Trump White House: the strange case of the Times social media policy",
     "Primary Elections",
+    "Primary Sources",
     "Primary System",
     "Prime Ministers press conferences",
     "Prime Time shows",
@@ -832281,6 +832472,7 @@
     "Public radio",
     "Public reaction",
     "Public recognition",
+    "Public school dropout crisis",
     "Public sentiment",
     "Public service announcement: If it's a quote that means someone else said it",
     "Public service veto",
@@ -834519,6 +834711,7 @@
     "Sara: I don’t think you are taking into account the way this ad took over the...",
     "Sarah Boxer",
     "Sarah Courtney",
+    "Sarah D. Wire",
     "Sarah Darville",
     "Sarah Huckabee Sanders",
     "Sarah Isgur Flores",
@@ -836047,6 +836240,7 @@
     "Suddenly his carefully honed personal and professional style of information...",
     "Sue Robinson",
     "Sue whom? QAnon doesn't have any officers. Its address is \"the internet.\"",
+    "Suemedha Sood",
     "Suffolk University survey",
     "Suggested edit: We don't know why we're showing you this",
     "Suggested headline",
@@ -841617,6 +841811,7 @@
     "Trauma",
     "Trauma-informed journalism means \"...forgetting all the rules that we usually...",
     "Traveling press secretary for Obama's 2008 campaign",
+    "Travis Fox",
     "Treason",
     "Treat it as a hypothetical",
     "Treating people as a public — and what does that require?",
@@ -844790,6 +844985,7 @@
     "Within the limitations of genre and premise — meaning, if I accept all those as...",
     "Within the logic of political self-interest — and getting elected — what sense...",
     "Without A Doubt",
+    "Without Fear or Favor: The Best in Broadcast Journalism",
     "Without a Doubt",
     "Without doubt my MVJ these days — most valuable journalist — is Impossible to...",
     "Without fear or favor",
@@ -846552,6 +846748,7 @@
     "Zurich",
     "[selects frame] But how are you going to pay for it?",
     "a \"brewing controversy\" is causing problems for the investigation..",
+    "a pattern of suspicion",
     "abandon the room",
     "aberrant standards",
     "abortion coverage",
@@ -848015,6 +848212,7 @@
     "boring products",
     "born-digital journalism",
     "bosses",
+    "boston medianext",
     "bot accounts",
     "bot detection",
     "both sides",
@@ -850187,6 +850385,7 @@
     "data-informed journalism",
     "database of members",
     "date metadata",
+    "dateline nbc",
     "de Blasio",
     "de-centering",
     "de-centering Trump",
@@ -854628,6 +854827,7 @@
     "iterative development",
     "iterative process",
     "iterative publishing",
+    "james matthews",
     "jargon",
     "jargon in news",
     "jay carney",
@@ -860088,6 +860288,7 @@
     "overlooked issues",
     "overplaying hand",
     "overpromising",
+    "overseas press club foundation",
     "overselling power",
     "oversight",
     "oversimplification",
@@ -861885,6 +862086,7 @@
     "primary polls",
     "primary season coverage",
     "primary season expectations",
+    "primary sources",
     "primary vs general election",
     "prime time news",
     "prime time news audience",
@@ -862520,6 +862722,7 @@
     "public safety",
     "public safety reporting",
     "public schedule",
+    "public school dropout crisis",
     "public school professor",
     "public school teachers",
     "public schools",
@@ -863931,6 +864134,7 @@
     "sanewashing",
     "sanity",
     "sans normalization style",
+    "sarah d. wire",
     "sarcasm",
     "sarcasm detection",
     "satire",
@@ -865287,6 +865491,7 @@
     "successful methods",
     "successive regimes",
     "successor doctrine",
+    "suemedha sood",
     "suffering in real people",
     "sugar coating",
     "suggesting improvements",
@@ -865910,6 +866115,7 @@
     "travel",
     "travel expenses",
     "traveler picking up news",
+    "travis fox",
     "treason accusation",
     "trending pages",
     "trending topics",
@@ -866966,6 +867172,7 @@
     "wishes as news",
     "wishful thinking",
     "withdrawal and redeployment",
+    "without fear or favor: the best in broadcast journalism",
     "witness",
     "witness intimidation",
     "witness testimony",
