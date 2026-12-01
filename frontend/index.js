@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import { html } from './html.js?v=3.8.96';
-import App from './App.js?v=3.8.96';
-import { registerArchiveSiteTools } from './services/siteTools.js?v=3.8.96';
-import { logWatchdog } from './utils/consoleWatchdog.js?v=3.8.96';
-import { installTypewriterEgg } from './services/typewriterEgg.js?v=3.8.96';
+import { html } from './html.js?v=3.8.97';
+import App from './App.js?v=3.8.97';
+import { registerArchiveSiteTools } from './services/siteTools.js?v=3.8.97';
+import { logWatchdog } from './utils/consoleWatchdog.js?v=3.8.97';
+import { installTypewriterEgg } from './services/typewriterEgg.js?v=3.8.97';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

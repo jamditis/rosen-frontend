@@ -1,5 +1,5 @@
-import { html } from '../html.js?v=3.8.96';
-import EntityBrowser from '../components/EntityBrowser.js?v=3.8.96';
+import { html } from '../html.js?v=3.8.97';
+import EntityBrowser from '../components/EntityBrowser.js?v=3.8.97';
 
 const DesktopEntityPanel = ({
   records,
