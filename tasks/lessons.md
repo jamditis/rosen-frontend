@@ -69,3 +69,26 @@ so ask through the question tool once its checks are green.
 
 Pushing a fix does not start a new Codex review. Verify the fix with a test
 before merging, because no second automated pass will look at it.
+
+## Validate a new row before reserving its ID
+
+`record_id_sequence.reserve` advances the high-water mark at once. Build and
+check the whole row (all 38 columns) first, then reserve. If a run stops after
+the reservation, reuse that reserved ID instead of reserving again.
+
+## Never use `git commit -a` in a cloud clone
+
+After `git lfs pull`, the unattributed dissertation PDF shows as modified.
+`commit -a` sweeps it in. Stage paths by name and leave `archived/` out.
+
+## Try the old PressThink host before Wayback
+
+Wayback resets every connection from cloud sessions. Many old posts are still
+served at `http://archive.pressthink.org/...` over plain HTTP. Those pages are
+ISO-8859-1 with Windows-1252 quotes, so decode them as `windows-1252`.
+
+## Strip HTML to a fixed point
+
+CodeQL fails a pull request on a single regex pass that removes tags. Repeat
+the strip until nothing changes, keep `&lt;` and `&gt;` encoded, and refuse
+output that still holds an angle bracket.
