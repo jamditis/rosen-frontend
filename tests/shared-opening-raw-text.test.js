@@ -17,8 +17,13 @@
  *   the relationships extracted from it. A later pass restored the interview
  *   from its own URL and moved the Rutten graph to RECORD-00161
  *   (data/fixes/fix-2026-11-benson-interview-text.js).
+ * - RECORD-00032, the 2016 CUNY post-election panel, stored the transcript of
+ *   RECORD-00033, the 2010 ABC interview on horse-race journalism. The panel
+ *   video has subtitles disabled, so its text is now the video description,
+ *   which its summary, pull quote, and relationships already quote
+ *   (data/fixes/fix-2026-11-cuny-panel-text.js).
  *
- * These checks keep all three from sliding back.
+ * These checks keep all four from sliding back.
  */
 import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,6 +38,7 @@ const RUTTEN_OPENING =
   'Tim Rutten of the LA Times has big problems with the new ombudsman at the New York Times.';
 const SIDEBAR_OPENING = 'The People Formerly Known as the Audience:';
 const CROWDSOURCING_OPENING = 'all right why is crowdsourcing important for journalists';
+const ABC_TRANSCRIPT_OPENING = 'if you were following an election campaign 20 years ago';
 
 let byId;
 let journal;
@@ -97,7 +103,7 @@ describe('shared-opening audit corrections (#864)', () => {
   });
 
   it('files every relationship under the record whose text it quotes', () => {
-    for (const recordId of ['RECORD-00161', 'RECORD-00162']) {
+    for (const recordId of ['RECORD-00032', 'RECORD-00161', 'RECORD-00162']) {
       const { raw_text: text } = byId.get(recordId);
       const rows = relationshipsOf(recordId);
       assert.ok(rows.length > 0, `${recordId} has relationships`);
@@ -109,5 +115,13 @@ describe('shared-opening audit corrections (#864)', () => {
         );
       }
     }
+  });
+
+  it('keeps the ABC interview transcript on RECORD-00033 only', () => {
+    assert.ok(byId.get('RECORD-00033').raw_text.startsWith(ABC_TRANSCRIPT_OPENING));
+    const panel = byId.get('RECORD-00032');
+    assert.match(panel.url, /o_SzPrd2RNw/);
+    assert.ok(!panel.raw_text.includes(ABC_TRANSCRIPT_OPENING), 'the CUNY panel must not carry the ABC transcript');
+    assert.ok(panel.raw_text.includes(panel.pull_quote), 'the pull quote comes from the panel text');
   });
 });

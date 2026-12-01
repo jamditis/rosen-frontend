@@ -161,7 +161,7 @@ points five Rutten entities' first mention at `RECORD-00161`, removes the
 sidebar-only entity `O0412` ("Newsroom"), and adds nine relationships quoted
 from the interview.
 
-**`RECORD-00032`, not fixed, needs the source.** "Journalism: Where we went wrong
+**`RECORD-00032`, fixed on 2026-12-01.** "Journalism: Where we went wrong
 and what we can do about it" is a 63-minute CUNY panel from 2016-11-18
 (`length_in_seconds` 3789). Its `raw_text` is a transcript of the 2010 ABC
 Australia interview on horse race journalism, which is `RECORD-00033`. It talks
@@ -169,7 +169,11 @@ about Julia Gillard and Tony Abbott. The record's own notes say the transcript
 fetch for `o_SzPrd2RNw` failed, and its summary and its five relationships come
 from the panel's video description. The two transcripts differ by a few words,
 so they come from two caption runs, and only the video itself can confirm what
-it holds. The panel transcript is not in the repository.
+it holds. On 2026-12-01 the video page confirmed the panel's title, length,
+and date, and it offers no caption track. With no transcript to fetch,
+`data/fixes/fix-2026-11-cuny-panel-text.js` replaces the ABC transcript with
+the video description, which the summary, pull quote, and relationships
+already quote.
 
 ## The fingerprint tier
 
@@ -211,9 +215,9 @@ done here.
 
 1. Done on 2026-11-30: the Rodney Benson interview text is on `RECORD-00162`,
    and the Rutten graph is on `RECORD-00161`. See the `RECORD-00162` entry above.
-2. Fetch the transcript of `https://youtu.be/o_SzPrd2RNw` for `RECORD-00032`, or
-   confirm that the video really is the CUNY panel, and replace the ABC
-   transcript.
+2. Done on 2026-12-01: `RECORD-00032` holds the panel's video description in
+   place of the ABC transcript. The video has no captions, so a full
+   transcript would have to be made by hand.
 3. Rule on the three duplicate pairs: `RECORD-00387`/`RECORD-00700`,
    `RECORD-00068`/`RECORD-00069`, `RECORD-00749`/`RECORD-00777`.
 4. Clean capture chrome out of `raw_text` for the boilerplate groups, starting
