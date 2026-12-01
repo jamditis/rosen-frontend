@@ -55,6 +55,7 @@ from __future__ import annotations
 
 import argparse
 import errno
+import ftplib
 import hashlib
 import json
 import logging
@@ -891,7 +892,7 @@ def _read_deploy_manifest(
     try:
         with remote.open(path, "rb") as source:
             data = json.load(source)
-    except (OSError, ValueError) as exc:
+    except (OSError, ftplib.Error, ValueError) as exc:
         logger.warning(f"Ignoring unreadable deploy manifest: {exc}")
         return {}
     entries = data.get("files") if isinstance(data, dict) else None
@@ -934,7 +935,7 @@ def _unchanged_targets(
             path = remote_transfer.scoped_archive_child(site, target)
             if _remote_file_digest(remote, path) == digests[target]:
                 same.add(target)
-        except OSError as exc:
+        except (OSError, ftplib.Error) as exc:  # FTPS 4xx is ftplib.error_temp
             logger.warning(f"Cannot read remote {target}, uploading it: {exc}")
     for pair in _RECALL_ARTIFACT_PAIRS:
         if not all(member in same for member in pair):

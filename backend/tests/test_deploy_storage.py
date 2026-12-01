@@ -627,6 +627,20 @@ class TestChangedFilesOnly:
         assert result["files_pushed"] == 1
         assert remote.files[f"{ROOT}/index.html"] == b"<html>v1</html>"
 
+    def test_a_temporary_read_error_uploads_the_file(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote(files={f"{ROOT}/index.html": b"<html>v1</html>"})
+
+        def busy(path, mode="rb"):
+            raise ftplib.error_temp("450 Requested file action not taken")
+
+        remote.open = busy
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert f"{ROOT}/index.html.tmp" in self._puts(remote)
+
     def test_a_manifest_that_does_not_fit_does_not_fail_the_deploy(
         self, tmp_path, monkeypatch
     ):
