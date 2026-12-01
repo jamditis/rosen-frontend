@@ -92,3 +92,9 @@ ISO-8859-1 with Windows-1252 quotes, so decode them as `windows-1252`.
 CodeQL fails a pull request on a single regex pass that removes tags. Repeat
 the strip until nothing changes, keep `&lt;` and `&gt;` encoded, and refuse
 output that still holds an angle bracket.
+
+## Stack one pull request per issue, and use no Fable subagents
+
+Joe asked for this on 2026-12-01. Give each issue its own branch, based on the
+branch before it, and open each pull request against that base. Do not pile
+several issues into one pull request. Do not spawn subagents on the Fable model.
