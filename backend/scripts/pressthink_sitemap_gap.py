@@ -367,7 +367,8 @@ def load_archive_rows(path: Path) -> list[dict]:
     reader serves both gap tools, so a fix to it reaches both.
     """
     spec = importlib.util.spec_from_file_location(
-        "pressthink_2004_2008_gap", Path(__file__).with_name("pressthink_2004_2008_gap.py")
+        "pressthink_2004_2008_gap",
+        Path(__file__).with_name("pressthink_2004_2008_gap.py"),
     )
     sibling = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sibling)
