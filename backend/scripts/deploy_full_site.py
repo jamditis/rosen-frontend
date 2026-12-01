@@ -1290,6 +1290,14 @@ def push_files(
                     )
                 except Exception as exc:
                     logger.warning(f"Deploy manifest not written: {exc}")
+                    # A partial .tmp would hold disk space the next deploy needs.
+                    manifest_tmp = remote_transfer.scoped_archive_child(
+                        site, f"{_DEPLOY_MANIFEST}.tmp"
+                    )
+                    try:
+                        _remove_remote_if_exists(remote, manifest_tmp)
+                    except Exception as cleanup_exc:
+                        logger.warning(f"Partial manifest not removed: {cleanup_exc}")
         except Exception as exc:
             error = f"Transfer error: {exc}"
             logger.error(error)

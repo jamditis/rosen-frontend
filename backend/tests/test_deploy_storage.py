@@ -656,6 +656,25 @@ class TestChangedFilesOnly:
         assert f"{ROOT}/old/stale.html" not in remote.files
         assert f"{ROOT}/.deploy-manifest.json" not in remote.files
 
+    def test_a_partial_manifest_is_removed(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+        manifest_tmp = f"{ROOT}/.deploy-manifest.json.tmp"
+        put = remote.put
+
+        def partial_then_full(local, path):
+            if path == manifest_tmp:
+                remote.files[path] = b'{"files":'  # bytes written before 452
+                raise ftplib.error_temp("452 No space left on device")
+            put(local, path)
+
+        remote.put = partial_then_full
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert manifest_tmp not in remote.files
+
     def test_dry_run_reports_changed_count_and_bytes(self, tmp_path, monkeypatch, capsys):
         repo, files = self._build(tmp_path)
         remote = TreeRemote()
