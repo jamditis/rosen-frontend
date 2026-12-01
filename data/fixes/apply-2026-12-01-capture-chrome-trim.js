@@ -8,7 +8,8 @@
  * BOUNDS below names, for each record, the exact text where the article starts
  * and where it ends. Both markers must
  * occur exactly once, start before end; otherwise nothing is written. Records
- * marked no_content hold no article at all and are left unchanged here.
+ * marked no_content hold no article at all; on the curator's ruling their
+ * raw_text is emptied, and their card, summary, and relationships stay.
  *
  * One entity was read from the chrome alone: P2178 "Jules M. Boykoff", whose
  * only mention was a byline in The Nation's related-articles list around
@@ -94,8 +95,18 @@ function main() {
   const byId = new Map(file.entries.map((entry) => [entry.record.id, entry]));
   const changes = new Map();
   for (const bound of BOUNDS) {
-    if (bound.no_content) continue;
     const { record } = byId.get(bound.id);
+    if (bound.no_content) {
+      if (record.raw_text.includes(TOOLBAR)) {
+        changes.set(bound.id, {
+          ...record,
+          raw_text: '',
+          notes: `${record.notes} | [2026-12-01] raw_text emptied: the capture held only page chrome, no segment text (#864).`,
+        });
+        console.log(`${bound.id}: ${record.raw_text.length} -> 0 chars (no article)`);
+      }
+      continue;
+    }
     if (!record.raw_text.includes(TOOLBAR)) continue;
     const start = only(record.raw_text, bound.start, bound.id, 'start');
     const end = only(record.raw_text, bound.end, bound.id, 'end') + bound.end.length;
