@@ -103,3 +103,11 @@ several issues into one pull request. Do not spawn subagents on the Fable model.
 
 Joe merges and deploys. When a pull request is green, start the next issue on a
 branch stacked on it. Report at the end, not after each pull request.
+
+## Wait for the top PR's checks before the waterfall
+
+Checks attach to a commit, not to a PR. Before fast-forwarding the stack's
+branches to the top head, wait until every check on that head has finished
+green. The bottom PR then shows green at once, and Joe can merge it in the web
+UI without waiting for a second full CI run. The merge API still refuses the
+bottom PR of a stack, so that last click is Joe's.
