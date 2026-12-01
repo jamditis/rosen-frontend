@@ -4,7 +4,7 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "31a948190704510b8ff9382e06a5470f86ea515c",
+    "commit": "e609db53060b08e5d4ca324f172a625550d6b87e",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
@@ -18,7 +18,7 @@
       },
       {
         "path": "data/extracted_entities.csv",
-        "sha256": "b48fce6b2fc6bcfce91be193d57570881888756cddb97ceb7d6ade5d5f998f5b"
+        "sha256": "2b38eab6439975ccdf6958ab1592ad1c629f3d35561f045699f091909d0d492f"
       },
       {
         "path": "data/extracted_relationships.csv",
@@ -26,19 +26,19 @@
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "8ece17cd74f001308e8af5bca3e1e55ef712eaf917f8aaeb37112552f46a597e"
+        "sha256": "46d00632d6f6e9e6727bd784b8a0ae36d3a9e7b956ebc57f7c52724af49895bd"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "f6852600c7711b9d6766da731acb01e81bc515d02dfc5d9f56a7782bce0ef049"
+        "sha256": "446f24a55c3c06bc0f6443d88151886a2841addb6dc2508fcc990e01c4cbca40"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "9dc5702646426cf6b5d8cfcabe52473208b6a4e0b414ce6af620b74ab497ce06"
+        "sha256": "38f2c65304dd156cd71d933037cc8a433c1d2ecb929e20c226ef85908a18c6c0"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "575bf28e175599df3a90519972553a6de42a91e32e8745297bbe141187073975"
+        "sha256": "e6dc8904ee862c3be51b5657c45b777a66abba987f6fcb6dbfeeb949f36bdb8e"
       },
       {
         "path": "data/authored-excerpts.csv",
@@ -4765,18 +4765,18 @@
   },
   "graph": {
     "entities": {
-      "total": 7479,
+      "total": 7478,
       "by_type": {
         "Concept": 1296,
         "Event": 465,
         "Location": 262,
         "Organization": 1641,
-        "Person": 2659,
+        "Person": 2658,
         "Work": 1156
       },
-      "detached_from_relationships": 1711,
+      "detached_from_relationships": 1710,
       "blank_first_mention": 0,
-      "runtime_total": 7479
+      "runtime_total": 7478
     },
     "relationships": {
       "total": 11184,
@@ -26252,8 +26252,8 @@
       {
         "metric": "entities",
         "baseline": 8150,
-        "current": 7479,
-        "delta": -671
+        "current": 7478,
+        "delta": -672
       },
       {
         "metric": "relationships",
