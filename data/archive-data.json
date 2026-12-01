@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-11-30T23:49:25.276Z",
+  "generated": "2026-12-01T00:06:26.783Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -715560,11 +715560,15 @@
       "needsReview": false,
       "type": "article",
       "relatedIds": [
-        "O0412",
-        "P0600",
-        "O0023",
-        "P0601",
-        "P0270"
+        "P0514",
+        "P0604",
+        "O0002",
+        "C0168",
+        "O0028",
+        "W0143",
+        "E0063",
+        "C0540",
+        "P0005"
       ]
     },
     {
@@ -715633,7 +715637,7 @@
       "pub": "PressThink",
       "url": "http://archive.pressthink.org/2003/12/05/benson_interview.html",
       "summary": "This PressThink interview with Rodney Benson compares the French and American press systems. Benson highlights key differences, such as the French press's more overt opinionated style, inclusion of contextual information, and eclectic mix of genres, fostering a more robust national public debate. Conversely, the American press, striving for objectivity, often presents a more segmented and less opinionated approach. The discussion explores how these differences reflect the distinct political cultures, media systems, and societal values of France and the United States.",
-      "quote": "Okrent wasn’t confessing to bias in describing himself a social liberal, a free-trader, and a centrist Democrat in foreign policy. Nor was he falling in love with his reflection in the New York Times. He was treating readers like adults.",
+      "quote": "The French show that a journalism of ideas doesn’t have to be boring, in fact, the opposite!",
       "categories": [
         "Journalism Theory & Practice",
         "Politics & Democracy",
@@ -715656,15 +715660,16 @@
       "needsReview": false,
       "type": "article",
       "relatedIds": [
-        "P0514",
-        "P0604",
-        "O0002",
-        "C0168",
-        "O0028",
-        "W0143",
-        "E0063",
-        "C0540",
-        "P0005"
+        "O0049",
+        "P2719",
+        "W1267",
+        "P0005",
+        "O1428",
+        "O2251",
+        "P2720",
+        "P0178",
+        "W0032",
+        "C0239"
       ]
     },
     {
@@ -727117,7 +727122,7 @@
       "role": "",
       "affiliation": "",
       "prominence": 6,
-      "firstMentionRecordId": "RECORD-00162",
+      "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 1
     },
     {
@@ -728954,7 +728959,7 @@
       "role": "",
       "affiliation": "",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00162",
+      "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 1
     },
     {
@@ -737094,17 +737099,6 @@
       "role": "News Organization",
       "affiliation": "",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00161",
-      "totalMentions": 1
-    },
-    {
-      "id": "O0412",
-      "type": "Organization",
-      "name": "Newsroom",
-      "normalizedName": "Newsroom",
-      "role": "Media Workplace",
-      "affiliation": "",
-      "prominence": 6,
       "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 1
     },
@@ -752472,7 +752466,7 @@
       "role": "Media Columnist",
       "affiliation": "Los Angeles Times",
       "prominence": 9,
-      "firstMentionRecordId": "RECORD-00162",
+      "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 11
     },
     {
@@ -752483,7 +752477,7 @@
       "role": "Columnist",
       "affiliation": "The New York Times",
       "prominence": 3,
-      "firstMentionRecordId": "RECORD-00162",
+      "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 5
     },
     {
@@ -771051,7 +771045,7 @@
       "role": "Column",
       "affiliation": "The New York Times",
       "prominence": 7,
-      "firstMentionRecordId": "RECORD-00162",
+      "firstMentionRecordId": "RECORD-00161",
       "totalMentions": 1
     },
     {
@@ -803613,6 +803607,50 @@
       "prominence": 6,
       "firstMentionRecordId": "RECORD-01109",
       "totalMentions": 1
+    },
+    {
+      "id": "P2719",
+      "type": "Person",
+      "name": "Rodney Benson",
+      "normalizedName": "rodney benson",
+      "role": "Sociologist of journalism",
+      "affiliation": "NYU",
+      "prominence": 6,
+      "firstMentionRecordId": "RECORD-00162",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2720",
+      "type": "Person",
+      "name": "Pierre Bourdieu",
+      "normalizedName": "pierre bourdieu",
+      "role": "French sociologist",
+      "affiliation": "",
+      "prominence": 6,
+      "firstMentionRecordId": "RECORD-00162",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2251",
+      "type": "Organization",
+      "name": "Le Figaro",
+      "normalizedName": "le figaro",
+      "role": "French national daily newspaper",
+      "affiliation": "",
+      "prominence": 5,
+      "firstMentionRecordId": "RECORD-00162",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1267",
+      "type": "Work",
+      "name": "Bourdieu and the Journalistic Field",
+      "normalizedName": "bourdieu and the journalistic field",
+      "role": "Book co-edited by Rodney Benson and Erik Neveu",
+      "affiliation": "Polity Press",
+      "prominence": 6,
+      "firstMentionRecordId": "RECORD-00162",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -809080,6 +809118,7 @@
     "Bothsidesism",
     "Boulder, Colorado",
     "Boundary Policing",
+    "Bourdieu and the Journalistic Field",
     "Bowery",
     "Box himself in more than putting a fake number on a 2018 disclosure form?",
     "Boycott",
@@ -823030,6 +823069,7 @@
     "Lazy reporting",
     "Lazy, thoughtless, reflexive, yes",
     "Le Bureau",
+    "Le Figaro",
     "Le Monde",
     "Le Show",
     "LeMonde",
@@ -828628,6 +828668,7 @@
     "Picking up on those regional coalitions makes a lot of sense",
     "Pictures that shimmer",
     "Picturing that?",
+    "Pierre Bourdieu",
     "Pierre Omidyar",
     "Pierre Omidyar plunges first $50m into media venture with Glenn Greenwald",
     "Pillow is vintage Marimekko fabric",
@@ -831819,6 +831860,7 @@
     "Rod Oconnor",
     "Rod O’Connor",
     "Roderick Boyd",
+    "Rodney Benson",
     "Roe v. Wade",
     "Roger Ailes",
     "Roger Berkowitz",
@@ -845660,6 +845702,7 @@
     "bottom line",
     "bottom-up journalism",
     "boundary policing",
+    "bourdieu and the journalistic field",
     "boxing analogy",
     "boxing metaphors",
     "boy king",
@@ -853870,6 +853913,7 @@
     "layovers",
     "lazy journalism",
     "lazy reporting",
+    "le figaro",
     "lead paragraph",
     "lead story",
     "lead writer",
@@ -858173,6 +858217,7 @@
     "physical presence",
     "physical resources",
     "physician statements",
+    "pierre bourdieu",
     "pinning down",
     "pivot to people",
     "placeness",
@@ -861457,6 +861502,7 @@
     "rituals vs. news",
     "roadshow interviews",
     "robcosengroven",
+    "rodney benson",
     "rogue presidency",
     "role of experts",
     "role of journalism",

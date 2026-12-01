@@ -527,7 +527,7 @@ C0536,Concept,Living Stories,Living Stories,,,5,RECORD-00456,1,,
 C0537,Concept,Explanation,Explanation,,,9,RECORD-00456,1,,
 C0538,Concept,pure journalism,pure journalism,,,6,RECORD-00457,1,,
 C0539,Concept,Security Clearance,Security Clearance,,,9,RECORD-00458,1,,
-C0540,Concept,Disclosure,Disclosure,,,6,RECORD-00162,1,,
+C0540,Concept,Disclosure,Disclosure,,,6,RECORD-00161,1,,
 C0541,Concept,News,News,,,7,RECORD-00462,1,,
 C0542,Concept,Pay walls,Pay walls,,,4,RECORD-00463,1,,
 C0544,Concept,Curmudgeon Class,Curmudgeon Class,,,5,RECORD-00463,1,,
@@ -694,7 +694,7 @@ E0059,Event,California Governor Recall Election,California Governor Recall Elect
 E0060,Event,Peace Conference of 1919,Peace Conference of 1919,International Conference,,7,RECORD-00159,1,,
 E0061,Event,2004 Presidential Election,2004 Presidential Election,,,8,RECORD-00160,8,,
 E0062,Event,BlogHer 2005,BlogHer 2005,,,5,RECORD-00161,1,,
-E0063,Event,Jason Blair Scandal,Jason Blair Scandal,,,5,RECORD-00162,1,,
+E0063,Event,Jason Blair Scandal,Jason Blair Scandal,,,5,RECORD-00161,1,,
 E0064,Event,2004 Campaign,2004 Campaign,,,8,RECORD-00163,2,,
 E0065,Event,2004 Presidential Campaign,2004 Presidential Campaign,,,7,RECORD-00164,3,,
 E0066,Event,Sander Thoenes' Death in East Timor (1999),Sander Thoenes' Death in East Timor (1999),,,9,RECORD-00165,1,,
@@ -1435,7 +1435,6 @@ O0408,Organization,Council on Foreign Relations,Council on Foreign Relations,Thi
 O0409,Organization,Harpers magazine,Harpers magazine,Magazine,,5,RECORD-00159,1,,
 O0410,Organization,Baseline Magazine,Baseline Magazine,Magazine,,4,RECORD-00160,5,,
 O0411,Organization,St. Pete Times,St. Pete Times,News Organization,,5,RECORD-00161,1,,
-O0412,Organization,Newsroom,Newsroom,Media Workplace,,6,RECORD-00161,1,,
 O0414,Organization,PC Magazine,PC Magazine,Magazine,,5,RECORD-00163,1,,
 O0415,Organization,Washington establishment,Washington establishment,Political Group,,7,RECORD-00164,1,,
 O0416,Organization,Washington press corps,Washington press corps,Media Group,,7,RECORD-00164,2,,
@@ -2832,8 +2831,8 @@ P0600,Person,Walter Pincus,Walter Pincus,Journalist,None,6,RECORD-00161,4,,
 P0601,Person,Len Downie,Len Downie,Journalist,The Washington Post,5,RECORD-00161,5,,
 P0602,Person,Woodward and Bernstein,Woodward and Bernstein,Journalists,None,6,RECORD-00161,1,,
 P0603,Person,Chris Satullo,Chris Satullo,Journalist,None,5,RECORD-00161,3,,
-P0604,Person,Tim Rutten,Tim Rutten,Media Columnist,Los Angeles Times,9,RECORD-00162,11,,
-P0605,Person,William Safire,William Safire,Columnist,The New York Times,3,RECORD-00162,5,,
+P0604,Person,Tim Rutten,Tim Rutten,Media Columnist,Los Angeles Times,9,RECORD-00161,11,,
+P0605,Person,William Safire,William Safire,Columnist,The New York Times,3,RECORD-00161,5,,
 P0606,Person,Everett Erlich,Everett Erlich,Former Undersecretary of Commerce,Clinton administration,8,RECORD-00163,2,,
 P0607,Person,Ryan Lizza,Ryan Lizza,Journalist,The New Republic,5,RECORD-00163,3,,
 P0608,Person,John Edwards,John Edwards,Presidential Candidate,Democratic Party,4,RECORD-00163,1,,
@@ -4521,7 +4520,7 @@ W0138,Work,The Selling of the President,The Selling of the President,,,6,RECORD-
 W0139,Work,DeanSpace,DeanSpace,,,6,RECORD-00160,3,,
 W0140,Work,Howard Dean Connection,Howard Dean Connection,,,6,RECORD-00160,1,,
 W0141,Work,Where Were You When Elvis Died?,Where Were You When Elvis Died?,,,4,RECORD-00160,1,,
-W0143,Work,An Advocate for Times Readers Introduces Himself,An Advocate for Times Readers Introduces Himself,Column,The New York Times,7,RECORD-00162,1,,
+W0143,Work,An Advocate for Times Readers Introduces Himself,An Advocate for Times Readers Introduces Himself,Column,The New York Times,7,RECORD-00161,1,,
 W0144,Work,Emergence,Emergence,Book,None,5,RECORD-00164,2,,
 W0145,Work,How They Run,How They Run,Book,None,3,RECORD-00164,1,,
 W0146,Work,New Year’s Resolutions,New Year’s Resolutions,Column,The New York Times,6,RECORD-00166,2,,
@@ -7482,3 +7481,7 @@ W1265,Work,Insiders,insiders,ABC Sunday political program,Australian Broadcastin
 W1266,Work,The Vivisectors,the vivisectors,Novel by Missouri Williams,Fourth Estate,6,RECORD-01108,1,Missouri Williams; Vasudevan Mukunth,"Added from reader report, 2026-11-08."
 P2718,Person,Matthew Ricketson,matthew ricketson,Professor of communication,Deakin University,6,RECORD-01109,1,Margaret Simons; Jay Rosen,"Added from reader suggestion, 2026-11-30."
 O2250,Organization,The Conversation,the conversation,Online publication of academic journalism,,6,RECORD-01109,1,Matthew Ricketson,"Added from reader suggestion, 2026-11-30."
+P2719,Person,Rodney Benson,rodney benson,Sociologist of journalism,NYU,6,RECORD-00162,1,Jay Rosen; Pierre Bourdieu; Le Monde,"Added from the RECORD-00162 interview text, 2026-11-30."
+P2720,Person,Pierre Bourdieu,pierre bourdieu,French sociologist,,6,RECORD-00162,1,Rodney Benson,"Added from the RECORD-00162 interview text, 2026-11-30."
+O2251,Organization,Le Figaro,le figaro,French national daily newspaper,,5,RECORD-00162,1,Le Monde; Rodney Benson,"Added from the RECORD-00162 interview text, 2026-11-30."
+W1267,Work,Bourdieu and the Journalistic Field,bourdieu and the journalistic field,Book co-edited by Rodney Benson and Erik Neveu,Polity Press,6,RECORD-00162,1,Rodney Benson; Pierre Bourdieu,"Added from the RECORD-00162 interview text, 2026-11-30."

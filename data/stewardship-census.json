@@ -4,13 +4,13 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "cbe4744caf322ccb940be3a38db9d3dbc3fdf63d",
+    "commit": "ac8213d81319e1066ac19192ccee000b74b5c86a",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
       {
         "path": "data/archive_records-public.csv",
-        "sha256": "e4d77b4c8baaba662b0fe131ee97d4fc8826133450d4ceb70af173fea6d3c76d"
+        "sha256": "e9bd54371f80f1251e0e0fe493d0bbc05921a9616a42fd21ccf42c4c17f7d4cb"
       },
       {
         "path": "data/social_posts.csv",
@@ -18,27 +18,27 @@
       },
       {
         "path": "data/extracted_entities.csv",
-        "sha256": "dda2819039c2e1ca30c15aedf047b787ef2239305c1fa50be839df2091bae3e0"
+        "sha256": "0e19e661b121df12f650fff9eab4e4aed2e43f06f5e787d1e9608dd1dcf4ea68"
       },
       {
         "path": "data/extracted_relationships.csv",
-        "sha256": "9fb59be2c42cd91f098cba76dfc64b571d3ba22c54be6824fab8bd007498b3eb"
+        "sha256": "d8ba1bfe980cce95069e1889bef9eede2a203f188beff39935ebb26c40271430"
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "1456a67c51d067ea8191f30fa14abbb78a4c97de4c77ebda05ed3b83d628e97f"
+        "sha256": "0a52aca58663a2eba6c7598c7f42be333ca66f92fcf9cfc11142489a52874105"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "53f7f93519282c4648ea6e252dbd193579e12f481bdcfb631e42c365214ac28d"
+        "sha256": "63f8fa42175653e0d30949557b9ca20741297a5596ec82c5a8c9d96760b3290a"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "80f099526ea651ab201c4a755bc3ede0cd3e92a21c3d428376f68c6b29da0dae"
+        "sha256": "bb032db1353dd58fdf46919c2a94eb6e2bb5f26cfc406210fde09aba48e76036"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "f287042ba2eb589ba04332807fd2a80d2c59cccdb14ed79ad15744489e2f9f25"
+        "sha256": "e730aa583c0261e0a6a7ef992f9d9e89eecf592ba2febc3117158a51b454a82c"
       },
       {
         "path": "data/authored-excerpts.csv",
@@ -4765,29 +4765,29 @@
   },
   "graph": {
     "entities": {
-      "total": 7483,
+      "total": 7487,
       "by_type": {
         "Concept": 1299,
         "Event": 465,
         "Location": 262,
-        "Organization": 1641,
-        "Person": 2659,
-        "Work": 1157
+        "Organization": 1642,
+        "Person": 2661,
+        "Work": 1158
       },
-      "detached_from_relationships": 1712,
+      "detached_from_relationships": 1713,
       "blank_first_mention": 0,
-      "runtime_total": 7483
+      "runtime_total": 7487
     },
     "relationships": {
-      "total": 11196,
+      "total": 11202,
       "by_type": {
-        "Affiliated With": 3160,
-        "Authored By": 186,
-        "Cites": 165,
+        "Affiliated With": 3159,
+        "Authored By": 188,
+        "Cites": 167,
         "Covers": 1,
         "Created": 1,
         "Criticizes": 1118,
-        "Discusses": 2465,
+        "Discusses": 2468,
         "Expands On": 187,
         "Founded By": 124,
         "Inspired By": 60,
@@ -4805,15 +4805,15 @@
         "0.5": 3,
         "0.6": 74,
         "0.7": 703,
-        "0.8": 1386,
+        "0.8": 1385,
         "0.84": 2,
         "0.85": 60,
-        "0.9": 2451,
+        "0.9": 2449,
         "0.91": 1,
         "0.92": 1,
         "0.93": 3,
         "0.94": 4,
-        "0.95": 195,
+        "0.95": 204,
         "0.96": 6,
         "0.97": 6,
         "0.98": 12,
@@ -4821,7 +4821,7 @@
         "1.0": 1739
       },
       "by_confidence": {
-        "high": 10416,
+        "high": 10422,
         "medium": 780
       }
     },
@@ -4830,16 +4830,16 @@
         "source": {
           "rows": 1221,
           "rows_with_relationship_assertions": 1056,
-          "relationship_assertions": 11184,
+          "relationship_assertions": 11190,
           "rows_with_entity_links": 1056,
-          "distinct_record_entity_links": 13169
+          "distinct_record_entity_links": 13174
         },
         "published": {
           "source_backed_rows": 1221,
           "rows_with_relationship_assertions": 1056,
-          "relationship_assertions": 11184,
+          "relationship_assertions": 11190,
           "rows_with_entity_links": 1056,
-          "distinct_record_entity_links": 13169
+          "distinct_record_entity_links": 13174
         }
       },
       "social": {
@@ -30554,14 +30554,14 @@
       {
         "metric": "entities",
         "baseline": 8150,
-        "current": 7483,
-        "delta": -667
+        "current": 7487,
+        "delta": -663
       },
       {
         "metric": "relationships",
         "baseline": 12556,
-        "current": 11196,
-        "delta": -1360
+        "current": 11202,
+        "delta": -1354
       }
     ],
     "explanation": [

@@ -148,13 +148,18 @@ post) was dropped as a duplicate in d9a8f6f2. In d9a8f6f2^ its `raw_text`
 contains the new `RECORD-00161` text word for word, once whitespace is
 normalized, followed by the post's comment pointer and its sidebar.
 
-**`RECORD-00162`, not fixed, needs the source.** The Rodney Benson interview
-(2003-12-05) still stores the Rutten post. The interview text is not in the
-repository. Its print twin `RECORD-00485`, also dropped in d9a8f6f2, stored the
-Yearly Kos post, so history has no copy either. The seven relationships
-extracted from the Rutten text are filed under `RECORD-00162`
-(`RECORD-00162_REL_001` to `_008`), so the text stays until the interview is
-recovered and the graph is moved in the same pass. See the follow-ups.
+**`RECORD-00162`, fixed on 2026-11-30.** The Rodney Benson interview
+(2003-12-05) stored the Rutten post. The interview text was not in the
+repository, and its print twin `RECORD-00485`, also dropped in d9a8f6f2, stored
+the Yearly Kos post. Wayback still refused connections from the cloud session,
+but `archive.pressthink.org` serves the record's own URL over plain HTTP.
+`data/fixes/fix-2026-11-benson-interview-text.js` takes that capture
+(`html_sha256_12=db479cb72bd8`), stores the interview on `RECORD-00162`, and
+moves the seven Rutten relationships to `RECORD-00161` as `RECORD-00161_REL_011`
+to `_017`. It also drops the three sidebar relationships on `RECORD-00161`,
+points five Rutten entities' first mention at `RECORD-00161`, removes the
+sidebar-only entity `O0412` ("Newsroom"), and adds nine relationships quoted
+from the interview.
 
 **`RECORD-00032`, not fixed, needs the source.** "Journalism: Where we went wrong
 and what we can do about it" is a 63-minute CUNY panel from 2016-11-18
@@ -204,11 +209,8 @@ tier.
 These need either the source on the web or a curator ruling, so they were not
 done here.
 
-1. Recover the Rodney Benson interview text for `RECORD-00162`
-   (`http://archive.pressthink.org/2003/12/05/benson_interview.html`, Wayback).
-   In the same pass, move `RECORD-00162_REL_001` to `_008` to `RECORD-00161`,
-   and drop the three `RECORD-00161` relationships that came from the sidebar
-   (`RECORD-00161_REL_004`, `_009`, `_010`: Walter Pincus, Len Downie, Jim Brady).
+1. Done on 2026-11-30: the Rodney Benson interview text is on `RECORD-00162`,
+   and the Rutten graph is on `RECORD-00161`. See the `RECORD-00162` entry above.
 2. Fetch the transcript of `https://youtu.be/o_SzPrd2RNw` for `RECORD-00032`, or
    confirm that the video really is the CUNY panel, and replace the ABC
    transcript.

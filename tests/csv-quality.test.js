@@ -2536,7 +2536,8 @@ describe('extracted_entities.csv', () => {
       ['C0475', 'RECORD-00128'],
       ['C0476', 'RECORD-00128'],
       ['C0477', 'RECORD-00128'],
-      ['C0540', 'RECORD-00162'],
+      // Disclosure is quoted from the Rutten post, which moved to RECORD-00161 (#864).
+      ['C0540', 'RECORD-00161'],
       ['C0583', 'RECORD-00667'],
       ['C0597', 'RECORD-00158'],
       ['E0005', 'RECORD-00002'],

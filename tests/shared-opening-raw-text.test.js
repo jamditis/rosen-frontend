@@ -13,8 +13,12 @@
  *   sidebar of older posts. Its body was stored on RECORD-00162 instead, and the
  *   deleted print twin RECORD-00459 (rutten_ombud_p.html, removed in d9a8f6f2)
  *   carried the same body.
+ * - RECORD-00162, the Rodney Benson interview, still stored the Rutten post and
+ *   the relationships extracted from it. A later pass restored the interview
+ *   from its own URL and moved the Rutten graph to RECORD-00161
+ *   (data/fixes/fix-2026-11-benson-interview-text.js).
  *
- * These checks keep both from sliding back.
+ * These checks keep all three from sliding back.
  */
 import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,6 +36,7 @@ const CROWDSOURCING_OPENING = 'all right why is crowdsourcing important for jour
 
 let byId;
 let journal;
+let relationships;
 
 before(() => {
   const records = parse(
@@ -44,7 +49,15 @@ before(() => {
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line));
+  relationships = parse(
+    fs.readFileSync(path.join(rootDir, 'data', 'extracted_relationships.csv'), 'utf8'),
+    { columns: true, skip_empty_lines: true },
+  );
 });
+
+function relationshipsOf(recordId) {
+  return relationships.filter((row) => row.source_record_id === recordId);
+}
 
 describe('shared-opening audit corrections (#864)', () => {
   it('stores the asymmetry essay on RECORD-00029, from its linked source version', () => {
@@ -70,5 +83,31 @@ describe('shared-opening audit corrections (#864)', () => {
     assert.ok(record.raw_text.startsWith(RUTTEN_OPENING), 'RECORD-00161 opens with its own post');
     assert.ok(!record.raw_text.includes(SIDEBAR_OPENING), 'the sidebar capture is gone');
     assert.match(record.url, /\/2003\/12\/11\/rutten_ombud\.html$/);
+  });
+
+  it('stores the Benson interview on RECORD-00162 instead of the Rutten post', () => {
+    const record = byId.get('RECORD-00162');
+    assert.match(record.url, /\/2003\/12\/05\/benson_interview\.html$/);
+    assert.ok(
+      record.raw_text.startsWith('Special to PressThink: Interview With Rodney Benson'),
+      'RECORD-00162 opens with its own post',
+    );
+    assert.ok(!record.raw_text.includes(RUTTEN_OPENING), 'the Rutten post is gone');
+    assert.ok(record.raw_text.includes(record.pull_quote), 'the pull quote comes from the interview');
+  });
+
+  it('files every relationship under the record whose text it quotes', () => {
+    for (const recordId of ['RECORD-00161', 'RECORD-00162']) {
+      const { raw_text: text } = byId.get(recordId);
+      const rows = relationshipsOf(recordId);
+      assert.ok(rows.length > 0, `${recordId} has relationships`);
+      for (const row of rows) {
+        const opening = row.context_snippet.replace(/[“”"]/g, '').slice(0, 40);
+        assert.ok(
+          text.replace(/[“”"]/g, '').includes(opening),
+          `${row.relationship_id} quotes text that is not in ${recordId}: ${opening}`,
+        );
+      }
+    }
   });
 });

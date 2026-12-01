@@ -304,7 +304,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 16,
-        "totalRows": 165,
+        "totalRows": 167,
         "asOfDate": "2026-11-30",
         "exampleRelationshipIds": [
           "RECORD-00499_REL_040",
@@ -313,7 +313,7 @@
           "RECORD-00687_REL_007",
           "RECORD-00689_REL_014"
         ],
-        "note": "16 of 165 current Cites rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes (an idea can cite another idea as source material, matching the same ruling for Criticizes, Discusses, Expands On, and Pioneered) and to allowedTargetTypes (citing an idea, not just a person, work, or organization, is normal usage). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "16 of 167 current Cites rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes (an idea can cite another idea as source material, matching the same ruling for Criticizes, Discusses, Expands On, and Pioneered) and to allowedTargetTypes (citing an idea, not just a person, work, or organization, is normal usage). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 3,
@@ -371,7 +371,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 125,
-        "totalRows": 2465,
+        "totalRows": 2468,
         "asOfDate": "2026-11-30",
         "exampleRelationshipIds": [
           "RECORD-00003_REL_006",
@@ -380,7 +380,7 @@
           "RECORD-00071_REL_007",
           "RECORD-00082_REL_001"
         ],
-        "note": "125 of 2465 current Discusses rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes and Organization plus Person to allowedTargetTypes. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "125 of 2468 current Discusses rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes and Organization plus Person to allowedTargetTypes. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 10,
@@ -488,7 +488,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 686,
-        "totalRows": 3160,
+        "totalRows": 3159,
         "asOfDate": "2026-11-30",
         "exampleRelationshipIds": [
           "RECORD-00003_REL_004",
@@ -497,7 +497,7 @@
           "RECORD-00020_REL_009",
           "RECORD-00020_REL_010"
         ],
-        "note": "686 of 3160 current Affiliated With rows have a source or target entity type outside the declared allowlist. The issue #737 curator ruling, 2026-08-27, keeps this type strictly directed (Person source, Organization target); do not widen it. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "686 of 3159 current Affiliated With rows have a source or target entity type outside the declared allowlist. The issue #737 curator ruling, 2026-08-27, keeps this type strictly directed (Person source, Organization target); do not widen it. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 55,
