@@ -936,6 +936,11 @@ def _upload_or_free_space(
         own_raw = rel[: -len(".gz")] if rel.endswith(".gz") else None
         raw = own_raw if own_raw in pending_raw else pending_raw[0]
         logger.warning(f"No space for {rel}; removing {raw} first and retrying")
+    # Accepted risk (coordinator ruling, loj-rosengz, Dec. 1, 2026): if the
+    # retry below also fails, this raw URL stays unserved until the next
+    # deploy, which uploads its .gz. No copy can be kept: the disk is full and
+    # the raw copy is larger than its .gz. Only a full disk reaches this path;
+    # a normal deploy uploads every .gz before its raw copy goes.
     _remove_remote_if_exists(remote, f"{remote_final}.tmp")
     _remove_remote_if_exists(remote, remote_transfer.scoped_archive_child(site, raw))
     pending_raw.remove(raw)
