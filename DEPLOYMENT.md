@@ -232,16 +232,23 @@ start on a full disk:
    largest pending one), logs it, and retries once. That URL is unserved until
    its `.gz` lands.
 3. It uploads the rest of the manifest in the order described above, each
-   file through a `.tmp` name and a rename.
+   file through a `.tmp` name and a rename. It skips a file whose remote copy
+   already matches: same size, and the size, modify time and SHA-256 recorded
+   in `j/rosen-archive/.deploy-manifest.json` by the last full deploy. With no
+   recorded entry, it skips a file only when the sizes match and the remote
+   copy is no older than the local file. A fresh CI checkout gives every file
+   a new modify time, so the first deploy without a manifest uploads every file.
+   After the uploads it writes a new manifest.
 4. After every upload succeeds, it deletes every remote file under the site
-   path that the build did not upload, then removes directories left empty.
+   path that the build did not upload or skip, then removes directories left empty.
    Symlinks and other special entries are left alone. Every path is scoped
    to `j/rosen-archive`; nothing outside it is listed or changed.
 
 `python backend/scripts/deploy_full_site.py --dry-run` prints the upload
 list and the size of each stored asset type before and after compression,
 without connecting. `--dry-run --remote` also lists the remote site path
-read-only and prints every file it will delete, the space it frees, and an
+and reads the deploy manifest read-only, and prints how many files and bytes
+changed and will upload, every file it will delete, the space it frees, and an
 upper bound on the free space the upload needs at its peak. The workflow's dry-run input runs
 `--dry-run --remote`.
 

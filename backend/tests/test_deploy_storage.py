@@ -5,8 +5,10 @@ from __future__ import annotations
 import errno
 import ftplib
 import gzip
+import hashlib
 import importlib.util
 import io
+import json
 import os
 import stat
 import sys
@@ -422,6 +424,7 @@ class TestRemoteCleanup:
 
         assert result["ok"] is True
         assert sorted(p for p in remote.files) == [
+            f"{ROOT}/.deploy-manifest.json",
             f"{ROOT}/frontend/components/App.js",
             f"{ROOT}/index.html",
             f"{ROOT}/r/RECORD-00001.html",
@@ -511,4 +514,128 @@ class TestDryRunRemote:
         assert "  features/status-report/index.html" in out
         assert "remote after deploy:" in out and "(frees " in out
         assert "free space needed at the peak: 0.0 MB (upper bound" in out
+        assert remote.log == []
+
+
+class TestChangedFilesOnly:
+    def _build(self, tmp_path):
+        repo = tmp_path / "repo"
+        return repo, [
+            _write(repo, "frontend/app.js", b"app v1"),
+            _write(repo, "data/archive-core.json", _big_json("c")),
+            _write(repo, "index.html", b"<html>v1</html>"),
+        ]
+
+    def _puts(self, remote):
+        return sorted(e[1] for e in remote.log if e[0] == "put")
+
+    def test_second_deploy_uploads_only_the_changed_file(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+
+        first = _push(monkeypatch, remote, files, repo)
+
+        assert first["ok"] is True
+        assert self._puts(remote) == [
+            f"{ROOT}/.deploy-manifest.json.tmp",
+            f"{ROOT}/data/archive-core.json.gz.tmp",
+            f"{ROOT}/frontend/app.js.tmp",
+            f"{ROOT}/index.html.tmp",
+        ]
+        manifest = json.loads(remote.files[f"{ROOT}/.deploy-manifest.json"])
+        assert sorted(manifest["files"]) == [
+            "data/archive-core.json.gz",
+            "frontend/app.js",
+            "index.html",
+        ]
+        assert manifest["files"]["frontend/app.js"]["sha256"] == (
+            hashlib.sha256(b"app v1").hexdigest()
+        )
+
+        _write(repo, "frontend/app.js", b"app v2")  # same size, new bytes
+        remote.log.clear()
+        second = _push(monkeypatch, remote, files, repo)
+
+        assert second == {"ok": True, "files_pushed": 1, "error": None}
+        assert self._puts(remote) == [
+            f"{ROOT}/.deploy-manifest.json.tmp",
+            f"{ROOT}/frontend/app.js.tmp",
+        ]
+        assert remote.files[f"{ROOT}/frontend/app.js"] == b"app v2"
+        assert not [e for e in remote.log if e[0] == "remove"]
+        manifest = json.loads(remote.files[f"{ROOT}/.deploy-manifest.json"])
+        assert manifest["files"]["frontend/app.js"]["sha256"] == (
+            hashlib.sha256(b"app v2").hexdigest()
+        )
+
+    def test_a_write_outside_the_deploy_is_uploaded_again(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+        _push(monkeypatch, remote, files, repo)
+        # Another writer (the per-record push, a failed deploy) changed the file.
+        remote.files[f"{ROOT}/index.html"] = b"<html>edited, longer</html>"
+        remote.log.clear()
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["files_pushed"] == 1
+        assert self._puts(remote) == [
+            f"{ROOT}/.deploy-manifest.json.tmp",
+            f"{ROOT}/index.html.tmp",
+        ]
+
+    def test_without_a_manifest_size_and_modify_time_decide(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        local_mtime = int(files[0].stat().st_mtime)
+
+        class TimedRemote(TreeRemote):
+            def __init__(self, mtimes, **kwargs):
+                super().__init__(**kwargs)
+                self.mtimes = mtimes
+
+            def listdir_attr(self, path):
+                entries = super().listdir_attr(path)
+                for entry in entries:
+                    entry.st_mtime = self.mtimes.get(f"{path}/{entry.filename}")
+                return entries
+
+        remote = TimedRemote(
+            {
+                f"{ROOT}/frontend/app.js": local_mtime + 60,  # newer: keep
+                f"{ROOT}/index.html": local_mtime - 60,  # older: upload
+            },
+            files={
+                f"{ROOT}/frontend/app.js": b"app v1",
+                f"{ROOT}/index.html": b"<html>v1</html>",
+            },
+            dirs={f"{ROOT}/frontend"},
+        )
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert self._puts(remote) == [
+            f"{ROOT}/.deploy-manifest.json.tmp",
+            f"{ROOT}/data/archive-core.json.gz.tmp",
+            f"{ROOT}/index.html.tmp",
+        ]
+
+    def test_dry_run_reports_changed_count_and_bytes(self, tmp_path, monkeypatch, capsys):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+        _push(monkeypatch, remote, files, repo)
+        _write(repo, "frontend/app.js", b"app v2")
+        remote.log.clear()
+        for method in ("put", "remove", "rmdir", "mkdir", "posix_rename"):
+            monkeypatch.setattr(remote, method, None)
+        monkeypatch.setattr(deploy, "_read_env", _cfg)
+
+        assert deploy._dry_run(files, repo, remote_plan=True) == 0
+
+        out = capsys.readouterr().out
+        assert (
+            "changed: would upload 1 files, 0.0 MB; unchanged, skipped: 2 files"
+            in out
+        )
+        assert "delete after upload (not in the build): 0 files" in out
         assert remote.log == []
