@@ -55,14 +55,24 @@ describe('PressThink entity dedup (#859)', () => {
 
   it('folds W0666\'s mention count into O0033 instead of dropping it', async () => {
     const entities = await loadEntities();
+    const relationships = await loadRelationships();
     const canonical = entities.find((row) => row.entity_id === 'O0033');
     assert.ok(canonical, 'O0033 must still exist as the canonical PressThink entity');
     // O0033 carried 251 mentions and W0666 carried 1 before the merge; the
     // RECORD-00912 adds one source-verified PressThink mention on 2026-10-28.
-    // The current total includes the merge and that additional record.
+    // That made 253. From 2026-12-01, each record where a dated extraction row
+    // gives O0033 its first relationship adds one more (see
+    // data/fixes/apply-relationship-batch.js), so those are counted here.
+    const touches = (row) => row.source_entity_id === 'O0033' || row.target_entity_id === 'O0033';
+    const earlier = new Set(relationships
+      .filter((row) => touches(row) && row.extracted_date < '2026-12-01')
+      .map((row) => row.source_record_id));
+    const added = new Set(relationships
+      .filter((row) => touches(row) && row.extracted_date >= '2026-12-01' && !earlier.has(row.source_record_id))
+      .map((row) => row.source_record_id));
     assert.equal(
       Number(canonical.total_mentions),
-      253,
+      253 + added.size,
       `expected O0033 total_mentions to include W0666's folded-in mentions, got ${canonical.total_mentions}`,
     );
   });
