@@ -2,7 +2,7 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `c7c90808083a399f07116a88fcde966e27ad57cb` (input files clean)
+Input commit: `d8673e6ba81abe8624409d43887de17a10fb880c` (input files clean)
 
 ## Record reconciliation
 
@@ -44,15 +44,15 @@ Classification is `first_match`; every omitted source row appears in exactly one
 | tags | 501 / 1,218 | 10,002 / 30,219 | 8,876 / 27,061 |
 | concepts | 266 / 1,218 | 29,720 / 30,219 | 25,647 / 27,061 |
 | quote | 227 / 1,218 | 4,408 / 30,219 | 5 / 27,061 |
-| related ids | 505 / 1,218 | 22,147 / 30,219 | 25,900 / 27,061 |
+| related ids | 505 / 1,218 | 22,147 / 30,219 | 25,880 / 27,061 |
 
 ## Graph coverage
 
-Entities: 7,519 source, 7,519 runtime. Relationship assertions: 11,371.
+Entities: 7,524 source, 7,524 runtime. Relationship assertions: 11,413.
 
 | Group | Source rows | Source rows with assertions | Assertions | Published rows | Published rows with assertions |
 | --- | --- | --- | --- | --- | --- |
-| Curated | 1,218 | 1,149 | 11,359 | 1,218 | 1,149 |
+| Curated | 1,218 | 1,169 | 11,401 | 1,218 | 1,169 |
 | Social | 30,219 | 12 | 12 | 25,832 | 12 |
 
 ### Reference findings
@@ -89,8 +89,8 @@ Baseline data commit: `5d3d5351346a9712de4f54d95e69ba0f410c6efd`.
 | generated thread containers | 8 | 10 | +2 |
 | injected records | 1 | 1 | 0 |
 | published total | 26,616 | 27,061 | +445 |
-| entities | 8,150 | 7,519 | -631 |
-| relationships | 12,556 | 11,371 | -1,185 |
+| entities | 8,150 | 7,524 | -626 |
+| relationships | 12,556 | 11,413 | -1,143 |
 
 - PR #751 verified the previously held curated batch and regenerated the runtime corpus.
 - PR #751 also reconciled filtered social rows, first mentions, orphan entities, and relationship mappings, so graph totals intentionally differ from the baseline.
