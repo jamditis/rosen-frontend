@@ -16,6 +16,7 @@ import os
 import ssl
 import stat
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Dict, Tuple
@@ -155,6 +156,15 @@ def _ftp_error(exc: ftplib.error_perm, remote_path: str) -> OSError:
     return OSError(errno.EIO, message, remote_path)
 
 
+def _mlsd_mtime(value):
+    """MLSD ``modify`` (YYYYMMDDHHMMSS[.fff], UTC) as epoch seconds, or None."""
+    try:
+        moment = datetime.strptime((value or "")[:14], "%Y%m%d%H%M%S")
+    except ValueError:
+        return None
+    return int(moment.replace(tzinfo=timezone.utc).timestamp())
+
+
 class FTPSRemote:
     """SFTP-shaped adapter over an explicit, certificate-verified FTPS session."""
 
@@ -195,7 +205,7 @@ class FTPSRemote:
     def listdir_attr(self, remote_path: str):
         entries = []
         try:
-            listing = self._ftp.mlsd(remote_path, facts=["type", "size"])
+            listing = self._ftp.mlsd(remote_path, facts=["type", "size", "modify"])
             for filename, facts in listing:
                 entry_type = facts.get("type", "").lower()
                 if entry_type in {"cdir", "pdir"}:
@@ -211,7 +221,12 @@ class FTPSRemote:
                 except ValueError:
                     size = 0
                 entries.append(
-                    SimpleNamespace(filename=filename, st_mode=mode, st_size=size)
+                    SimpleNamespace(
+                        filename=filename,
+                        st_mode=mode,
+                        st_size=size,
+                        st_mtime=_mlsd_mtime(facts.get("modify")),
+                    )
                 )
         except ftplib.error_perm as exc:
             raise _ftp_error(exc, remote_path) from exc
