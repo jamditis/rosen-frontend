@@ -92,8 +92,8 @@ Source-row snapshot checked against repository data on **2026-12-01**. The [stew
 |------|------|----------|
 | `data/archive_records-public.csv` | 1,218 | Curated archive records (989 RECORD, 137 TUMBLR, 82 CLIP, 10 THREAD). Multiline text means file line counts are not record counts. |
 | `data/social_posts.csv` | 30,219 | Twitter, Bluesky, and Mastodon source posts; some are filtered from publication |
-| `data/extracted_entities.csv` | 7,483 | Named entities (people, orgs, concepts) |
-| `data/extracted_relationships.csv` | 11,196 | Entity-to-entity assertions with source-record provenance |
+| `data/extracted_entities.csv` | 7,524 | Named entities (people, orgs, concepts) |
+| `data/extracted_relationships.csv` | 11,413 | Entity-to-entity assertions with source-record provenance |
 | `data/authored-excerpts.csv` | 17 | Optional summary overrides keyed by record ID; nonblank entries replace the record summary |
 | `data/entity-merges.csv` | 18 | Retired entity IDs and the canonical ID each was merged into; exported as `entityRedirects` in `archive-entities.json` |
 
@@ -429,7 +429,7 @@ Supports: Articles, Videos, Twitter/X, Tumblr, Newspaper Clippings (PDF OCR).
 ## Known issues
 
 - Browser localStorage can fill up on the live site due to data size. The ~13 MB `archive-core.json` exceeds localStorage's ~5 MB cap, so the core-data cache uses IndexedDB (`frontend/services/idbCache.js`, #275) — it structured-clones the parsed object on read (no `JSON.parse`) and persists across tab close. The old localStorage/sessionStorage path remains as a fallback for browsers where IndexedDB is blocked (Safari Private, Firefox strict tracking protection).
-- 157 curated records have no extracted relationships (counted 2026-12-01): 78 clips, 63 Tumblr posts, and 16 articles. All 16 articles lack `raw_text`; the clips and Tumblr posts have text and could be extracted. The earlier tracking issues (#207, #211) are closed; new extraction work needs a new issue.
+- 49 curated records have no extracted relationships (counted 2026-12-01, after the reviewed batches in `data/fixes/relationship-batches/`): 17 clips, 16 Tumblr posts, and 16 articles. The 16 articles have no `raw_text`. The batch files' header comments list each clip and Tumblr post that was read and skipped, with the reason (no stated relationship, hashtags only, or unreadable OCR). New batches go through `data/fixes/apply-relationship-batch.js`.
 - `archive.pressthink.org` subdomain has a TLS certificate issue. Records using that subdomain correctly use `http://` URLs — browsers handle these fine but HTTPS fetch will fail.
 - Bluesky outbound links use `bsky.app`, not `embed.bsky.app`; the embed host returns placeholder/404 pages when opened directly.
 

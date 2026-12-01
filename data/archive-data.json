@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:34:56.068Z",
+  "generated": "2026-12-01T04:37:28.375Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -694890,7 +694890,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0764",
+        "C0406",
+        "O0448"
+      ]
     },
     {
       "id": "CLIP-00086",
@@ -694925,7 +694931,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0764",
+        "C0406",
+        "O0448"
+      ]
     },
     {
       "id": "CLIP-00029",
@@ -694987,7 +694999,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0764",
+        "C0406",
+        "O0448"
+      ]
     },
     {
       "id": "RECORD-00210",
@@ -719434,7 +719452,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0180",
+        "O0030"
+      ]
     },
     {
       "id": "CLIP-00084",
@@ -719469,7 +719492,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0180",
+        "O0030"
+      ]
     },
     {
       "id": "CLIP-00082",
@@ -719505,7 +719533,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0180",
+        "O0030"
+      ]
     },
     {
       "id": "RECORD-00143",
@@ -720019,7 +720052,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1476",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00081",
@@ -720051,7 +720087,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1476",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00136",
@@ -721774,7 +721813,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00042",
@@ -721939,7 +721981,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00031",
@@ -722090,7 +722135,16 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O0023",
+        "P0160",
+        "O0502",
+        "P2733",
+        "O2263",
+        "P2734"
+      ]
     },
     {
       "id": "CLIP-00050",
@@ -722873,7 +722927,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0047"
+      ]
     },
     {
       "id": "CLIP-00074",
@@ -723193,7 +723251,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O0764",
+        "P0446",
+        "W1280"
+      ]
     },
     {
       "id": "CLIP-00072",
@@ -723228,7 +723292,10 @@
       "verified": true,
       "needsReview": true,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00071",
@@ -723261,7 +723328,11 @@
       "verified": true,
       "needsReview": true,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O2262"
+      ]
     },
     {
       "id": "CLIP-00070",
@@ -723295,7 +723366,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00012",
@@ -723358,7 +723432,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00001",
@@ -723448,7 +723525,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00011",
@@ -723512,7 +723592,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00003",
@@ -723641,7 +723724,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00064",
@@ -728209,7 +728295,7 @@
       "affiliation": "",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00317",
-      "totalMentions": 3
+      "totalMentions": 6
     },
     {
       "id": "C0407",
@@ -735568,7 +735654,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00003",
-      "totalMentions": 149
+      "totalMentions": 150
     },
     {
       "id": "O0024",
@@ -735645,7 +735731,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00005",
-      "totalMentions": 21
+      "totalMentions": 24
     },
     {
       "id": "O0031",
@@ -740023,7 +740109,7 @@
       "affiliation": "",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00181",
-      "totalMentions": 4
+      "totalMentions": 7
     },
     {
       "id": "O0449",
@@ -740595,7 +740681,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00197",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O0503",
@@ -743378,7 +743464,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00318",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "O0765",
@@ -748504,7 +748590,7 @@
       "affiliation": "None",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 441
+      "totalMentions": 461
     },
     {
       "id": "P0006",
@@ -748966,7 +749052,7 @@
       "affiliation": "The New Yorker",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00005",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "P0048",
@@ -750176,7 +750262,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00038",
-      "totalMentions": 4
+      "totalMentions": 5
     },
     {
       "id": "P0161",
@@ -750396,7 +750482,7 @@
       "affiliation": "New York University",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00045",
-      "totalMentions": 5
+      "totalMentions": 8
     },
     {
       "id": "P0181",
@@ -753278,7 +753364,7 @@
       "affiliation": "Columbia University",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00117",
-      "totalMentions": 5
+      "totalMentions": 6
     },
     {
       "id": "P0447",
@@ -756765,7 +756851,7 @@
       "affiliation": "Bush Administration",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00192",
-      "totalMentions": 13
+      "totalMentions": 16
     },
     {
       "id": "P0765",
@@ -778765,7 +778851,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00837",
-      "totalMentions": 31
+      "totalMentions": 49
     },
     {
       "id": "W0673",
@@ -788192,7 +788278,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00687",
-      "totalMentions": 3
+      "totalMentions": 5
     },
     {
       "id": "C0902",
@@ -806563,6 +806649,61 @@
       "prominence": 4,
       "firstMentionRecordId": "CLIP-00063",
       "totalMentions": 1
+    },
+    {
+      "id": "O2262",
+      "type": "Organization",
+      "name": "Twentieth Century Fund",
+      "normalizedName": "twentieth century fund",
+      "role": "Public policy research foundation, later The Century Foundation",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00071",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1280",
+      "type": "Work",
+      "name": "Inside Prime Time",
+      "normalizedName": "inside prime time",
+      "role": "Book by Todd Gitlin on network television",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00073",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2733",
+      "type": "Person",
+      "name": "Bill Maxwell",
+      "normalizedName": "bill maxwell",
+      "role": "Columnist, St. Petersburg Times",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00077",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2734",
+      "type": "Person",
+      "name": "Jay Black",
+      "normalizedName": "jay black",
+      "role": "Poynter-Jamison Chair in Media Ethics and Press Policy, University of South Florida",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00077",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2263",
+      "type": "Organization",
+      "name": "University of South Florida",
+      "normalizedName": "university of south florida",
+      "role": "University",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00077",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -811770,6 +811911,7 @@
     "Bill Lynch",
     "Bill Maher",
     "Bill Maher show",
+    "Bill Maxwell",
     "Bill Mitchell",
     "Bill Morlin",
     "Bill Moyers",
@@ -823249,6 +823391,7 @@
     "Inside Edition",
     "Inside Higher Ed",
     "Inside Politics",
+    "Inside Prime Time",
     "Inside Trump’s coronavirus meltdown.' I bookmark and collect these articles on...",
     "Inside again: The choice was ... theirs",
     "Inside joke",
@@ -824418,6 +824561,7 @@
     "Jason Zengerle",
     "Jauvan Moradi",
     "Javier Milei",
+    "Jay Black",
     "Jay Carney",
     "Jay Fienberg",
     "Jay Garner",
@@ -843200,6 +843344,7 @@
     "University of Pennsylvania / Annenberg School",
     "University of Pennsylvania faculty petititon the leadership at Penn to open an...",
     "University of Pennsylvania's Wharton School",
+    "University of South Florida",
     "University of Southern California",
     "University of Texas",
     "University of Virginia",
@@ -848484,6 +848629,7 @@
     "bill emergence",
     "bill frist",
     "bill gates recommendation",
+    "bill maxwell",
     "bill passage",
     "bill schneider",
     "billionaire activism",
@@ -854701,6 +854847,7 @@
     "inside game formats",
     "inside joke",
     "inside jokes",
+    "inside prime time",
     "insider access",
     "insider accounts",
     "insider briefings",
@@ -855232,6 +855379,7 @@
     "james matthews",
     "jargon",
     "jargon in news",
+    "jay black",
     "jay carney",
     "jay rosen",
     "jay rosen article",
@@ -866671,6 +866819,7 @@
     "tweet volume",
     "tweeting and deleting",
     "tweets",
+    "twentieth century fund",
     "twilight zone",
     "twisted timelines",
     "twitter",
@@ -866949,6 +867098,7 @@
     "university independence",
     "university journalism program",
     "university journalism programs",
+    "university of south florida",
     "university policy",
     "university president",
     "university programs",

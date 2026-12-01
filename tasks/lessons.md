@@ -108,3 +108,25 @@ branch stacked on it. Report at the end, not after each pull request.
 Each PressThink deploy uploads the whole site. Merge PRs as they go green, then
 deploy once when the session's batch of work is done, or leave it to Friday's
 scheduled run.
+
+## Retarget the next stacked PR yourself after a squash merge
+
+Merged branches are not deleted here, so GitHub does not move the next PR's
+base to main. Its old base keeps the pre-squash commits, and GitHub reports a
+conflict. After each merge, PATCH the next PR's base to main, merge
+`origin/main` into its branch with `-X ours` in a worktree, confirm that
+`git diff` against the old branch tip is empty, and push.
+
+## Check agent-drafted relationships against the clip text, not memory
+
+OCR clips splice sentences from different paragraphs, and drafting agents will
+fill gaps from what they recall about Rosen. Before applying a batch, reread
+every row the agent marks unsure, and drop any claim that the snippet alone
+does not support or that could belong to another speaker in the clip.
+
+## A one-off repair must stay a no-op after later batches
+
+A fix script guarded on "old value or exact new value" breaks once a later
+script moves the same field. Guard on what can only grow (at or above the new
+value means done), and test the rerun on the top of the stack, not only on the
+branch where the fix was written.
