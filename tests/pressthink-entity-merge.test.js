@@ -86,15 +86,17 @@ describe('PressThink entity dedup (#859)', () => {
     // extracted from records the duplicate adjudication dropped in the same
     // release (issue #867), which takes the final total to 233. Every other
     // reference must still be present, now all pointed at O0033. The new
-    // RECORD-00912_REL_003 publication assertion adds one more reference.
+    // RECORD-00912_REL_003 publication assertion adds one more reference. The
+    // 2026-12-01 duplicate rulings (#864) retired RECORD-00387, whose one
+    // reference goes with it. RECORD-00700, the copy that stays, has none.
     const relationships = await loadRelationships();
     const referencingO0033 = relationships.filter(
       (row) => row.source_entity_id === 'O0033' || row.target_entity_id === 'O0033',
     );
     assert.equal(
       referencingO0033.length,
-      234,
-      `expected exactly 234 relationship rows referencing O0033 after the merge and introduction repair, got ${referencingO0033.length}`,
+      233,
+      `expected exactly 233 relationship rows referencing O0033 after the merge and introduction repair, got ${referencingO0033.length}`,
     );
   });
 

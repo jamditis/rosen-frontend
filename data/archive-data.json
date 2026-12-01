@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T01:48:26.355Z",
+  "generated": "2026-12-01T02:21:03.436Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -677620,50 +677620,6 @@
       ]
     },
     {
-      "id": "RECORD-00777",
-      "title": "Brief but Spectacular: Jay Rosen on the state of journalism in the age of Facebook",
-      "author": "Jay Rosen",
-      "date": "2016-12-08",
-      "year": "2016",
-      "era": "View from Nowhere (10s)",
-      "pub": "PBS NewsHour Brief But Spectacular",
-      "url": "https://www.pbs.org/newshour/brief/200771/jay-rosen",
-      "summary": "Full transcript of Rosen's PBS Brief But Spectacular segment. He discusses how making media has become easier while getting people to read serious journalism has become harder. He introduces the concepts of 'thin legitimacy' (Facebook's terms of service) versus 'thick legitimacy' (genuine trust), and argues that choosing serious journalism is connected to choosing democracy.",
-      "quote": "I think it's really important for people to understand that we're not going to have serious journalism unless you choose it. Choosing serious journalism is related to an even more serious choice we have, which is choosing to continue to be a democracy. Democracy is not a spectator sport. It's a participant thing.",
-      "categories": [
-        "Technology & Digital Media",
-        "Politics & Democracy"
-      ],
-      "concepts": [
-        "Facebook",
-        "thin legitimacy",
-        "journalism crisis",
-        "social media",
-        "democracy"
-      ],
-      "tags": [
-        "Pbs",
-        "Brief But Spectacular",
-        "Facebook",
-        "Social Media"
-      ],
-      "verified": true,
-      "needsReview": false,
-      "type": "article",
-      "relatedIds": [
-        "O0076",
-        "C1037",
-        "C1038",
-        "O1313",
-        "O0033",
-        "O1381",
-        "P0244",
-        "W0048",
-        "C1087",
-        "C1086"
-      ]
-    },
-    {
       "id": "RECORD-00032",
       "title": "Journalism: Where we went wrong and what we can do about it",
       "author": "Newmark JSchool",
@@ -691088,61 +691044,6 @@
         "O0358",
         "C0140",
         "O0015"
-      ]
-    },
-    {
-      "id": "RECORD-00387",
-      "title": "PressThink: he said/she said Journalism: Lame Formula in the Land of the Active User",
-      "author": "Jay Rosen",
-      "date": "2009-04-12",
-      "year": "2009",
-      "era": "Peak Blogging & Citizen Journalism (2005-2009)",
-      "pub": "PressThink",
-      "url": "http://archive.pressthink.org/2009/04/12/hesaid_shesaid_p.html",
-      "summary": "Rosen critiques the \"he said, she said\" style of journalism, arguing that it often fails to assess competing truth claims and instead offers a false sense of balance.  Rosen contends that this approach, while seemingly a quick and easy solution to reporting deadlines and the complexity of verifying information, ultimately hinders truth-telling.  The rise of the internet and readily available information sources have made this style of reporting increasingly untenable, as readily available evidence allows for a more nuanced and accurate presentation of facts, moving beyond a simple recitation of opposing viewpoints.",
-      "quote": "“How much more evidence do you need?” is the kind of exasperation a lot of us have felt with what he calls “false balance,” which is another name for the pattern I’m describing.",
-      "categories": [
-        "Journalism Theory & Practice",
-        "Politics & Democracy",
-        "Press & Media Criticism"
-      ],
-      "concepts": [
-        "False balance",
-        "He said/she said journalism",
-        "The Production of Innocence",
-        "Verification in reverse"
-      ],
-      "tags": [
-        "False Balance",
-        "Journalism Ethics",
-        "Media Criticism",
-        "News Production",
-        "Pressthink",
-        "Truth-Telling",
-        "Fact-Checking",
-        "He Said She Said",
-        "He Said",
-        "She Said",
-        "Internet",
-        "News Reporting",
-        "Objectivity"
-      ],
-      "verified": true,
-      "needsReview": false,
-      "type": "article",
-      "relatedIds": [
-        "O0002",
-        "C0231",
-        "P1591",
-        "P1592",
-        "O0358",
-        "W0453",
-        "P0177",
-        "C0480",
-        "O0024",
-        "P1594",
-        "C0140",
-        "P1595"
       ]
     },
     {
@@ -719436,42 +719337,6 @@
       "relatedIds": []
     },
     {
-      "id": "RECORD-00068",
-      "title": "What Are Journalists For?",
-      "author": "Jay Rosen",
-      "date": "1999-01-01",
-      "year": "1999",
-      "era": "Public Journalism (90s)",
-      "pub": "Goodreads",
-      "url": "https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_",
-      "summary": "Jay Rosen's 1999 book (Yale University Press) on the public-journalism movement. Cleared raw_text 2026-05-25: Goodreads book ID 139644 was rebound upstream to a different title (Marie M. Clay), so the previously-scraped body was wrong-book content. Re-scrape from a stable source (publisher / library catalog) deferred to follow-up.",
-      "quote": "Are journalists eyewitnesses who describe to a passive audience the actions of political insiders? Or are they catalysts to a public conversation and civic action?",
-      "categories": [
-        "Journalism Theory & Practice",
-        "Politics & Democracy",
-        "Press & Media Criticism"
-      ],
-      "concepts": [
-        "The People Formerly Known as the Audience",
-        "The Citizens Agenda"
-      ],
-      "tags": [
-        "Public Journalism",
-        "Civic Engagement",
-        "1988 Election",
-        "News Media",
-        "Trust",
-        "Yale University Press"
-      ],
-      "verified": true,
-      "needsReview": false,
-      "type": "article",
-      "relatedIds": [
-        "C0097",
-        "W0056"
-      ]
-    },
-    {
       "id": "RECORD-00069",
       "title": "What Are Journalists For? - Rosen, Professor Jay: 9780300078237 - AbeBooks",
       "author": "Jay Rosen",
@@ -722305,17 +722170,6 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00066",
-      "totalMentions": 1
-    },
-    {
-      "id": "C0097",
-      "type": "Concept",
-      "name": "Running records",
-      "normalizedName": "Running records",
-      "role": "",
-      "affiliation": "",
-      "prominence": 9,
-      "firstMentionRecordId": "RECORD-00068",
       "totalMentions": 1
     },
     {
@@ -726473,7 +726327,7 @@
       "role": "",
       "affiliation": "",
       "prominence": 7,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -726484,7 +726338,7 @@
       "role": "",
       "affiliation": "",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -763239,17 +763093,6 @@
       "totalMentions": 1
     },
     {
-      "id": "P1591",
-      "type": "Person",
-      "name": "Hank Greenberg",
-      "normalizedName": "Hank Greenberg",
-      "role": "Ex-Chairman",
-      "affiliation": "A.I.G.",
-      "prominence": 8,
-      "firstMentionRecordId": "RECORD-00387",
-      "totalMentions": 1
-    },
-    {
       "id": "P1592",
       "type": "Person",
       "name": "Ryan Chittum",
@@ -763257,7 +763100,7 @@
       "role": "Writer",
       "affiliation": "Columbia Journalism Review",
       "prominence": 7,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -763268,7 +763111,7 @@
       "role": "",
       "affiliation": "A.I.G. Financial Products",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -763279,7 +763122,7 @@
       "role": "Bureau Chief",
       "affiliation": "AP",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00484",
       "totalMentions": 1
     },
     {
@@ -763290,18 +763133,7 @@
       "role": "Reporter",
       "affiliation": "The New York Times",
       "prominence": 5,
-      "firstMentionRecordId": "RECORD-00387",
-      "totalMentions": 1
-    },
-    {
-      "id": "P1596",
-      "type": "Person",
-      "name": "Richard Clarke",
-      "normalizedName": "Richard Clarke",
-      "role": "Former counter-terrorism official",
-      "affiliation": "None",
-      "prominence": 5,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -770158,17 +769990,6 @@
       "totalMentions": 1
     },
     {
-      "id": "W0048",
-      "type": "Work",
-      "name": "Brief But Spectacular",
-      "normalizedName": "Brief But Spectacular",
-      "role": "Series",
-      "affiliation": "PBS NewsHour",
-      "prominence": 9,
-      "firstMentionRecordId": "RECORD-00777",
-      "totalMentions": 1
-    },
-    {
       "id": "W0049",
       "type": "Work",
       "name": "Watergate Scandal",
@@ -770232,17 +770053,6 @@
       "affiliation": "",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00064",
-      "totalMentions": 1
-    },
-    {
-      "id": "W0056",
-      "type": "Work",
-      "name": "Running Records for Classroom Teachers",
-      "normalizedName": "Running Records for Classroom Teachers",
-      "role": "",
-      "affiliation": "",
-      "prominence": 8,
-      "firstMentionRecordId": "RECORD-00068",
       "totalMentions": 1
     },
     {
@@ -773938,7 +773748,7 @@
       "role": "Column",
       "affiliation": "Columbia Journalism Review",
       "prominence": 6,
-      "firstMentionRecordId": "RECORD-00387",
+      "firstMentionRecordId": "RECORD-00700",
       "totalMentions": 1
     },
     {
@@ -792785,28 +792595,6 @@
       "totalMentions": 1
     },
     {
-      "id": "C1086",
-      "type": "Concept",
-      "name": "Democracy as Participation",
-      "normalizedName": "Democracy as Participation",
-      "role": "",
-      "affiliation": "",
-      "prominence": 7,
-      "firstMentionRecordId": "RECORD-00777",
-      "totalMentions": 1
-    },
-    {
-      "id": "C1087",
-      "type": "Concept",
-      "name": "Social Media as News Source",
-      "normalizedName": "Social Media as News Source",
-      "role": "",
-      "affiliation": "",
-      "prominence": 8,
-      "firstMentionRecordId": "RECORD-00777",
-      "totalMentions": 1
-    },
-    {
       "id": "W0933",
       "type": "Work",
       "name": "The Structural Transformation of the Public Sphere",
@@ -803741,7 +803529,6 @@
       "Evansville Press",
       "GBH News",
       "Georgia Humanities",
-      "Goodreads",
       "Grist",
       "Hannah Arendt Center at Bard College",
       "HuffPost",
@@ -809232,8 +809019,6 @@
     "Brickhouse",
     "Bridge roles",
     "Bridget Thoreson",
-    "Brief But Spectacular",
-    "Brief but Spectacular: Jay Rosen on the state of journalism in the age of Facebook",
     "Briefings",
     "Brier Dudley",
     "Brill's Content",
@@ -811593,7 +811378,6 @@
     "Democracy and Media Foundation",
     "Democracy and the News",
     "Democracy as Freedom",
-    "Democracy as Participation",
     "Democracy as participant sport",
     "Democracy dies in darkness",
     "Democracy in America",
@@ -814653,7 +814437,6 @@
     "Goodbye to the Age of Newspapers (Hello to a New Era of Corruption)",
     "Goodfellas",
     "Goodnight, Christopher",
-    "Goodreads",
     "Google",
     "Google \"Netflix for news\" and read this for starters",
     "Google \"asymmetric polarization.\" Thanks",
@@ -814978,7 +814761,6 @@
     "Hampton Roads, VA",
     "Handsell Book",
     "Hank Green",
-    "Hank Greenberg",
     "Hannaford",
     "Hannah Arendt",
     "Hannah Arendt Center at Bard College",
@@ -815116,7 +814898,6 @@
     "Having to be neutral on some things does not require us to be neutral on...",
     "Hawaii",
     "Hayek",
-    "He Said",
     "He Said / She Said Journalism",
     "He Said She Said",
     "He Said She Said Journalism",
@@ -829628,7 +829409,6 @@
     "PressThink: Wrong When the Governor is Wrong",
     "PressThink: You Watched. Tell Me What You Saw in Jim Lehrer's Performance.",
     "PressThink: Zachary Roth (And His Boss) Respond to \"The Morals Squad at CJR's Campaign Desk\"",
-    "PressThink: he said/she said Journalism: Lame Formula in the Land of the Active User",
     "PressThink: he said/she said, We Said",
     "PressThink’s Blue Plate Special",
     "PressThink’s new design and third space",
@@ -831629,7 +831409,6 @@
     "Richard Benedetto",
     "Richard Berke",
     "Richard Brookheiser",
-    "Richard Clarke",
     "Richard Cohen",
     "Richard Curtis",
     "Richard Edelman",
@@ -831990,10 +831769,8 @@
     "Rule of Links",
     "Run-up to the Iraq War",
     "Running CNN is a bear of a job",
-    "Running Records for Classroom Teachers",
     "Running for office is working within the system",
     "Running of the Interns",
-    "Running records",
     "Rupert Murdoch",
     "Rush Limbaugh",
     "Russ Walker",
@@ -832913,7 +832690,6 @@
     "Social Media Migration",
     "Social Media Platforms",
     "Social Media Summit",
-    "Social Media as News Source",
     "Social Network Journalism",
     "Social Networks",
     "Social Responsibility Theory",

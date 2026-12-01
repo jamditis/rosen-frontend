@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the View from Nowhere (10s) era</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:21:05 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/view-from-nowhere-10s-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -264,15 +264,6 @@
     <category>Politics &amp; Democracy</category>
   </item>
   <item>
-    <title>Brief but Spectacular: Jay Rosen on the state of journalism in the age of Facebook</title>
-    <link>https://www.pbs.org/newshour/brief/200771/jay-rosen</link>
-    <guid isPermaLink="true">https://www.pbs.org/newshour/brief/200771/jay-rosen</guid>
-    <pubDate>Thu, 08 Dec 2016 00:00:00 GMT</pubDate>
-    <description>Full transcript of Rosen&apos;s PBS Brief But Spectacular segment. He discusses how making media has become easier while getting people to read serious journalism has become harder. He introduces the concepts of &apos;thin legitimacy&apos; (Facebook&apos;s terms of service) versus &apos;thick legitimacy&apos; (genuine trust), and argues that choosing serious journalism is connected to choosing democracy.</description>
-    <category>Technology &amp; Digital Media</category>
-    <category>Politics &amp; Democracy</category>
-  </item>
-  <item>
     <title>Media critic Jay Rosen on 2016 campaign coverage and the rise of Trump: &quot;That&apos;s the way authoritarian societies work&quot;</title>
     <link>https://www.salon.com/2016/11/06/media-critic-jay-rosen-on-2016-campaign-coverage-and-the-rise-of-trump-thats-the-way-authoritarian-societies-work/</link>
     <guid isPermaLink="true">https://www.salon.com/2016/11/06/media-critic-jay-rosen-on-2016-campaign-coverage-and-the-rise-of-trump-thats-the-way-authoritarian-societies-work/</guid>
@@ -461,6 +452,14 @@
     <description>Nieman Lab covers the launch of a citizens agenda project between The Guardian and NYU&apos;s Studio 20, led by Rosen and Amanda Michel. The project applies civic journalism principles to the 2012 election, asking voters what issues matter most rather than following the horse race. Digital First Media partners to tailor findings to local coverage.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+  </item>
+  <item>
+    <title>Jay Rosen called NPR report on abortion &apos;he said she said&apos; journalism</title>
+    <link>https://www.npr.org/sections/publiceditor/2011/09/14/140446972/lowest-form-of-journalism-or-constructive-and-fair</link>
+    <guid isPermaLink="true">https://www.npr.org/sections/publiceditor/2011/09/14/140446972/lowest-form-of-journalism-or-constructive-and-fair</guid>
+    <pubDate>Wed, 14 Sep 2011 00:00:00 GMT</pubDate>
+    <description>NPR&apos;s public editor responds to Rosen&apos;s critique that an NPR abortion report exemplified &apos;he said, she said&apos; journalism. While the editor defends the reporter, he partly agrees with Rosen that NPR should directly investigate the safety claims rather than leaving the matter only to the courts.</description>
+    <category>Press &amp; Media Criticism</category>
   </item>
   </channel>
 </rss>

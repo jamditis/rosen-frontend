@@ -2,8 +2,8 @@
 <opml version="2.0">
   <head>
     <title>Jay Rosen&apos;s Internet Archive</title>
-    <dateCreated>Tue, 01 Dec 2026 01:48:27 GMT</dateCreated>
-    <dateModified>Tue, 01 Dec 2026 01:48:27 GMT</dateModified>
+    <dateCreated>Tue, 01 Dec 2026 02:21:05 GMT</dateCreated>
+    <dateModified>Tue, 01 Dec 2026 02:21:05 GMT</dateModified>
     <ownerName>Joe Amditis</ownerName>
     <docs>http://opml.org/spec2.opml</docs>
   </head>
@@ -14,7 +14,6 @@
         <outline text="Some feel media needs to give Kennedys time, space" type="link" url="https://www.newspapers.com/image/114579567/" created="1999-07-22"/>
         <outline text="The moral confusion of the media" type="link" url="https://www.newspapers.com/image/106424943/" created="1999-06-23"/>
         <outline text="Pistols for Two: Jay Rosen vs Thomas Frank" type="link" url="https://thebaffler.com/odds-and-ends/pistols-for-two-jay-rosen-vs-thomas-frank" created="1999-03-01"/>
-        <outline text="What Are Journalists For?" type="link" url="https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_" created="1999-01-01"/>
         <outline text="What Are Journalists For? - Rosen, Professor Jay: 9780300078237 - AbeBooks" type="link" url="https://www.abebooks.com/9780300078237/What-Journalists-Rosen-Professor-Jay-0300078234/plp" created="1999-01-01"/>
         <outline text="Good news" type="link" url="https://www.newspapers.com/image/441927900/" created="1998-11-01"/>
         <outline text="Caring response, or cynical ploy?" type="link" url="https://www.newspapers.com/image/533371632/" created="1998-06-01"/>
@@ -60,6 +59,7 @@
         <outline text="Study of network TV is out of touch" type="link" url="https://www.newspapers.com/image/1222226984/" created="1993-03-16"/>
         <outline text="Closing days: Bash the media" type="link" url="https://www.newspapers.com/image/581016778/" created="1992-11-05"/>
         <outline text="Should newspapers print the time of a candidate&apos;s TV ad?" type="link" url="https://www.newspapers.com/image/439851515/" created="1992-11-02"/>
+        <outline text="Dems hope to shine with glitzy convention" type="link" url="https://www.newspapers.com/image/1144546575/" created="1992-07-08"/>
       </outline>
       <outline text="Blogging Launch &amp; Digital Disruption (2000-2004)" type="category">
         <outline text="News Turns From a Lecture to a Conversation" type="link" url="http://archive.pressthink.org/2004/12/29/tp04_lctr_p.html" created="2004-12-29"/>
@@ -246,7 +246,6 @@
         <outline text="NYU and De Correspondent launch new laboratory for community supported investigative news" type="link" url="https://medium.com/@jcstearns/nyu-and-de-correspondent-launch-new-laboratory-for-community-supported-investigative-news-92186cfd889b" created="2017-01-01"/>
         <outline text="Jay Rosen on the view from nowhere" type="link" url="https://stoweboyd.medium.com/jay-rosen-on-the-view-from-nowhere-cc0105443109" created="2017-01-01"/>
         <outline text="The thin legitimacy of social media as a news source" type="link" url="https://www.pbs.org/newshour/show/thin-legitimacy-social-media-news-source" created="2016-12-08"/>
-        <outline text="Brief but Spectacular: Jay Rosen on the state of journalism in the age of Facebook" type="link" url="https://www.pbs.org/newshour/brief/200771/jay-rosen" created="2016-12-08"/>
         <outline text="Media critic Jay Rosen on 2016 campaign coverage and the rise of Trump: &quot;That&apos;s the way authoritarian societies work&quot;" type="link" url="https://www.salon.com/2016/11/06/media-critic-jay-rosen-on-2016-campaign-coverage-and-the-rise-of-trump-thats-the-way-authoritarian-societies-work/" created="2016-11-06"/>
         <outline text="Civic journalism, engaged journalism: Tracing the connections" type="link" url="https://democracyfund.org/idea/civic-journalism-engaged-journalism-tracing-the-connections/" created="2016-08-03"/>
         <outline text="Donald Trump is crashing the system. Journalists need to build a new one." type="link" url="https://www.washingtonpost.com/news/in-theory/wp/2016/07/13/donald-trump-is-crashing-the-system-journalists-need-to-build-a-new-one/" created="2016-07-13"/>
@@ -268,6 +267,7 @@
         <outline text="How polarization undermined the press" type="link" url="https://www.washingtonpost.com/blogs/wonkblog/post/how-polarization-undermined-the-press/2012/04/23/gIQAnsTQcT_blog.html" created="2012-04-23"/>
         <outline text="Jay Rosen on our media malaise: Who will tell the people?" type="link" url="https://radioopensource.org/jay-rosen-on-our-media-malaise-who-will-tell-the-people/" created="2012-04-13"/>
         <outline text="Civic journalism 2.0: The Guardian and NYU launch a citizens agenda for 2012" type="link" url="https://www.niemanlab.org/2011/12/civic-journalism-2-0-the-guardian-and-nyu-launch-a-citizens-agenda-for-2012/" created="2011-12-08"/>
+        <outline text="Jay Rosen called NPR report on abortion &apos;he said she said&apos; journalism" type="link" url="https://www.npr.org/sections/publiceditor/2011/09/14/140446972/lowest-form-of-journalism-or-constructive-and-fair" created="2011-09-14"/>
       </outline>
       <outline text="Trump Era &amp; Democratic Crisis (2016-2020)" type="category">
         <outline text="Notes on Membership" type="link" url="https://pressthink.org/2020/09/notes-on-membership/" created="2020-09-16"/>
@@ -409,7 +409,7 @@
       </outline>
     </outline>
     <outline text="By Category">
-      <outline text="Press &amp; Media Criticism (23665)" type="category">
+      <outline text="Press &amp; Media Criticism (23663)" type="category">
         <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others" type="link" url="https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece"/>
         <outline text="Going Digital: The People Formerly Known as the Audience" type="link" url="https://thepoint.com.au/opinions/261030-going-digital-the-people-formerly-known-as-the-audience"/>
@@ -436,7 +436,7 @@
         <outline text="The propaganda risks of a media merger" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mvxpj67vac2y"/>
         <outline text="News marketing and the promise of insider access" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mvve6hphnc23"/>
       </outline>
-      <outline text="Journalism Theory &amp; Practice (8382)" type="category">
+      <outline text="Journalism Theory &amp; Practice (8380)" type="category">
         <outline text="Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others" type="link" url="https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece"/>
         <outline text="Exposure and accountability as different political tasks" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mxttuf5qps2x"/>
         <outline text="Where can readers find the citizens agenda itself?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mxes3td4oc25"/>
@@ -463,7 +463,7 @@
         <outline text="Finally..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mog4ns5tvk22"/>
         <outline text="One thing to keep your eye on as Paramount takes control:  what happen..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3modgj3bfys2l"/>
       </outline>
-      <outline text="Politics &amp; Democracy (7821)" type="category">
+      <outline text="Politics &amp; Democracy (7818)" type="category">
         <outline text="George Packer, Big Thinker for the Atlantic, has apologized to American democracy." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n35pv55hfs2m"/>
         <outline text="Most important post I have read since the election..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n25q57jvz22y"/>
         <outline text="The most important post I have read since the election..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n27bqeuigc2e"/>
@@ -517,7 +517,7 @@
         <outline text="Got an example you want to share?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3sfytnjh22v"/>
         <outline text="Thank you!" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3i6g4eopc2b"/>
       </outline>
-      <outline text="Technology &amp; Digital Media (2966)" type="category">
+      <outline text="Technology &amp; Digital Media (2965)" type="category">
         <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="One of my favorite journalists operating now..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n2a2u2zyms2u"/>
         <outline text="Bluesky’s new CEO wants a big tent, not a bubble..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mzj224rfrc2v"/>

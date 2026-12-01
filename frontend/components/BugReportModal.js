@@ -16,12 +16,12 @@
 // decorative italics, one primary action.
 
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { html } from '../html.js?v=3.8.90';
+import { html } from '../html.js?v=3.8.91';
 import { X, Bug, Lightbulb, Send, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
-import { ARCHIVE_VERSION, openReportFallback } from '../utils/bugReport.js?v=3.8.90';
-import { createSubmitGate } from '../utils/submitGate.js?v=3.8.90';
-import { buildReportPayload, validateReport, submitReport, newReportKey } from '../utils/reportSubmit.js?v=3.8.90';
-import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.8.90';
+import { ARCHIVE_VERSION, openReportFallback } from '../utils/bugReport.js?v=3.8.91';
+import { createSubmitGate } from '../utils/submitGate.js?v=3.8.91';
+import { buildReportPayload, validateReport, submitReport, newReportKey } from '../utils/reportSubmit.js?v=3.8.91';
+import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.8.91';
 
 const EMPTY_FIELDS = {
   whatHappened: '',

@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the Public Journalism (90s) era</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:21:05 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/public-journalism-90s-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -41,16 +41,6 @@
     <guid isPermaLink="true">https://thebaffler.com/odds-and-ends/pistols-for-two-jay-rosen-vs-thomas-frank</guid>
     <pubDate>Mon, 01 Mar 1999 00:00:00 GMT</pubDate>
     <description>Rosen defends public journalism against Thomas Frank&apos;s critique, arguing that working within existing institutions can strengthen journalism and democracy. Frank replies that public journalism mistakes audience research for reform and ignores ideology, money, and class.</description>
-    <category>Journalism Theory &amp; Practice</category>
-    <category>Politics &amp; Democracy</category>
-    <category>Press &amp; Media Criticism</category>
-  </item>
-  <item>
-    <title>What Are Journalists For?</title>
-    <link>https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_</link>
-    <guid isPermaLink="true">https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_</guid>
-    <pubDate>Fri, 01 Jan 1999 00:00:00 GMT</pubDate>
-    <description>Jay Rosen&apos;s 1999 book (Yale University Press) on the public-journalism movement. Cleared raw_text 2026-05-25: Goodreads book ID 139644 was rebound upstream to a different title (Marie M. Clay), so the previously-scraped body was wrong-book content. Re-scrape from a stable source (publisher / library catalog) deferred to follow-up.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
     <category>Press &amp; Media Criticism</category>
@@ -467,6 +457,16 @@
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+  </item>
+  <item>
+    <title>Dems hope to shine with glitzy convention</title>
+    <link>https://www.newspapers.com/image/1144546575/</link>
+    <guid isPermaLink="true">https://www.newspapers.com/image/1144546575/</guid>
+    <pubDate>Wed, 08 Jul 1992 00:00:00 GMT</pubDate>
+    <description>USA Today article on the 1992 Democratic National Convention quoting New York University journalism professor Jay Rosen saying a well-crafted show would not go over well with voters.</description>
+    <category>Politics &amp; Democracy</category>
+    <category>Press &amp; Media Criticism</category>
+    <category>Audience &amp; Public Engagement</category>
   </item>
   </channel>
 </rss>
