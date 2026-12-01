@@ -21,8 +21,8 @@
  * prefix's sequence and never reuse a retired id from entity-merges.csv.
  *
  * Rows the batch does not change keep their bytes; see data/lib/csv-record-surgery.js.
- * A batch whose records already have relationships is skipped, so re-runs are a
- * no-op.
+ * A batch whose rows are all present already is a no-op, so re-runs are safe; a
+ * batch with only some of its rows present is refused rather than half-applied.
  *
  * Usage: node data/fixes/apply-relationship-batch.js data/fixes/relationship-batches/<file>.js [--dry-run]
  */
@@ -42,6 +42,20 @@ const RELATIONSHIPS_PATH = path.join(DATA, 'extracted_relationships.csv');
 const MERGES_PATH = path.join(DATA, 'entity-merges.csv');
 const REGISTRY_PATH = path.join(DATA, 'relationship-type-registry.json');
 const PREFIX = { Person: 'P', Organization: 'O', Work: 'W', Concept: 'C', Event: 'E', Location: 'L' };
+
+/**
+ * Whether a batch is already applied: 'applied' when every row exists (same
+ * record, type, and snippet), 'new' when none does. A partial match is refused,
+ * so an overlapping batch cannot silently drop its unapplied rows.
+ */
+export function batchState(rows, relationships) {
+  const existing = new Set(relationships.map((row) => (
+    `${row.source_record_id}|${row.relationship_type}|${row.context_snippet}`)));
+  const present = rows.filter((row) => existing.has(`${row.record}|${row.type}|${row.snippet}`)).length;
+  if (present === 0) return 'new';
+  if (present === rows.length) return 'applied';
+  throw new Error(`batch is partly applied (${present} of ${rows.length} rows exist); resolve the overlap first`);
+}
 
 /** Plan a batch against the current tables; throws on any invalid row. */
 export function planBatch(rows, { records, entities, relationships, retired, registry, date }) {
@@ -129,7 +143,7 @@ async function main() {
   const entities = loadCsv(readFileSync(ENTITIES_PATH, 'utf-8'));
   const relationships = loadCsv(readFileSync(RELATIONSHIPS_PATH, 'utf-8'));
   const batchRecords = new Set(ROWS.map((row) => row.record));
-  if (relationships.entries.some((entry) => batchRecords.has(entry.record.source_record_id))) {
+  if (batchState(ROWS, relationships.entries.map((entry) => entry.record)) === 'applied') {
     console.log('Nothing to change: this batch is already applied.');
     return;
   }
