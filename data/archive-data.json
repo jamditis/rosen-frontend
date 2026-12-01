@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T02:32:55.649Z",
+  "generated": "2026-12-01T02:36:57.971Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -703453,6 +703453,63 @@
       ]
     },
     {
+      "id": "RECORD-00678",
+      "title": "John Harris and Jim Brady: Politico.com",
+      "author": "Jay Rosen",
+      "date": "2005-12-14",
+      "year": "2005",
+      "era": "Peak Blogging & Citizen Journalism (2005-2009)",
+      "pub": "HuffPost",
+      "url": "http://www.huffingtonpost.com/jay-rosen/john-harris-and-jim-brady_b_12249.html",
+      "summary": "An interview-based piece examining the departure of John Harris and Jim VandeHei from the Washington Post to launch Politico, and the controversy over Dan Froomkin's White House Briefing column at washingtonpost.com.",
+      "quote": "The departure of Harris and VandeHei from the Washington Post to launch Politico, alongside the controversy over Froomkin's column, illustrates the institutional tensions between traditional political reporting and the new norms emerging online.",
+      "categories": [
+        "Technology & Digital Media",
+        "Politics & Democracy",
+        "Press & Media Criticism",
+        "Objectivity & the View from Nowhere",
+        "Savvy & Insider Journalism",
+        "Campaign & Election Coverage"
+      ],
+      "concepts": [
+        "Church of the Savvy",
+        "Horse-race journalism",
+        "View from Nowhere",
+        "Press criticism"
+      ],
+      "tags": [],
+      "verified": true,
+      "needsReview": false,
+      "type": "article",
+      "relatedIds": [
+        "W0330",
+        "P0324",
+        "O0476",
+        "O0023",
+        "P0916",
+        "P0270",
+        "P1144",
+        "P0005",
+        "E0295",
+        "O1313",
+        "O0033",
+        "W0417",
+        "P1399",
+        "O0034",
+        "P2419",
+        "P0063",
+        "O0126",
+        "P0014",
+        "C0313",
+        "C0082",
+        "C0878",
+        "W0809",
+        "P0193",
+        "P0054",
+        "P1976"
+      ]
+    },
+    {
       "id": "RECORD-00312",
       "title": "PressThink: Grokking Woodward",
       "author": "Jay Rosen",
@@ -703581,63 +703638,6 @@
         "O0033",
         "P1283",
         "P1092"
-      ]
-    },
-    {
-      "id": "RECORD-00678",
-      "title": "John Harris and Jim Brady: Politico.com",
-      "author": "Jay Rosen",
-      "date": "2005-12-01",
-      "year": "2005",
-      "era": "Peak Blogging & Citizen Journalism (2005-2009)",
-      "pub": "HuffPost",
-      "url": "http://www.huffingtonpost.com/jay-rosen/john-harris-and-jim-brady_b_12249.html",
-      "summary": "An interview-based piece examining the departure of John Harris and Jim VandeHei from the Washington Post to launch Politico, and the controversy over Dan Froomkin's White House Briefing column at washingtonpost.com.",
-      "quote": "The departure of Harris and VandeHei from the Washington Post to launch Politico, alongside the controversy over Froomkin's column, illustrates the institutional tensions between traditional political reporting and the new norms emerging online.",
-      "categories": [
-        "Technology & Digital Media",
-        "Politics & Democracy",
-        "Press & Media Criticism",
-        "Objectivity & the View from Nowhere",
-        "Savvy & Insider Journalism",
-        "Campaign & Election Coverage"
-      ],
-      "concepts": [
-        "Church of the Savvy",
-        "Horse-race journalism",
-        "View from Nowhere",
-        "Press criticism"
-      ],
-      "tags": [],
-      "verified": true,
-      "needsReview": false,
-      "type": "article",
-      "relatedIds": [
-        "W0330",
-        "P0324",
-        "O0476",
-        "O0023",
-        "P0916",
-        "P0270",
-        "P1144",
-        "P0005",
-        "E0295",
-        "O1313",
-        "O0033",
-        "W0417",
-        "P1399",
-        "O0034",
-        "P2419",
-        "P0063",
-        "O0126",
-        "P0014",
-        "C0313",
-        "C0082",
-        "C0878",
-        "W0809",
-        "P0193",
-        "P0054",
-        "P1976"
       ]
     },
     {
@@ -717555,7 +717555,7 @@
       "pub": "PressThink",
       "url": "http://archive.pressthink.org/2003/12/11/rutten_ombud.html",
       "summary": "This PressThink post analyzes Tim Rutten's critique of Daniel Okrent's inaugural column as the New York Times' public editor. Rutten criticizes Okrent's self-disclosure of political views, viewing it as a surrender to 'bias talk' and a sign of weakness. Rosen counters this, arguing that Okrent's transparency is a positive step towards building credibility with a more discerning audience who values human perspective over the unattainable 'view from nowhere'. Rosen contrasts Rutten's 'tough guy' approach with a more nuanced understanding of audience engagement in the digital age.",
-      "quote": "Journalists think good information leads to opinion and argument.",
+      "quote": "Okrent wasn’t confessing to bias in describing himself a social liberal, a free-trader, and a centrist Democrat in foreign policy. Nor was he falling in love with his reflection in the New York Times. He was treating readers like adults.",
       "categories": [
         "Journalism Theory & Practice",
         "Politics & Democracy",
@@ -717565,12 +717565,11 @@
         "Campaign & Election Coverage"
       ],
       "concepts": [
-        "The People Formerly Known as the Audience",
-        "He said/she said journalism",
-        "Horse-race journalism",
-        "False balance",
-        "View from Nowhere",
-        "Church of the Savvy"
+        "Public editor",
+        "Disclosure",
+        "Bias",
+        "Transparency",
+        "View from Nowhere"
       ],
       "tags": [
         "Daniel Okrent",
@@ -831980,6 +831979,7 @@
     "Public deception",
     "Public definition",
     "Public discourse",
+    "Public editor",
     "Public editors are seen as a threat to their values",
     "Public engagement",
     "Public funding for public media per capita",

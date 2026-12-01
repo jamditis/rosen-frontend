@@ -235,7 +235,8 @@ done here.
    `RECORD-00361`. `RECORD-00678` is still dated 2005-12-01 against
    `RECORD-00355`'s Q&A of 2005-12-13. Its capture has no posting line, but it
    links to a 2005-12-14 item and Wayback captured it on 2005-12-16, so it was
-   posted between those two days. A curator needs to set the exact date.
+   posted between those two days. On 2026-12-01 the curator set 2005-12-14
+   (`data/fixes/apply-2026-12-01-curator-record-rulings.js`).
 
 ## Reproducing
 
