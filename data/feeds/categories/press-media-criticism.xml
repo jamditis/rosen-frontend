@@ -5,9 +5,19 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records in the &quot;Press &amp; Media Criticism&quot; category</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 18:52:44 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 23:49:27 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/categories/press-media-criticism.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
+  <item>
+    <title>In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why</title>
+    <link>https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838</link>
+    <guid isPermaLink="true">https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838</guid>
+    <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Matthew Ricketson reviews Going Digital: The Transformation of the ABC, Margaret Simons’ history of the ABC under Mark Scott from 2006 to 2016. In her account of the ABC’s Black Saturday bushfire coverage, Simons writes that “the people formerly known as the audience were in fear of their lives,” and Ricketson identifies the phrase as Jay Rosen’s description of how new media reframed the relationship between the media and its audience.</description>
+    <category>Audience &amp; Public Engagement</category>
+    <category>Technology &amp; Digital Media</category>
+    <category>Press &amp; Media Criticism</category>
+  </item>
   <item>
     <title>Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others</title>
     <link>https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece</link>
@@ -451,16 +461,6 @@ This paragraph says more about &quot;both sides&quot; j...</title>
     <pubDate>Wed, 17 Jun 2026 00:00:00 GMT</pubDate>
     <description>A Bluesky post by Jay Rosen from 2026-06-17. Topics: Press &amp; Media Criticism.</description>
     <category>Press &amp; Media Criticism</category>
-  </item>
-  <item>
-    <title>Finally...</title>
-    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3mog4ns5tvk22</link>
-    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3mog4ns5tvk22</guid>
-    <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
-    <description>A Bluesky post by Jay Rosen from 2026-06-16. Topics: Press &amp; Media Criticism, Politics &amp; Democracy, Journalism Theory &amp; Practice.</description>
-    <category>Press &amp; Media Criticism</category>
-    <category>Politics &amp; Democracy</category>
-    <category>Journalism Theory &amp; Practice</category>
   </item>
   </channel>
 </rss>

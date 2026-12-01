@@ -2,8 +2,8 @@
 <opml version="2.0">
   <head>
     <title>Jay Rosen&apos;s Internet Archive</title>
-    <dateCreated>Mon, 30 Nov 2026 18:52:44 GMT</dateCreated>
-    <dateModified>Mon, 30 Nov 2026 18:52:44 GMT</dateModified>
+    <dateCreated>Mon, 30 Nov 2026 23:49:27 GMT</dateCreated>
+    <dateModified>Mon, 30 Nov 2026 23:49:27 GMT</dateModified>
     <ownerName>Joe Amditis</ownerName>
     <docs>http://opml.org/spec2.opml</docs>
   </head>
@@ -356,6 +356,7 @@
         <outline text="The plan is to have no plan" type="link" url="https://www.adbusters.org/article/the-plan-is-to-have-no-plan" created="2020-05-04"/>
       </outline>
       <outline text="Platform Transition &amp; Future Models (2021-Present)" type="category">
+        <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838" created="2026-11-27"/>
         <outline text="George Packer, Big Thinker for the Atlantic, has apologized to American democracy." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n35pv55hfs2m" created="2026-11-25"/>
         <outline text="Most important post I have read since the election..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n25q57jvz22y" created="2026-11-13"/>
         <outline text="The most important post I have read since the election..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n27bqeuigc2e" created="2026-11-13"/>
@@ -407,11 +408,11 @@ This paragraph says more about &quot;both sides&quot; j..." type="link" url="htt
         <outline text="The media frenzy around Hasan Piker" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3muva5c7jbk2b" created="2026-09-07"/>
         <outline text="Bangor Daily News states what its journalism stands for" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mumtbz2ayk23" created="2026-09-03"/>
         <outline text="Truth Social mentions as unpaid promotion" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mumwnqgbcc2e" created="2026-09-03"/>
-        <outline text="How far Bangor Daily News moves beyond impartiality" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mun5dezpt22r" created="2026-09-03"/>
       </outline>
     </outline>
     <outline text="By Category">
-      <outline text="Press &amp; Media Criticism (23664)" type="category">
+      <outline text="Press &amp; Media Criticism (23665)" type="category">
+        <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others" type="link" url="https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece"/>
         <outline text="Going Digital: The People Formerly Known as the Audience" type="link" url="https://thepoint.com.au/opinions/261030-going-digital-the-people-formerly-known-as-the-audience"/>
         <outline text="Margaret Sullivan grades midterm coverage" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mxtriyyquk2o"/>
@@ -438,7 +439,6 @@ This paragraph says more about &quot;both sides&quot; j..." type="link" url="htt
         <outline text="Revisiting Send the interns" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mw27kc6atk23"/>
         <outline text="The propaganda risks of a media merger" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mvxpj67vac2y"/>
         <outline text="News marketing and the promise of insider access" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mvve6hphnc23"/>
-        <outline text="Two meanings of journalism&apos;s inner circle" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mvve6lehrs23"/>
       </outline>
       <outline text="Journalism Theory &amp; Practice (8382)" type="category">
         <outline text="Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others" type="link" url="https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece"/>
@@ -498,7 +498,8 @@ This paragraph says more about &quot;both sides&quot; j..." type="link" url="htt
         <outline text="Two weeks of reading for a journalism course" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mu3juxw4zk23"/>
         <outline text="Election coverage: The stakes beyond the polls" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mtymkmy7pk2b"/>
       </outline>
-      <outline text="Audience &amp; Public Engagement (3785)" type="category">
+      <outline text="Audience &amp; Public Engagement (3786)" type="category">
+        <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="Going Digital: The People Formerly Known as the Audience" type="link" url="https://thepoint.com.au/opinions/261030-going-digital-the-people-formerly-known-as-the-audience"/>
         <outline text="Helping the web archive itself" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mxotyhnjks23"/>
         <outline text="Where can readers find the citizens agenda itself?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mxes3td4oc25"/>
@@ -523,9 +524,9 @@ This paragraph says more about &quot;both sides&quot; j..." type="link" url="htt
         <outline text="This is embarrassing" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3shynfzys2x"/>
         <outline text="Got an example you want to share?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3sfytnjh22v"/>
         <outline text="Thank you!" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3i6g4eopc2b"/>
-        <outline text="From my latest post" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m36gxcpdsk2v"/>
       </outline>
-      <outline text="Technology &amp; Digital Media (2965)" type="category">
+      <outline text="Technology &amp; Digital Media (2966)" type="category">
+        <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="One of my favorite journalists operating now..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n2a2u2zyms2u"/>
         <outline text="Bluesky’s new CEO wants a big tent, not a bubble..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mzj224rfrc2v"/>
         <outline text="Going Digital: The People Formerly Known as the Audience" type="link" url="https://thepoint.com.au/opinions/261030-going-digital-the-people-formerly-known-as-the-audience"/>
@@ -550,7 +551,6 @@ This paragraph says more about &quot;both sides&quot; j..." type="link" url="htt
         <outline text="It was a political hire, cont..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mohf75js3k2j"/>
         <outline text="One thing to keep your eye on as Paramount takes control:  what happen..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3modgj3bfys2l"/>
         <outline text="How does the app know that a news article maybe need a correction?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mo53zqc3qk2j"/>
-        <outline text="From @status.news Paramount boss David Ellison also recently took the..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mo3z6kxclk25"/>
       </outline>
       <outline text="Journalism Education (686)" type="category">
         <outline text="A media studies doctorate and a journalism teaching career" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mu3ccpg7fs2j"/>

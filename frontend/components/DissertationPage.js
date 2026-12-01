@@ -1,11 +1,11 @@
 
 import { useState } from 'react';
-import { html } from '../html.js?v=3.8.86';
+import { html } from '../html.js?v=3.8.87';
 import { BookOpen, ExternalLink, ArrowLeft, Calendar, GraduationCap } from 'lucide-react';
-import MindMap from './MindMap.js?v=3.8.86';
-import DetailPanel from './DetailPanel.js?v=3.8.86';
-import { DISSERTATION_NODES } from './dissertationData.js?v=3.8.86';
-import { resolveSitePath } from '../utils/pathResolver.js?v=3.8.86';
+import MindMap from './MindMap.js?v=3.8.87';
+import DetailPanel from './DetailPanel.js?v=3.8.87';
+import { DISSERTATION_NODES } from './dissertationData.js?v=3.8.87';
+import { resolveSitePath } from '../utils/pathResolver.js?v=3.8.87';
 
 const DissertationPage = ({ onBack, embedded = false }) => {
   const [selectedNode, setSelectedNode] = useState(null);

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated": "2026-11-30T18:52:44.686Z",
+  "generated": "2026-11-30T23:49:27.361Z",
   "baseUrl": "https://pressthink.org/j/rosen-archive",
   "feeds": [
     {
@@ -14,9 +14,9 @@
       "path": "./data/feeds/articles.xml"
     },
     {
-      "name": "categories - politics-democracy",
-      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml",
-      "path": "./data/feeds/categories/politics-democracy.xml"
+      "name": "categories - audience-public-engagement",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/audience-public-engagement.xml",
+      "path": "./data/feeds/categories/audience-public-engagement.xml"
     },
     {
       "name": "categories - technology-digital-media",
@@ -24,19 +24,19 @@
       "path": "./data/feeds/categories/technology-digital-media.xml"
     },
     {
-      "name": "categories - journalism-theory-practice",
-      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/journalism-theory-practice.xml",
-      "path": "./data/feeds/categories/journalism-theory-practice.xml"
-    },
-    {
       "name": "categories - press-media-criticism",
       "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/press-media-criticism.xml",
       "path": "./data/feeds/categories/press-media-criticism.xml"
     },
     {
-      "name": "categories - audience-public-engagement",
-      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/audience-public-engagement.xml",
-      "path": "./data/feeds/categories/audience-public-engagement.xml"
+      "name": "categories - politics-democracy",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml",
+      "path": "./data/feeds/categories/politics-democracy.xml"
+    },
+    {
+      "name": "categories - journalism-theory-practice",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/journalism-theory-practice.xml",
+      "path": "./data/feeds/categories/journalism-theory-practice.xml"
     },
     {
       "name": "categories - journalism-education",
