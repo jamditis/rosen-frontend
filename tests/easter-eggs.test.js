@@ -416,3 +416,10 @@ describe('the house rules', () => {
     );
   });
 });
+
+// #876: the curator cleared #nowhere for audit artifacts (2026-11-08), so the
+// hidden route gets the same WCAG and layout-shift checks as every other page.
+it('the preview audit covers the hidden #nowhere route', () => {
+  const audit = fs.readFileSync(new URL('../scripts/preview-audit.js', import.meta.url), 'utf8');
+  assert.match(audit, /slug: 'nowhere',\s*url: '\/#nowhere'/);
+});

@@ -203,6 +203,8 @@ const ROUTES = [
     verifyEntityRecordFlow: true,
   },
   { slug: 'about',              url: '/#about' },
+  // Hidden extra (#754); the curator cleared it for audit artifacts in #876.
+  { slug: 'nowhere',            url: '/#nowhere' },
   { slug: 'analytics',          url: '/#analytics' },
   { slug: 'analytics-query-results', url: '/#analytics', verifyQueryResults: true },
   { slug: 'record-article',     url: '/?record=RECORD-00802', archiveDetails: 'require', verifyRecordReading: 'article' },
