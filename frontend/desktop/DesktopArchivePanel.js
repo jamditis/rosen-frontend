@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { html } from '../html.js?v=3.9.1';
+import { html } from '../html.js?v=3.9.2';
 import {
   AlertCircle,
   Filter,
@@ -7,9 +7,9 @@ import {
   LayoutGrid,
   RotateCw,
 } from 'lucide-react';
-import ArchiveResults from '../components/ArchiveResults.js?v=3.9.1';
-import Sidebar from '../components/Sidebar.js?v=3.9.1';
-import { RELEVANCE_SORT } from '../utils/searchRanking.js?v=3.9.1';
+import ArchiveResults from '../components/ArchiveResults.js?v=3.9.2';
+import Sidebar from '../components/Sidebar.js?v=3.9.2';
+import { RELEVANCE_SORT } from '../utils/searchRanking.js?v=3.9.2';
 
 const DesktopArchivePanel = ({
   viewMode,
