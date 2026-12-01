@@ -641,6 +641,19 @@ class TestChangedFilesOnly:
         assert result["ok"] is True
         assert f"{ROOT}/index.html.tmp" in self._puts(remote)
 
+    def test_a_leftover_manifest_tmp_goes_before_any_upload(
+        self, tmp_path, monkeypatch
+    ):
+        repo, files = self._build(tmp_path)
+        manifest_tmp = f"{ROOT}/.deploy-manifest.json.tmp"
+        remote = TreeRemote(files={manifest_tmp: b'{"files":'})
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        first_put = min(i for i, e in enumerate(remote.log) if e[0] == "put")
+        assert remote.log.index(("remove", manifest_tmp)) < first_put
+
     def test_a_manifest_that_does_not_fit_does_not_fail_the_deploy(
         self, tmp_path, monkeypatch
     ):

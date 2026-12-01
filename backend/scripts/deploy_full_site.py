@@ -1217,6 +1217,15 @@ def push_files(
             remote_files, remote_dirs, remote_others = list_remote_tree(
                 remote, site, mtimes
             )
+            # A manifest .tmp left by a failed write holds space the uploads
+            # may need; reclaim it before any upload.
+            leftover = f"{_DEPLOY_MANIFEST}.tmp"
+            if leftover in remote_files:
+                _remove_remote_if_exists(
+                    remote, remote_transfer.scoped_archive_child(site, leftover)
+                )
+                del remote_files[leftover]
+                mtimes.pop(leftover, None)
             manifest = _read_deploy_manifest(remote, site, remote_files)
             unchanged = _unchanged_targets(
                 remote, site, all_uploads, remote_files, mtimes, manifest, digests
