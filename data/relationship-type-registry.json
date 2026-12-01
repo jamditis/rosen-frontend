@@ -590,7 +590,7 @@
     },
     "Originated By": {
       "status": "accepted",
-      "description": "Concept A was originated or coined by person B.",
+      "description": "Person A originated or coined concept B.",
       "allowedSourceTypes": [
         "Person"
       ],

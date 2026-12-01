@@ -137,6 +137,25 @@ go only to a confirmed contributor. The owner can then use **Share** to add the
 specific account with the agreed access. Confirm their first submission with
 the maintainer; do not make the sheet publicly editable.
 
+## Putting older work online for the first time
+
+Some of your work was never on the web, such as a talk with prepared notes.
+To add it, publish it on PressThink. The archive picks it up from there, so
+you do not need to use the sheet.
+
+- **The same text you gave at the time:** set the WordPress post date to the
+  date you first gave or circulated it. Put this note at the top of the post:
+
+  > Editor's note: This work was originally delivered on [original date] and
+  > was first published online on [online publication date].
+
+- **New writing about a past event:** keep today's date. It is new work.
+
+The archive reads the date on the PressThink post, so a backdated post lands in
+the archive at its original date, not at the day you posted it.
+[ADDING-RECORDS.md](../ADDING-RECORDS.md#publishing-older-work-online-for-the-first-time)
+has the same rule for maintainers.
+
 ## Questions
 
 Use the curator or technical caretaker named in your current handoff record.

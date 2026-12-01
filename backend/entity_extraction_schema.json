@@ -86,9 +86,9 @@
       "valid_target_types": ["Organization"]
     },
     "Originated By": {
-      "description": "Concept A was originated or coined by person B",
-      "valid_source_types": ["Concept"],
-      "valid_target_types": ["Person"]
+      "description": "Person A originated or coined concept B",
+      "valid_source_types": ["Person"],
+      "valid_target_types": ["Concept"]
     },
     "Occurred At": {
       "description": "Event A occurred at location B",
@@ -111,14 +111,14 @@
       "valid_target_types": ["Organization", "Person"]
     },
     "Founded By": {
-      "description": "Organization or work A was founded, created, or established by person/organization B",
-      "valid_source_types": ["Organization", "Work"],
+      "description": "Organization A was founded, created, or established by person/organization B",
+      "valid_source_types": ["Organization"],
       "valid_target_types": ["Person", "Organization"]
     },
     "Pioneered": {
       "description": "Person A pioneered, invented, or was first to develop concept/work/practice B",
       "valid_source_types": ["Person"],
-      "valid_target_types": ["Concept", "Work", "Organization"]
+      "valid_target_types": ["Concept", "Work"]
     },
     "Inspired By": {
       "description": "Work or concept A was inspired by, influenced by, or built upon work/concept/person B",
@@ -229,9 +229,9 @@
         "context": "criticizes the Washington press corps"
       },
       {
-        "source_entity_id": "C001",
+        "source_entity_id": "P001",
         "relationship_type": "Originated By",
-        "target_entity_id": "P001",
+        "target_entity_id": "C001",
         "context": "what he calls 'The Church of the Savvy'"
       },
       {

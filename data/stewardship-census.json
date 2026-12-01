@@ -4,7 +4,7 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "f7a4f374dba800a7dd3a0f58b41a8897a281530f",
+    "commit": "d1e8dbd501c914f23edd23a7a8f0a7d10360b747",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
@@ -26,19 +26,19 @@
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "76727ff711adc37af33cb3f7d3748cd98c33746d4ba9a6c11d1ea753d616f8c8"
+        "sha256": "bdb78d84404ee65a7e6e2a33132e002f9dcab8d2b89f35c7a7ca609746aa5008"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "b6173fee4d393088cbb5b9f90626ebd5bd48aae5f6a0760ccf9b53a61c737e60"
+        "sha256": "6077f7fa4e24241a3444d1f0cac153fed1e734bb7dc700543fb3d927895ba8d7"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "55bf70156ac7d337909d960c9801e7344b1f2632d775be85bcc746960d797e03"
+        "sha256": "a6fdb3ca25112363fbb6b0a167d1fe4aa240e4b4f976a853ed1dcfde99f137c8"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "9a9d13865e5c9ecd6bf0471daa5c98a762bb1707ca611e4d84f6a36eaca860e8"
+        "sha256": "45b1a380a9058b938abf914867fb07ebb357ac4ac547d8329e8a9b121e44d635"
       },
       {
         "path": "data/authored-excerpts.csv",
