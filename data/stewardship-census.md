@@ -2,7 +2,7 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `24135ff61ca455d1dd47ac89818fbdec32870e34` (input files clean)
+Input commit: `31a948190704510b8ff9382e06a5470f86ea515c` (input files clean)
 
 ## Record reconciliation
 
