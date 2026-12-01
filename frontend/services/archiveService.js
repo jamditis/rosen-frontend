@@ -1,5 +1,5 @@
 
-import { DATA_CONFIG } from '../constants.js?v=3.8.96';
+import { DATA_CONFIG } from '../constants.js?v=3.8.97';
 import {
   initDatabase,
   loadArchiveData as loadSqliteData,
@@ -13,15 +13,15 @@ import {
   getCategoryCoOccurrence,
   searchRecords as sqlSearchRecords,
   getStats as getSqliteStats
-} from './sqliteService.js?v=3.8.96';
-import { IS_LOCAL, BASE_PATH } from '../utils/pathResolver.js?v=3.8.96';
-import { searchIndexOptions, socialSearchIndexOptions } from '../utils/searchConfig.js?v=3.8.96';
-import { escapeCsvCell } from '../utils/csvSafety.js?v=3.8.96';
-import { idbGet, idbSet, idbClear } from './idbCache.js?v=3.8.96';
-import { CACHE_VERSION, CACHE_TTL_MS, MAX_LOCALSTORAGE_SIZE, cacheKeyFor } from './cacheConfig.js?v=3.8.96';
-import { raceTimeout } from '../utils/raceTimeout.js?v=3.8.96';
-import { createResilientSearchIndexLoader, loadSearchIndexArtifact } from './searchIndexLoader.js?v=3.8.96';
-import { loadReleaseMetadata } from './releaseMetadata.js?v=3.8.96';
+} from './sqliteService.js?v=3.8.97';
+import { IS_LOCAL, BASE_PATH } from '../utils/pathResolver.js?v=3.8.97';
+import { searchIndexOptions, socialSearchIndexOptions } from '../utils/searchConfig.js?v=3.8.97';
+import { escapeCsvCell } from '../utils/csvSafety.js?v=3.8.97';
+import { idbGet, idbSet, idbClear } from './idbCache.js?v=3.8.97';
+import { CACHE_VERSION, CACHE_TTL_MS, MAX_LOCALSTORAGE_SIZE, cacheKeyFor } from './cacheConfig.js?v=3.8.97';
+import { raceTimeout } from '../utils/raceTimeout.js?v=3.8.97';
+import { createResilientSearchIndexLoader, loadSearchIndexArtifact } from './searchIndexLoader.js?v=3.8.97';
+import { loadReleaseMetadata } from './releaseMetadata.js?v=3.8.97';
 
 // Routine cache-hit / fetch-start logs are silent in production. Set
 // `localStorage.jrda_debug = '1'` in DevTools and reload to opt in (#170).
