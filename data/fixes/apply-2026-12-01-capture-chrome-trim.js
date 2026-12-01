@@ -113,6 +113,7 @@ function main() {
   const entityText = pruneChromeEntities(trimmedText);
   if (!changes.size) {
     if (entityText && !process.argv.includes('--dry-run')) {
+      assertNoPendingCapture(RECORDS_PATH);
       writeFileSync(`${ENTITIES_PATH}.tmp`, entityText, 'utf-8');
       renameSync(`${ENTITIES_PATH}.tmp`, ENTITIES_PATH);
     }
