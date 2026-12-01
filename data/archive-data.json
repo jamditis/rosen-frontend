@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:17:06.020Z",
+  "generated": "2026-12-01T04:23:13.911Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -114365,7 +114365,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0666"
+      ]
     },
     {
       "id": "TWTR-17232",
@@ -688697,7 +688701,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O0015",
+        "W1277"
+      ]
     },
     {
       "id": "RECORD-00420",
@@ -696347,7 +696356,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0002",
+        "P0030",
+        "P1313"
+      ]
     },
     {
       "id": "RECORD-00358",
@@ -719901,7 +719914,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1476",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00054",
@@ -721621,7 +721637,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00006",
@@ -721650,7 +721669,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00577",
@@ -722144,7 +722166,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0047",
+        "P0163"
+      ]
     },
     {
       "id": "CLIP-00044",
@@ -722459,7 +722486,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0047"
+      ]
     },
     {
       "id": "CLIP-00034",
@@ -722513,7 +722544,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O1616"
+      ]
     },
     {
       "id": "CLIP-00037",
@@ -723196,7 +723231,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "W1278"
+      ]
     },
     {
       "id": "CLIP-00069",
@@ -723257,7 +723295,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00058",
@@ -723344,7 +723385,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00067",
@@ -723407,7 +723451,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C1334"
+      ]
     },
     {
       "id": "CLIP-00010",
@@ -723563,7 +723611,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00013",
@@ -723588,7 +723639,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O2259",
+        "P1358"
+      ]
     },
     {
       "id": "CLIP-00063",
@@ -806322,6 +806378,50 @@
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00125",
       "totalMentions": 1
+    },
+    {
+      "id": "W1277",
+      "type": "Work",
+      "name": "In America",
+      "normalizedName": "in america",
+      "role": "CNN long-form documentary unit",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00135",
+      "totalMentions": 1
+    },
+    {
+      "id": "C1334",
+      "type": "Concept",
+      "name": "Suburbanization",
+      "normalizedName": "suburbanization",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00003",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1278",
+      "type": "Work",
+      "name": "Read all about it please",
+      "normalizedName": "read all about it please",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00012",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2259",
+      "type": "Organization",
+      "name": "Rochester Democrat and Chronicle",
+      "normalizedName": "rochester democrat and chronicle",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00013",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -822547,6 +822647,7 @@
     "In 2020 total subscription revenue at the New York Times was $1.195 billion",
     "In 2023 he did 83 Fox segments on it, but Thursday \"Hannity didn't bother to...",
     "In 2023 the TV segment of Paramount Global generated around $5 billion in Operat...",
+    "In America",
     "In American politics, my mind frequently drifts back to \"The Autopsy\" after the...",
     "In April, I urged news organizations to develop an \"urgency index,\" a live list...",
     "In April, I wrote about why they don't do that",
@@ -833658,6 +833759,7 @@
     "Read about the new newspaper coming to Baltimore!",
     "Read about the young (29) founder of Mastodon, why he created it, and the surprisingly effective way...",
     "Read about this reporter's \"duty of care\" routine",
+    "Read all about it please",
     "Read and compare",
     "Read and learn, people: Can a newspaper (or website) refuse to run a letter or...",
     "Read carefully, this thread is an argument for a mental deterioration beat...",
@@ -834545,6 +834647,7 @@
     "Robyn2Rebel",
     "Roch Smith Jr.",
     "Roch Smith, Jr.",
+    "Rochester Democrat and Chronicle",
     "Rocky Mountain News",
     "Rod Dreher",
     "Rod Oconnor",
@@ -836377,6 +836480,7 @@
     "Suburban Guerilla",
     "Suburban Politics",
     "Suburban politics",
+    "Suburbanization",
     "Succession",
     "Successors impact",
     "Such a good sentence by \"On this one crucial subject—the outcome of the...",
@@ -854059,6 +854163,7 @@
     "improvised reporting",
     "impulse control",
     "in Australia, Google has agreed to pay Nine Entertainment, owner of The Sydney...",
+    "in america",
     "in-box",
     "in-car listening",
     "in-depth articles",
@@ -863229,6 +863334,7 @@
     "reactionary thinking",
     "reactions to political commentary",
     "reactive journalism",
+    "read all about it please",
     "readability",
     "reader access",
     "reader acknowledgment",
@@ -864220,6 +864326,7 @@
     "rituals vs. news",
     "roadshow interviews",
     "robcosengroven",
+    "rochester democrat and chronicle",
     "rodney benson",
     "rogue presidency",
     "role of experts",
@@ -865639,6 +865746,7 @@
     "subtlety in journalism",
     "subtlety in news",
     "subtweeting",
+    "suburbanization",
     "subversion of democracy",
     "subverting democracy",
     "successful methods",
