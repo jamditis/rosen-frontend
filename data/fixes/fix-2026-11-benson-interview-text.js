@@ -107,14 +107,20 @@ export function interviewText(htmlBytes) {
   const start = page.indexOf('<div class="date">');
   const end = page.indexOf('<div class="comments-head">');
   if (start < 0 || end < start) throw new Error('the page no longer has the expected post markup');
-  let markup = page.slice(start, end)
+  const section = page.slice(start, end);
+  // The post holds no script or style; a page that gains one is not the checked copy.
+  const lower = section.toLowerCase();
+  if (lower.includes('<script') || lower.includes('<style')) {
+    throw new Error('the post section holds a script or style element');
+  }
+  let markup = section
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|h\d|blockquote|li|div)>/gi, '\n\n');
   // Strip until nothing changes, so a tag rebuilt by one pass is caught by the next.
   let previous;
   do {
     previous = markup;
-    markup = markup.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<[^>]*>/g, '');
+    markup = markup.replace(/<[^>]*>/g, '');
   } while (markup !== previous);
   // &lt; and &gt; stay encoded, so decoding cannot create a tag; the check below
   // refuses any entity left undecoded.
