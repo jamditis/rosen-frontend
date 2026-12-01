@@ -13,8 +13,9 @@
  * row gave it its first relationship. An entity those fixes created
  * (notes "Added from a stub record" or "Added from a reviewed relationship
  * batch") is set to the number of such records, since it started at 1 for its
- * first. Each entity changes only while it still holds the "from" count, so a
- * second run changes nothing.
+ * first. An entity changes only while it still holds the "from" count. A count
+ * at or above "to" is already corrected: later batches only add mentions, so a
+ * rerun after them changes nothing too. A count between the two is refused.
  *
  * Rows the fix does not change keep their bytes; see data/lib/csv-record-surgery.js.
  * This does not regenerate the derived JSON.
@@ -31,6 +32,17 @@ import { loadCsv, renderCsv, serializeRecord, verifyEdit } from '../lib/csv-reco
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RECORDS_PATH = path.join(DATA, 'archive_records-public.csv');
 const ENTITIES_PATH = path.join(DATA, 'extracted_entities.csv');
+
+/**
+ * What the repair does to one entity: 'apply' at the "from" count, 'done' at or
+ * above "to" (corrected, perhaps raised again by a later batch). Anything else
+ * is a state this repair does not understand, so it throws.
+ */
+export function correctionFor(current, from, to) {
+  if (current === from) return 'apply';
+  if (Number(current) >= Number(to)) return 'done';
+  throw new Error(`total_mentions is ${current}, expected ${from}, or ${to} or more`);
+}
 
 // [entity_id, from, to]
 export const COUNTS = [
@@ -111,11 +123,13 @@ function main() {
   for (const [id, from, to] of COUNTS) {
     const entry = byId.get(id);
     if (!entry) throw new Error(`unknown entity ${id}`);
-    if (entry.record.total_mentions === to) continue;
-    if (entry.record.total_mentions !== from) {
-      throw new Error(`${id} total_mentions is ${entry.record.total_mentions}, expected ${from} or ${to}`);
+    let action;
+    try {
+      action = correctionFor(entry.record.total_mentions, from, to);
+    } catch (error) {
+      throw new Error(`${id} ${error.message}`);
     }
-    updates.set(entry, { ...entry.record, total_mentions: to });
+    if (action === 'apply') updates.set(entry, { ...entry.record, total_mentions: to });
   }
   if (updates.size === 0) {
     console.log('Nothing to change: every count is already corrected.');

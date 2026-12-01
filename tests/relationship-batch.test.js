@@ -8,6 +8,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { batchState, planBatch } from '../data/fixes/apply-relationship-batch.js';
+import { correctionFor } from '../data/fixes/apply-2026-12-01-batch-mention-counts.js';
 
 const registry = {
   'Affiliated With': { status: 'accepted', allowedSourceTypes: ['Person'], allowedTargetTypes: ['Organization'] },
@@ -98,5 +99,20 @@ describe('relationship batch mention counts', () => {
     assert.equal(newEntities[0].total_mentions, '2');
     assert.equal(mentionsAdded.get('O0179'), 1, 'Studio 20 already had a relationship in R1');
     assert.equal(mentionsAdded.get('P0005'), 1, 'Jay Rosen already had a relationship in R1');
+  });
+});
+
+describe('batch mention-count repair', () => {
+  it('applies at the old count and treats the corrected count as done', () => {
+    assert.equal(correctionFor('15', '15', '17'), 'apply');
+    assert.equal(correctionFor('17', '15', '17'), 'done');
+  });
+
+  it('stays a no-op after later batches raise the corrected count', () => {
+    assert.equal(correctionFor('22', '15', '17'), 'done');
+  });
+
+  it('refuses a count between the old and corrected values', () => {
+    assert.throws(() => correctionFor('16', '15', '17'), /expected 15, or 17 or more/);
   });
 });
