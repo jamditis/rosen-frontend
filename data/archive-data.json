@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:28:34.543Z",
+  "generated": "2026-12-01T04:34:56.068Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -693647,7 +693647,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00881",
@@ -719953,7 +719956,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1476",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00057",
@@ -719978,7 +719984,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00080",
@@ -722012,7 +722021,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00051",
@@ -722038,7 +722050,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0047"
+      ]
     },
     {
       "id": "CLIP-00077",
@@ -722100,7 +722116,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O0023",
+        "P0068"
+      ]
     },
     {
       "id": "RECORD-00667",
@@ -722352,7 +722373,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00067",
@@ -722436,7 +722460,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1616",
+        "P0005",
+        "C0047"
+      ]
     },
     {
       "id": "RECORD-00086",
@@ -722670,7 +722698,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O0108"
+      ]
     },
     {
       "id": "CLIP-00039",
@@ -722780,7 +722812,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1616",
+        "P0005",
+        "C0291"
+      ]
     },
     {
       "id": "CLIP-00043",
@@ -722901,7 +722937,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0023",
+        "P0068"
+      ]
     },
     {
       "id": "CLIP-00059",
@@ -722927,7 +722966,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0050"
+      ]
     },
     {
       "id": "RECORD-00727",
@@ -723561,7 +723604,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00066",
@@ -723721,7 +723767,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "W1279"
+      ]
     },
     {
       "id": "RECORD-00624",
@@ -724309,7 +724359,7 @@
       "affiliation": "",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00038",
-      "totalMentions": 20
+      "totalMentions": 22
     },
     {
       "id": "C0048",
@@ -724342,7 +724392,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00042",
-      "totalMentions": 18
+      "totalMentions": 19
     },
     {
       "id": "C0051",
@@ -726916,7 +726966,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00209",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0292",
@@ -735518,7 +735568,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00003",
-      "totalMentions": 147
+      "totalMentions": 149
     },
     {
       "id": "O0024",
@@ -736376,7 +736426,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00038",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O0109",
@@ -748454,7 +748504,7 @@
       "affiliation": "None",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 428
+      "totalMentions": 441
     },
     {
       "id": "P0006",
@@ -749136,7 +749186,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00116",
-      "totalMentions": 27
+      "totalMentions": 29
     },
     {
       "id": "P0069",
@@ -778715,7 +778765,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00837",
-      "totalMentions": 21
+      "totalMentions": 31
     },
     {
       "id": "W0673",
@@ -788142,7 +788192,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00687",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "C0902",
@@ -795908,7 +795958,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00790",
-      "totalMentions": 2
+      "totalMentions": 4
     },
     {
       "id": "O1617",
@@ -806501,6 +806551,17 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "CLIP-00039",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1279",
+      "type": "Work",
+      "name": "Tony Brown's Journal",
+      "normalizedName": "tony brown's journal",
+      "role": "Television program",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00063",
       "totalMentions": 1
     }
   ],
@@ -842061,6 +842122,7 @@
     "Tony",
     "Tony Abbott",
     "Tony Blankley",
+    "Tony Brown's Journal",
     "Tony Dokoupil",
     "Tony Hung",
     "Tony Judt",
@@ -866353,6 +866415,7 @@
     "tone of coverage",
     "tone of news",
     "tone of reporting",
+    "tony brown's journal",
     "top editor resignation",
     "top story selection",
     "top-down information exchange",

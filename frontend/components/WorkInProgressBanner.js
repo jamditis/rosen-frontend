@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { html } from '../html.js?v=3.9.0';
+import { html } from '../html.js?v=3.9.1';
 import { Sparkles, X } from 'lucide-react';
 import {
   readTourState,
   shouldShowTourEntry,
-} from '../services/tourState.js?v=3.9.0';
+} from '../services/tourState.js?v=3.9.1';
 
 const BANNER_DISMISSED_KEY = 'jrda_announce_banner_dismissed';
 
