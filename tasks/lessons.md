@@ -98,3 +98,8 @@ output that still holds an angle bracket.
 Joe asked for this on 2026-12-01. Give each issue its own branch, based on the
 branch before it, and open each pull request against that base. Do not pile
 several issues into one pull request. Do not spawn subagents on the Fable model.
+
+## Keep stacking; do not stop when one pull request is ready
+
+Joe merges and deploys. When a pull request is green, start the next issue on a
+branch stacked on it. Report at the end, not after each pull request.
