@@ -56,8 +56,11 @@ describe('relationship batch planning', () => {
 });
 
 describe('relationship batch state', () => {
-  const row = { record: 'R1', type: 'Mentions', snippet: 'Jay Rosen' };
-  const existing = [{ source_record_id: 'R1', relationship_type: 'Mentions', context_snippet: 'Jay Rosen' }];
+  const row = { record: 'R1', source: 'P0005', type: 'Mentions', target: 'O0179', snippet: 'Jay Rosen' };
+  const existing = [{
+    source_record_id: 'R1', relationship_type: 'Mentions', context_snippet: 'Jay Rosen',
+    source_entity_id: 'P0005', source_entity_name: 'Jay Rosen', target_entity_id: 'O0179', target_entity_name: 'Studio 20',
+  }];
 
   it('reports a batch whose every row exists as applied', () => {
     assert.equal(batchState([row], existing), 'applied');
@@ -69,5 +72,31 @@ describe('relationship batch state', () => {
 
   it('refuses a batch that is only partly applied', () => {
     assert.throws(() => batchState([row, { ...row, snippet: 'Studio 20' }], existing), /partly applied/);
+  });
+
+  it('tells apart rows that share a record, type, and snippet but link different entities', () => {
+    assert.throws(() => batchState([row, { ...row, target: 'O0002' }], existing), /partly applied/);
+  });
+
+  it('matches a new-entity endpoint by name and type', () => {
+    assert.equal(batchState([{ ...row, target: { name: 'studio 20', type: 'Organization' } }], existing), 'applied');
+  });
+});
+
+describe('relationship batch mention counts', () => {
+  it('adds one mention per record where an entity gains its first relationship', () => {
+    const state = base();
+    state.records.set('R2', 'Jane Doe and Jay Rosen at Studio 20.');
+    state.relationships.push({ source_record_id: 'R1', source_entity_id: 'P0005', target_entity_id: 'O0179' });
+    const jane = { name: 'Jane Doe', type: 'Person' };
+    const { newEntities, mentionsAdded } = planBatch([
+      { record: 'R1', source: jane, type: 'Affiliated With', target: 'O0179', snippet: 'Jane Doe teaches at Studio 20' },
+      { record: 'R1', source: jane, type: 'Mentions', target: 'P0005', snippet: 'Jane Doe' },
+      { record: 'R2', source: jane, type: 'Affiliated With', target: 'O0179', snippet: 'Jane Doe and Jay Rosen at Studio 20' },
+      { record: 'R2', source: 'P0005', type: 'Affiliated With', target: 'O0179', snippet: 'Jay Rosen at Studio 20' },
+    ], state);
+    assert.equal(newEntities[0].total_mentions, '2');
+    assert.equal(mentionsAdded.get('O0179'), 1, 'Studio 20 already had a relationship in R1');
+    assert.equal(mentionsAdded.get('P0005'), 1, 'Jay Rosen already had a relationship in R1');
   });
 });
