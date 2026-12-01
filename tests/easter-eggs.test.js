@@ -432,3 +432,12 @@ it('the preview audit types the typewriter sequence and checks its treatment', (
   assert.match(audit, /keyboard\.type\('pressthink'\)/);
   assert.ok(audit.includes(`classList.contains('${treatmentClass}')`), 'the audit waits for the real treatment class');
 });
+
+it('the preview audit raises the broken-record note with the real click count', () => {
+  const audit = fs.readFileSync(new URL('../scripts/preview-audit.js', import.meta.url), 'utf8');
+  const eggs = fs.readFileSync(new URL('../frontend/utils/easterEggs.js', import.meta.url), 'utf8');
+  const clicks = Number(/BROKEN_RECORD_CLICKS = (\d+)/.exec(eggs)[1]);
+  assert.match(audit, /slug: 'archive-broken-record',[^\n]*repeatCategory: '/);
+  assert.ok(audit.includes(`click < ${clicks};`), `the audit clicks the category ${clicks} times`);
+  assert.match(audit, /\.archive-egg-note/);
+});
