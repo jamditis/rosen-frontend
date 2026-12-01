@@ -221,7 +221,11 @@ done here.
 3. Done on 2026-12-01: the curator kept `RECORD-00700`, `RECORD-00069`, and
    `RECORD-00749`, and retired `RECORD-00387`, `RECORD-00068`, and `RECORD-00777`.
    `data/fixes/apply-2026-12-01-duplicate-rulings.js` applies the rulings.
-4. Clean capture chrome out of `raw_text` for the boilerplate groups, starting
+4. Partly done on 2026-12-01: 17 of the 19 Wayback page captures are trimmed to
+   their article (`data/fixes/apply-2026-12-01-capture-chrome-trim.js`).
+   `RECORD-00733` and `RECORD-00734` hold no article and await a curator ruling.
+   The other boilerplate groups below are not yet trimmed. Originally: clean
+   capture chrome out of `raw_text` for the boilerplate groups, starting
    with the 19 Wayback page captures. Where the article starts and ends inside
    each capture is a per-site judgment, and some captures may hold no article
    at all, so a curator should review it rather than leave it to a regex.

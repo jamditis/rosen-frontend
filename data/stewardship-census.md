@@ -2,7 +2,7 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `24135ff61ca455d1dd47ac89818fbdec32870e34` (input files clean)
+Input commit: `ba25e6466bf601a66d9e7b07137b7c6c0d77a57e` (input files clean)
 
 ## Record reconciliation
 
@@ -39,7 +39,7 @@ Classification is `first_match`; every omitted source row appears in exactly one
 | Field | Curated source | Social source | Runtime |
 | --- | --- | --- | --- |
 | url | 0 / 1,218 | 38 / 30,219 | 0 / 27,061 |
-| raw text | 18 / 1,218 | 5 / 30,219 | Not shipped by design |
+| raw text | 20 / 1,218 | 5 / 30,219 | Not shipped by design |
 | summary | 0 / 1,218 | 30,159 / 30,219 | 0 / 27,061 |
 | tags | 501 / 1,218 | 10,002 / 30,219 | 8,876 / 27,061 |
 | concepts | 266 / 1,218 | 29,720 / 30,219 | 25,647 / 27,061 |
@@ -48,7 +48,7 @@ Classification is `first_match`; every omitted source row appears in exactly one
 
 ## Graph coverage
 
-Entities: 7,479 source, 7,479 runtime. Relationship assertions: 11,184.
+Entities: 7,478 source, 7,478 runtime. Relationship assertions: 11,184.
 
 | Group | Source rows | Source rows with assertions | Assertions | Published rows | Published rows with assertions |
 | --- | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Source: 31,389 unique external URLs across 123 hosts; 38 rows have no URL.
 
 Runtime: 27,060 unique external URLs across 123 hosts; 0 rows have no URL.
 
-Preservation link evidence appears in 6 source records. Another 91 records contain archive.org candidates only in prose fields.
+Preservation link evidence appears in 6 source records. Another 89 records contain archive.org candidates only in prose fields.
 
 ## Comparison with the 2026-07-22 baseline
 
@@ -89,7 +89,7 @@ Baseline data commit: `5d3d5351346a9712de4f54d95e69ba0f410c6efd`.
 | generated thread containers | 8 | 10 | +2 |
 | injected records | 1 | 1 | 0 |
 | published total | 26,616 | 27,061 | +445 |
-| entities | 8,150 | 7,479 | -671 |
+| entities | 8,150 | 7,478 | -672 |
 | relationships | 12,556 | 11,184 | -1,372 |
 
 - PR #751 verified the previously held curated batch and regenerated the runtime corpus.
