@@ -233,14 +233,15 @@ start on a full disk:
    its `.gz` lands.
 3. It uploads the rest of the manifest in the order described above, each
    file through a `.tmp` name and a rename. It skips a file whose remote copy
-   already matches: same size, and the size, modify time and SHA-256 recorded
-   in `j/rosen-archive/.deploy-manifest.json` by the last full deploy. With no
-   recorded entry, it skips a file only when the sizes match and the remote
-   copy is no older than the local file. A fresh CI checkout gives every file
-   a new modify time, so the first deploy without a manifest uploads every file.
-   After the uploads it writes a new manifest.
+   already holds the same bytes. The sizes must match; then either the size,
+   known modify time and SHA-256 recorded in
+   `j/rosen-archive/.deploy-manifest.json` by the last full deploy still
+   match, or the deploy reads the remote file and compares its SHA-256.
+   Reading uses no host disk.
 4. After every upload succeeds, it deletes every remote file under the site
-   path that the build did not upload or skip, then removes directories left empty.
+   path that the build did not upload or skip, then removes directories left
+   empty, and last writes a new manifest. A manifest that fails to upload is
+   logged and does not fail the deploy; the next deploy reads remote files instead.
    Symlinks and other special entries are left alone. Every path is scoped
    to `j/rosen-archive`; nothing outside it is listed or changed.
 

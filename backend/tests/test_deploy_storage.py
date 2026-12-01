@@ -429,7 +429,12 @@ class TestRemoteCleanup:
             f"{ROOT}/index.html",
             f"{ROOT}/r/RECORD-00001.html",
         ]
-        last_rename = max(i for i, e in enumerate(remote.log) if e[0] == "rename")
+        # The deploy manifest is written last, after cleanup.
+        last_rename = max(
+            i
+            for i, e in enumerate(remote.log)
+            if e[0] == "rename" and not e[1].endswith(".deploy-manifest.json")
+        )
         first_remove = min(i for i, e in enumerate(remote.log) if e[0] == "remove")
         assert first_remove > last_rename
         # Nested files go before their directories; the symlink and its
@@ -496,7 +501,8 @@ class TestDryRunRemote:
             },
             dirs={f"{ROOT}/data", f"{ROOT}/features", f"{ROOT}/features/status-report"},
         )
-        for method in ("put", "remove", "rmdir", "mkdir", "posix_rename", "open"):
+        # The dry run lists and reads (to compare bytes); it never writes.
+        for method in ("put", "remove", "rmdir", "mkdir", "posix_rename"):
             monkeypatch.setattr(remote, method, None)
         monkeypatch.setattr(
             deploy.remote_transfer, "connect_remote", lambda cfg: remote
@@ -584,29 +590,14 @@ class TestChangedFilesOnly:
             f"{ROOT}/index.html.tmp",
         ]
 
-    def test_without_a_manifest_size_and_modify_time_decide(self, tmp_path, monkeypatch):
+    def test_without_a_manifest_entry_the_remote_bytes_decide(
+        self, tmp_path, monkeypatch
+    ):
         repo, files = self._build(tmp_path)
-        local_mtime = int(files[0].stat().st_mtime)
-
-        class TimedRemote(TreeRemote):
-            def __init__(self, mtimes, **kwargs):
-                super().__init__(**kwargs)
-                self.mtimes = mtimes
-
-            def listdir_attr(self, path):
-                entries = super().listdir_attr(path)
-                for entry in entries:
-                    entry.st_mtime = self.mtimes.get(f"{path}/{entry.filename}")
-                return entries
-
-        remote = TimedRemote(
-            {
-                f"{ROOT}/frontend/app.js": local_mtime + 60,  # newer: keep
-                f"{ROOT}/index.html": local_mtime - 60,  # older: upload
-            },
+        remote = TreeRemote(
             files={
-                f"{ROOT}/frontend/app.js": b"app v1",
-                f"{ROOT}/index.html": b"<html>v1</html>",
+                f"{ROOT}/frontend/app.js": b"app v1",  # same bytes: keep
+                f"{ROOT}/index.html": b"<html>v0</html>",  # same size: upload
             },
             dirs={f"{ROOT}/frontend"},
         )
@@ -619,6 +610,37 @@ class TestChangedFilesOnly:
             f"{ROOT}/data/archive-core.json.gz.tmp",
             f"{ROOT}/index.html.tmp",
         ]
+
+    def test_a_manifest_match_without_a_modify_time_is_checked(
+        self, tmp_path, monkeypatch
+    ):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+        _push(monkeypatch, remote, files, repo)
+        # A failed deploy left other bytes of the same size; the listing has
+        # no modify time, so the manifest alone cannot prove the file.
+        remote.files[f"{ROOT}/index.html"] = b"<html>v9</html>"
+        remote.log.clear()
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["files_pushed"] == 1
+        assert remote.files[f"{ROOT}/index.html"] == b"<html>v1</html>"
+
+    def test_a_manifest_that_does_not_fit_does_not_fail_the_deploy(
+        self, tmp_path, monkeypatch
+    ):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote(
+            files={f"{ROOT}/old/stale.html": b"x" * 5000}, dirs={f"{ROOT}/old"}
+        )
+        remote.fail_put = f"{ROOT}/.deploy-manifest.json"
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert f"{ROOT}/old/stale.html" not in remote.files
+        assert f"{ROOT}/.deploy-manifest.json" not in remote.files
 
     def test_dry_run_reports_changed_count_and_bytes(self, tmp_path, monkeypatch, capsys):
         repo, files = self._build(tmp_path)

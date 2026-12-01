@@ -323,7 +323,8 @@ def test_unchanged_pair_skips_ftps_no_overwrite_switch(tmp_path, monkeypatch):
         cfg,
     )
 
-    assert result == {"ok": True, "files_pushed": 2, "error": None}
+    # An unchanged pair is skipped before publishing, so nothing is pushed.
+    assert result == {"ok": True, "files_pushed": 0, "error": None}
     assert remote.history == []
     assert _transaction_root(root) not in remote.directories
     assert remote.closed is True
@@ -346,7 +347,8 @@ def test_unchanged_pair_does_not_probe_private_transaction_root(tmp_path, monkey
         _cfg(root),
     )
 
-    assert result == {"ok": True, "files_pushed": 2, "error": None}
+    # An unchanged pair is skipped before publishing, so nothing is pushed.
+    assert result == {"ok": True, "files_pushed": 0, "error": None}
     assert remote.history == []
     assert remote.closed is True
 

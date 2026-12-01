@@ -217,11 +217,11 @@ _EXCLUDE_SUFFIXES: Tuple[str, ...] = (".pyc", ".test.js", ".spec.js", ".csv")
 #     so it flips LAST as the least-harmful stale state: a client racing the
 #     final rename pins the old version.json (a missed update nudge) rather than
 #     any asset the worker would cache.
-# Written under the site path after a full deploy's uploads succeed: for each
-# uploaded file, its remote size and modify time as listed and its sha256. The
-# next deploy skips a file only when all three still match (_unchanged_targets),
-# so a write by anything else (a failed deploy, the per-record data push)
-# changes the size or modify time and the file uploads again.
+# Written under the site path at the end of a full deploy: for each target,
+# its remote size and modify time as listed and its sha256. The next deploy
+# skips a file when all three still match and the modify time is known
+# (_unchanged_targets), so a write by anything else (a failed deploy, the
+# per-record data push) changes the size or modify time and is caught.
 _DEPLOY_MANIFEST = ".deploy-manifest.json"
 
 _ENTRY_POINTS: Tuple[str, ...] = (
@@ -899,6 +899,8 @@ def _read_deploy_manifest(
 
 
 def _unchanged_targets(
+    remote,
+    site: str,
     uploads: List[Tuple[str, Path]],
     remote_files: Dict[str, int],
     remote_mtimes: Dict[str, Optional[int]],
@@ -907,27 +909,33 @@ def _unchanged_targets(
 ) -> Set[str]:
     """Return the targets whose remote copy already holds the local bytes.
 
-    The sizes must match. With a manifest entry, its size, modify time and
-    sha256 must all still match. With no entry, the remote copy must be no
-    older than the local file. A recall pair is skipped only as a whole.
+    The sizes must match. Then a manifest entry whose size, known modify time
+    and sha256 all still match proves it. Otherwise the remote file is read
+    and hashed; reading never uses host disk. A recall pair is skipped only
+    as a whole.
     """
     same: Set[str] = set()
     for target, local in uploads:
-        info = local.stat()
-        if remote_files.get(target) != info.st_size:
+        size = local.stat().st_size
+        if remote_files.get(target) != size:
             continue
         mtime = remote_mtimes.get(target)
         entry = manifest.get(target)
-        if isinstance(entry, dict):
-            matches = (
-                entry.get("size") == info.st_size
-                and entry.get("mtime") == mtime
-                and entry.get("sha256") == digests[target]
-            )
-        else:
-            matches = mtime is not None and mtime >= info.st_mtime
-        if matches:
+        if (
+            mtime is not None
+            and isinstance(entry, dict)
+            and entry.get("size") == size
+            and entry.get("mtime") == mtime
+            and entry.get("sha256") == digests[target]
+        ):
             same.add(target)
+            continue
+        try:
+            path = remote_transfer.scoped_archive_child(site, target)
+            if _remote_file_digest(remote, path) == digests[target]:
+                same.add(target)
+        except OSError as exc:
+            logger.warning(f"Cannot read remote {target}, uploading it: {exc}")
     for pair in _RECALL_ARTIFACT_PAIRS:
         if not all(member in same for member in pair):
             same.difference_update(pair)
@@ -1210,7 +1218,7 @@ def push_files(
             )
             manifest = _read_deploy_manifest(remote, site, remote_files)
             unchanged = _unchanged_targets(
-                all_uploads, remote_files, mtimes, manifest, digests
+                remote, site, all_uploads, remote_files, mtimes, manifest, digests
             )
             uploads = [item for item in all_uploads if item[0] not in unchanged]
             local_by_target = dict(uploads)
@@ -1263,10 +1271,6 @@ def push_files(
                 if pushed % 25 == 0 or pushed == len(uploads):
                     logger.info(f"Pushed {pushed}/{len(uploads)} files")
 
-            if prune_remote:
-                _write_deploy_manifest(
-                    remote, site, all_uploads, digests, Path(staging), dir_cache
-                )
             for rel in plan.delete_after:
                 _remove_remote_if_exists(
                     remote, remote_transfer.scoped_archive_child(site, rel)
@@ -1276,6 +1280,15 @@ def push_files(
             for directory in plan.remove_dirs:
                 remote.rmdir(remote_transfer.scoped_archive_child(site, directory))
                 logger.info(f"Removed empty directory: {directory}")
+            if prune_remote:
+                # Last, so cleanup frees space first. The site is complete
+                # without it; a stale or missing manifest only costs reads.
+                try:
+                    _write_deploy_manifest(
+                        remote, site, all_uploads, digests, Path(staging), dir_cache
+                    )
+                except Exception as exc:
+                    logger.warning(f"Deploy manifest not written: {exc}")
         except Exception as exc:
             error = f"Transfer error: {exc}"
             logger.error(error)
@@ -1407,12 +1420,14 @@ def _dry_run(files: List[Path], repo_root: Path, remote_plan: bool) -> int:
                 read_only, site, mtimes
             )
             manifest = _read_deploy_manifest(read_only, site, remote_files)
+            digests = {
+                target: _local_file_digest(local) for target, local in uploads
+            }
+            unchanged = _unchanged_targets(
+                read_only, site, uploads, remote_files, mtimes, manifest, digests
+            )
         finally:
             remote.close()
-        digests = {target: _local_file_digest(local) for target, local in uploads}
-        unchanged = _unchanged_targets(
-            uploads, remote_files, mtimes, manifest, digests
-        )
         changed = [item for item in uploads if item[0] not in unchanged]
         plan = plan_remote(
             changed,
@@ -1425,7 +1440,7 @@ def _dry_run(files: List[Path], repo_root: Path, remote_plan: bool) -> int:
         print(
             f"changed: would upload {len(changed)} files, {_mb(plan.upload_bytes)}; "
             f"unchanged, skipped: {len(unchanged)} files"
-            + ("" if manifest else " (no deploy manifest; compared size and time)")
+            + ("" if manifest else " (no deploy manifest; compared remote bytes)")
         )
         _print_remote_plan(plan, remote_files, others)
     return 0
