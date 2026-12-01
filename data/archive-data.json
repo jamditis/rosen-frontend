@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T00:12:48.086Z",
+  "generated": "2026-12-01T01:05:13.452Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -692928,6 +692928,53 @@
       ]
     },
     {
+      "id": "RECORD-00691",
+      "title": "Filter the Best Stuff to the Front Page",
+      "author": "Jay Rosen",
+      "date": "2008-06-16",
+      "year": "2008",
+      "era": "Peak Blogging & Citizen Journalism (2005-2009)",
+      "pub": "HuffPost",
+      "url": "http://www.huffingtonpost.com/jay-rosen/filter-the-best-stuff-to_b_107397.html",
+      "summary": "An examination of the OffTheBus/NewsTrust collaboration to crowdsource quality political coverage, describing a test of filtering the best citizen journalism to the front page during the 2008 campaign.",
+      "quote": "The OffTheBus/NewsTrust collaboration tested whether crowdsourced filters could surface the best citizen journalism to a front page during the 2008 campaign, treating quality political coverage as something readers could help identify, not just consume.",
+      "categories": [
+        "Politics & Democracy"
+      ],
+      "concepts": [
+        "Audience atomization overcome",
+        "The People Formerly Known as the Audience",
+        "Citizens Agenda"
+      ],
+      "tags": [],
+      "verified": true,
+      "needsReview": false,
+      "type": "article",
+      "relatedIds": [
+        "O1478",
+        "O0447",
+        "O0034",
+        "P0949",
+        "E0306",
+        "P2436",
+        "P0308",
+        "O0666",
+        "P0290",
+        "O0881",
+        "C0412",
+        "C0910",
+        "E0307",
+        "P0184",
+        "P0183",
+        "O0002",
+        "P1103",
+        "P1481",
+        "C0911",
+        "C0098",
+        "O1479"
+      ]
+    },
+    {
       "id": "RECORD-00859",
       "title": "Scott McClellan And The Opacity Agenda",
       "author": "Jay Rosen",
@@ -694654,53 +694701,6 @@
         "P0949",
         "P1157",
         "C0405"
-      ]
-    },
-    {
-      "id": "RECORD-00691",
-      "title": "Filter the Best Stuff to the Front Page",
-      "author": "Jay Rosen",
-      "date": "2008-01-01",
-      "year": "2008",
-      "era": "Peak Blogging & Citizen Journalism (2005-2009)",
-      "pub": "HuffPost",
-      "url": "http://www.huffingtonpost.com/jay-rosen/filter-the-best-stuff-to_b_107397.html",
-      "summary": "An examination of the OffTheBus/NewsTrust collaboration to crowdsource quality political coverage, describing a test of filtering the best citizen journalism to the front page during the 2008 campaign.",
-      "quote": "The OffTheBus/NewsTrust collaboration tested whether crowdsourced filters could surface the best citizen journalism to a front page during the 2008 campaign, treating quality political coverage as something readers could help identify, not just consume.",
-      "categories": [
-        "Politics & Democracy"
-      ],
-      "concepts": [
-        "Audience atomization overcome",
-        "The People Formerly Known as the Audience",
-        "Citizens Agenda"
-      ],
-      "tags": [],
-      "verified": true,
-      "needsReview": false,
-      "type": "article",
-      "relatedIds": [
-        "O1478",
-        "O0447",
-        "O0034",
-        "P0949",
-        "E0306",
-        "P2436",
-        "P0308",
-        "O0666",
-        "P0290",
-        "O0881",
-        "C0412",
-        "C0910",
-        "E0307",
-        "P0184",
-        "P0183",
-        "O0002",
-        "P1103",
-        "P1481",
-        "C0911",
-        "C0098",
-        "O1479"
       ]
     },
     {

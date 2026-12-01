@@ -3,9 +3,9 @@
  * "The Impossible Press" by Jay Rosen (1986)
  */
 
-import ReaderSettings from './settings.js?v=3.8.88';
-import ReaderNavigation from './navigation.js?v=3.8.88';
-import ReadingProgress from './progress.js?v=3.8.88';
+import ReaderSettings from './settings.js?v=3.8.89';
+import ReaderNavigation from './navigation.js?v=3.8.89';
+import ReadingProgress from './progress.js?v=3.8.89';
 
 class DissertationReader {
   constructor() {
