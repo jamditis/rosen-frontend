@@ -259,3 +259,22 @@ def test_archive_record_count_counts_only_datable_records():
     ]
     report = gap.build_report([], rows)
     assert report["archive_record_count"] == 1
+
+
+def test_load_archive_rows_reads_the_records_csv_parse_reads(tmp_path):
+    # The archive CSV keeps bare-LF newlines inside CRLF records. Python's csv
+    # module ends a record at the bare LF, which splits one record into a
+    # truncated row and a phantom row, and skews the row count and title index
+    # (#864 follow-up 5). The report must read what the exporter reads.
+    path = tmp_path / "awkward.csv"
+    path.write_bytes(
+        (
+            "id,title,raw_text\r\n"
+            "R1,One,plain\r\n"
+            "R2,Two,line one\nline two\r\n"
+            'R3,Three,"has, a comma"\r\n'
+        ).encode("utf-8")
+    )
+    rows = gap.load_archive_rows(path)
+    assert [row["id"] for row in rows] == ["R1", "R2", "R3"]
+    assert rows[1]["raw_text"] == "line one\nline two"

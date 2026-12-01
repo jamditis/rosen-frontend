@@ -54,7 +54,7 @@ Joe's calls per #208. It only measures.
 from __future__ import annotations
 
 import argparse
-import csv
+import importlib.util
 import json
 import re
 import sys
@@ -360,8 +360,18 @@ def load_sitemap_locs(args: argparse.Namespace) -> list[str]:
 
 
 def load_archive_rows(path: Path) -> list[dict]:
-    with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    """Read the archive CSV with csv-parse, through the 2004-2008 gap tool's reader.
+
+    Python's csv module ends a record at a bare LF inside a CRLF record, so it
+    reads more rows than the archive holds and truncates real ones (#864). One
+    reader serves both gap tools, so a fix to it reaches both.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "pressthink_2004_2008_gap", Path(__file__).with_name("pressthink_2004_2008_gap.py")
+    )
+    sibling = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sibling)
+    return sibling.load_archive_rows(path)
 
 
 def _print_summary(report: dict) -> None:
