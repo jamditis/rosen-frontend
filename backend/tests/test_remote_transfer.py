@@ -158,7 +158,7 @@ def test_ftps_rejects_key_only_auth_before_connecting():
 def test_ftps_adapter_uploads_reads_lists_and_renames(tmp_path):
     ftp = MagicMock()
     ftp.mlsd.return_value = [
-        ("index.html", {"type": "file"}),
+        ("index.html", {"type": "file", "size": "1234"}),
         ("assets", {"type": "dir"}),
         (".", {"type": "cdir"}),
     ]
@@ -191,6 +191,9 @@ def test_ftps_adapter_uploads_reads_lists_and_renames(tmp_path):
         ("index.html", stat.S_IFREG),
         ("assets", stat.S_IFDIR),
     ]
+    # Sizes feed the deploy's space plan.
+    ftp.mlsd.assert_called_once_with("j/rosen-archive", facts=["type", "size"])
+    assert [entry.st_size for entry in entries] == [1234, 0]
 
 
 def test_ftps_adapter_marks_symlinks_without_following_them():

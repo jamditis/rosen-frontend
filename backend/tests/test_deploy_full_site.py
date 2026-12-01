@@ -18,15 +18,12 @@ These tests cover the load-bearing behaviors:
 """
 from __future__ import annotations
 
-import errno
 import json
 import importlib.util
 import pathlib
 import posixpath
 import re
-import stat
 import sys
-from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 from urllib.parse import urlsplit
 
@@ -1034,10 +1031,9 @@ class TestDryRun:
         assert mock_client_cls.call_count == 0
         out = capsys.readouterr().out
         assert "dry-run" in out.lower() or "would upload" in out.lower()
-        assert "would remove 7 retired directories" in out
-        assert "dissertation/comparison" in out
-        assert "would remove 1 internal prototype directory" in out
-        assert "tools/active/dataexplorer" in out
+        assert "stored as .gz:" in out
+        assert "  data/archive-core.json.gz" in out
+        assert "run with --dry-run --remote" in out
 
     def test_dry_run_with_missing_env_still_lists_files(self, monkeypatch, capsys):
         # Even without creds, --dry-run should print the file list — useful
@@ -1198,21 +1194,24 @@ class TestUploadPathsUsePosixRename:
                 [local],
                 repo_root=tmp_path,
                 cfg=deploy_full_site._read_env(),
-                remote_prune_dirs=(),
             )
 
         assert result["ok"] is True
         for method_call in remote.method_calls:
             for argument in method_call.args:
                 if isinstance(argument, str) and argument.startswith("j"):
-                    assert argument.startswith("j/rosen-archive/")
+                    # Listing the site root itself is allowed; its parent is not.
+                    assert argument == "j/rosen-archive" or argument.startswith(
+                        "j/rosen-archive/"
+                    )
 
 
 class TestRetiredRoutes:
-    """Full deploys remove retired public routes and internal prototypes."""
+    """Retired routes stay out of the manifest; the full deploy removes any
+    remote file it does not upload (tests/test_deploy_storage.py)."""
 
-    def test_prune_manifest_matches_removed_routes(self):
-        expected = (
+    def test_retired_routes_are_absent_from_the_manifest(self):
+        retired = (
             "dissertation/comparison",
             "dissertation/concepts",
             "dissertation/context",
@@ -1221,240 +1220,31 @@ class TestRetiredRoutes:
             "dissertation/timeline",
             "features/status-report",
         )
-        assert deploy_full_site._REMOTE_PRUNE_DIRS == expected
-        assert deploy_full_site._REMOTE_INTERNAL_PRUNE_DIRS == (
-            "tools/active/dataexplorer",
-        )
-        assert deploy_full_site._REMOTE_PRUNE_TARGETS == (
-            *expected,
-            "tools/active/dataexplorer",
-        )
         archived_tools_root = _REPO_ROOT / "archived" / "dissertation-tools"
-        for relpath in expected[:-1]:
+        for relpath in retired[:-1]:
             route_name = pathlib.PurePosixPath(relpath).name
             assert not (archived_tools_root / route_name).exists()
+            assert not (_REPO_ROOT / relpath).exists()
 
         assert not (_REPO_ROOT / "features" / "status-report").exists()
         assert "features/status-report" not in deploy_full_site._DEPLOY_DIRS
 
         # Dataviz remains public. The hardened explorer source remains tracked,
-        # but issue #583 makes it internal and prunes any stale production copy.
+        # but issue #583 makes it internal, so the deploy removes a stale copy.
         assert (_REPO_ROOT / "tools/active/dataviz").is_dir()
         assert "tools/active/dataviz" in deploy_full_site._DEPLOY_DIRS
         assert (_REPO_ROOT / "tools/active/dataexplorer").is_dir()
         assert "tools/active/dataexplorer" not in deploy_full_site._DEPLOY_DIRS
-
-    def test_remote_prune_runs_after_uploads(self, monkeypatch, tmp_path):
-        _set_env(monkeypatch)
-        (tmp_path / "index.html").write_text("<html>")
-
-        with patch("paramiko.SSHClient") as mock_client_cls:
-            mock_client = MagicMock()
-            mock_sftp = MagicMock()
-            mock_sftp.listdir_attr.return_value = []
-            mock_client.open_sftp.return_value = mock_sftp
-            mock_client_cls.return_value = mock_client
-
-            result = deploy_full_site.push_files(
-                [tmp_path / "index.html"],
-                repo_root=tmp_path,
-                cfg=deploy_full_site._read_env(),
-                remote_prune_dirs=("dissertation/comparison",),
-            )
-
-        assert result["ok"] is True
-        remote_dir = (
-            "/home/rosen/public_html/j/rosen-archive/" "dissertation/comparison"
-        )
-        mock_sftp.rmdir.assert_called_once_with(remote_dir)
-        upload_call = next(
-            i
-            for i, call in enumerate(mock_sftp.method_calls)
-            if call[0] == "posix_rename"
-        )
-        prune_call = next(
-            i for i, call in enumerate(mock_sftp.method_calls) if call[0] == "rmdir"
-        )
-        assert prune_call > upload_call
-
-    def test_remote_prune_removes_nested_files_before_directories(self):
-        sftp = MagicMock()
-        root = "/site/dissertation/context"
-        assets = f"{root}/assets"
-        listings = {
-            root: [
-                SimpleNamespace(filename="index.html", st_mode=stat.S_IFREG),
-                SimpleNamespace(filename="assets", st_mode=stat.S_IFDIR),
-            ],
-            assets: [
-                SimpleNamespace(filename="app.js", st_mode=stat.S_IFREG),
-            ],
+        uploaded = {
+            path.relative_to(_REPO_ROOT).as_posix()
+            for path in deploy_full_site.collect_local_files(_REPO_ROOT)
         }
-        sftp.listdir_attr.side_effect = lambda path: listings[path]
-
-        assert deploy_full_site._remove_remote_tree(sftp, root) is True
-        assert [call.args[0] for call in sftp.remove.call_args_list] == [
-            f"{root}/index.html",
-            f"{assets}/app.js",
-        ]
-        assert [call.args[0] for call in sftp.rmdir.call_args_list] == [
-            assets,
-            root,
-        ]
-
-    def test_remote_prune_removes_symlink_without_recursing(self):
-        remote = MagicMock()
-        root = "j/rosen-archive/dissertation/context"
-        remote.listdir_attr.return_value = [
-            SimpleNamespace(filename="outside", st_mode=stat.S_IFLNK),
-        ]
-
-        assert deploy_full_site._remove_remote_tree(remote, root) is True
-
-        remote.listdir_attr.assert_called_once_with(root)
-        remote.remove.assert_called_once_with(f"{root}/outside")
-        remote.rmdir.assert_called_once_with(root)
-
-    def test_remote_prune_treats_missing_directory_as_complete(self):
-        sftp = MagicMock()
-        sftp.listdir_attr.side_effect = FileNotFoundError(
-            errno.ENOENT,
-            "not found",
+        assert not any(
+            path.startswith(retired_root + "/")
+            for path in uploaded
+            for retired_root in (*retired, "tools/active/dataexplorer")
         )
-        sftp.stat.side_effect = FileNotFoundError(errno.ENOENT, "not found")
-
-        assert (
-            deploy_full_site._remove_remote_tree(
-                sftp,
-                "/site/dissertation/context",
-            )
-            is False
-        )
-        sftp.rmdir.assert_not_called()
-
-    def test_remote_prune_does_not_hide_permission_errors(self):
-        sftp = MagicMock()
-        denied = PermissionError(errno.EACCES, "permission denied")
-        sftp.listdir_attr.side_effect = denied
-        sftp.stat.side_effect = denied
-
-        with pytest.raises(PermissionError, match="permission denied"):
-            deploy_full_site._remove_remote_tree(
-                sftp,
-                "/site/dissertation/context",
-            )
-
-
-class TestRecordShellReconciliation:
-    """A full deploy makes remote r/*.html match the generated archive."""
-
-    def test_removes_only_stale_safe_regular_shells_after_uploads(
-        self, monkeypatch, tmp_path
-    ):
-        _set_env(monkeypatch)
-        (tmp_path / "index.html").write_text("<html>")
-        current = tmp_path / "r" / "RECORD-00001.html"
-        current.parent.mkdir()
-        current.write_text("<html>current</html>")
-
-        with patch("paramiko.SSHClient") as mock_client_cls:
-            mock_client = MagicMock()
-            mock_sftp = MagicMock()
-            mock_sftp.listdir_attr.return_value = [
-                SimpleNamespace(filename="RECORD-00001.html", st_mode=stat.S_IFREG),
-                SimpleNamespace(filename="STALE-00002.html", st_mode=stat.S_IFREG),
-                SimpleNamespace(filename="notes.txt", st_mode=stat.S_IFREG),
-                SimpleNamespace(filename="STALE-00003.html.tmp", st_mode=stat.S_IFREG),
-                SimpleNamespace(filename="nested", st_mode=stat.S_IFDIR),
-                SimpleNamespace(filename="LINK-00004.html", st_mode=stat.S_IFLNK),
-            ]
-            mock_client.open_sftp.return_value = mock_sftp
-            mock_client_cls.return_value = mock_client
-
-            result = deploy_full_site.push_files(
-                [tmp_path / "index.html", current],
-                repo_root=tmp_path,
-                cfg=deploy_full_site._read_env(),
-                remote_prune_dirs=(),
-                remote_prune_files=(),
-                record_shells=(current,),
-            )
-
-        assert result["ok"] is True
-        assert mock_sftp.remove.call_args_list == [
-            (("/home/rosen/public_html/j/rosen-archive/" "r/STALE-00002.html",),),
-        ]
-        last_rename = max(
-            i
-            for i, call in enumerate(mock_sftp.method_calls)
-            if call[0] == "posix_rename"
-        )
-        prune = next(
-            i for i, call in enumerate(mock_sftp.method_calls) if call[0] == "remove"
-        )
-        assert prune > last_rename
-
-    def test_none_disables_reconciliation_and_empty_set_clears_shells(
-        self, monkeypatch, tmp_path
-    ):
-        _set_env(monkeypatch)
-        (tmp_path / "index.html").write_text("<html>")
-
-        with patch("paramiko.SSHClient") as mock_client_cls:
-            mock_client = MagicMock()
-            mock_sftp = MagicMock()
-            mock_sftp.listdir_attr.return_value = [
-                SimpleNamespace(filename="STALE.html", st_mode=stat.S_IFREG),
-            ]
-            mock_client.open_sftp.return_value = mock_sftp
-            mock_client_cls.return_value = mock_client
-
-            deploy_full_site.push_files(
-                [tmp_path / "index.html"],
-                tmp_path,
-                deploy_full_site._read_env(),
-                remote_prune_dirs=(),
-                remote_prune_files=(),
-                record_shells=None,
-            )
-            mock_sftp.listdir_attr.assert_not_called()
-
-            result = deploy_full_site.push_files(
-                [tmp_path / "index.html"],
-                tmp_path,
-                deploy_full_site._read_env(),
-                remote_prune_dirs=(),
-                remote_prune_files=(),
-                record_shells=(),
-            )
-
-        assert result["ok"] is True
-        mock_sftp.remove.assert_called_once_with(
-            "/home/rosen/public_html/j/rosen-archive/r/STALE.html"
-        )
-
-    def test_upload_failure_skips_shell_reconciliation(self, monkeypatch, tmp_path):
-        _set_env(monkeypatch)
-        (tmp_path / "index.html").write_text("<html>")
-
-        with patch("paramiko.SSHClient") as mock_client_cls:
-            mock_client = MagicMock()
-            mock_sftp = MagicMock()
-            mock_sftp.put.side_effect = IOError("disk full")
-            mock_client.open_sftp.return_value = mock_sftp
-            mock_client_cls.return_value = mock_client
-
-            result = deploy_full_site.push_files(
-                [tmp_path / "index.html"],
-                tmp_path,
-                deploy_full_site._read_env(),
-                remote_prune_dirs=(),
-                remote_prune_files=(),
-                record_shells=(),
-            )
-
-        assert result["ok"] is False
-        mock_sftp.listdir_attr.assert_not_called()
+        assert "frontend/components/RiverOfNews.js" not in uploaded
 
 
 class TestAbortOnFirstFailure:

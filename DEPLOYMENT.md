@@ -206,10 +206,43 @@ Do not repeat the same failing transfer without changed evidence, delete
 hosting data, or change quotas as an incidental deployment step. Preserve
 failed publisher receipts; a healthy receipt requires a successful release.
 
-## Retired routes and files removed by a full deploy
+## Stored gzip assets and remote cleanup
 
-After every listed file uploads successfully, `backend/scripts/deploy_full_site.py`
-removes these retired directories from the production server:
+The host disk is small, so a full deploy stores large compressible assets
+gzip-compressed. Any `.json`, `.wasm` or `.onnx` file of 64 KB or more that
+gzip shrinks by at least 10 percent is uploaded as `<name>.gz`, and no raw
+`<name>` stays on the host. Entry points and the two hash-bound recall pairs
+(`archive-embeddings.*`, `archive-social-embeddings.*`) stay raw. The rule
+lives in `backend/submission_runtime/compressed_assets.py`; the per-record
+data push uses the same rule once the live `.htaccess` carries it.
+
+The root `.htaccess` answers a request for a missing `<name>` with
+`<name>.gz`, `Content-Encoding: gzip` and the original content type, so
+browsers and the live verifier receive the same bytes at the same URL. A raw
+file on the host always wins over its `.gz`.
+
+The deploy orders its writes so it can start on a full disk:
+
+1. It lists the remote site path.
+2. It deletes each raw file that the build now stores as `.gz`, largest
+   first, and uploads that `.gz` right after it. The new `.htaccess` uploads
+   right after the first delete.
+3. It uploads the rest of the manifest in the order described above, each
+   file through a `.tmp` name and a rename.
+4. After every upload succeeds, it deletes every remote file under the site
+   path that the build did not upload, then removes directories left empty.
+   Symlinks and other special entries are left alone. Every path is scoped
+   to `j/rosen-archive`; nothing outside it is listed or changed.
+
+`python backend/scripts/deploy_full_site.py --dry-run` prints the upload
+list and the size of each stored asset type before and after compression,
+without connecting. `--dry-run --remote` also lists the remote site path
+read-only and prints every file it will delete, the space it frees, and the
+free space the upload needs at its peak. The workflow's dry-run input runs
+`--dry-run --remote`.
+
+Retired routes and files are absent from the manifest, so step 4 removes any
+stale production copy:
 
 ```
 dissertation/comparison/
@@ -219,25 +252,9 @@ dissertation/excerpts/
 dissertation/glossary/
 dissertation/timeline/
 features/status-report/
-```
-
-It separately removes this internal prototype directory after a successful
-replacement deploy:
-
-```
 tools/active/dataexplorer/
-```
-
-It also removes this obsolete frontend module while leaving the surrounding
-`frontend/components/` directory intact:
-
-```
 frontend/components/RiverOfNews.js
 ```
-
-This cleanup is idempotent. Missing directories and files are treated as already removed.
-The remaining `dissertation/` pages, the top-level `faq/`, the shipped
-`features/` pages, and `tools/active/dataviz/` are not part of the cleanup list.
 
 The source under `tools/active/dataexplorer/` remains in the repository as an
 internal prototype. It still depends on a published Google Sheet and is neither

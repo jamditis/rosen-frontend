@@ -10,6 +10,7 @@ Covers the load-bearing behaviors:
 
 import sys
 import json
+import errno
 import pathlib
 from unittest.mock import MagicMock, patch
 
@@ -738,3 +739,81 @@ class TestPublicVerification:
         sftp_push._verify_live({"data/feeds/rss.xml": b"expected"})
         assert get.call_count == 2
         sleep.assert_called_once_with(15)
+
+
+class TestStoredGzipData:
+    """Data pushes use the full deploy's stored form once the host serves it."""
+
+    def _remote(self, monkeypatch, htaccess):
+        site = "/home/rosen/public_html/j/rosen-archive"
+        files = {f"{site}/data/archive-core.json": b"old raw"}
+        if htaccess is not None:
+            files[f"{site}/.htaccess"] = htaccess
+        remote = MagicMock()
+
+        def stat(path):
+            if path not in files and not path.endswith(("/data", "/feeds")):
+                raise FileNotFoundError(errno.ENOENT, "missing")
+
+        def open_(path, mode="r"):
+            if path not in files:
+                raise FileNotFoundError(errno.ENOENT, "missing")
+            handle = MagicMock()
+            handle.__enter__.return_value.read.return_value = files[path]
+            return handle
+
+        def put(local, path):
+            files[path] = pathlib.Path(local).read_bytes()
+
+        def rename(source, target):
+            files[target] = files.pop(source)
+
+        def remove(path):
+            del files[path]
+
+        remote.stat.side_effect = stat
+        remote.open.side_effect = open_
+        remote.put.side_effect = put
+        remote.posix_rename.side_effect = rename
+        remote.remove.side_effect = remove
+        monkeypatch.setattr(
+            sftp_push.remote_transfer, "connect_remote", MagicMock(return_value=remote)
+        )
+        return site, files
+
+    def test_stores_large_json_as_gzip_and_removes_the_raw_copy(
+        self, staging_dir, monkeypatch
+    ):
+        import gzip
+
+        _set_env(monkeypatch)
+        core = staging_dir / "archive-core.json"
+        core.write_text('{"records":[' + ",".join(['{"id":"R"}'] * 20000) + "]}")
+        site, files = self._remote(
+            monkeypatch, b"# rosen-archive: serve stored gzip assets\n"
+        )
+
+        assert sftp_push.push_to_production(staging_dir)["ok"] is True
+
+        assert f"{site}/data/archive-core.json" not in files
+        assert gzip.decompress(files[f"{site}/data/archive-core.json.gz"]) == (
+            core.read_bytes()
+        )
+        # Small files stay raw.
+        assert files[f"{site}/data/archive-analytics.json"] == b"{}"
+        artifacts = sftp_push._verify_live.call_args.args[0]
+        assert artifacts["data/archive-core.json"] == core.read_bytes()
+
+    @pytest.mark.parametrize("htaccess", [None, b"# older rules\n"])
+    def test_keeps_raw_json_until_the_host_serves_stored_gzip(
+        self, staging_dir, monkeypatch, htaccess
+    ):
+        _set_env(monkeypatch)
+        core = staging_dir / "archive-core.json"
+        core.write_text('{"records":[' + ",".join(['{"id":"R"}'] * 20000) + "]}")
+        site, files = self._remote(monkeypatch, htaccess)
+
+        assert sftp_push.push_to_production(staging_dir)["ok"] is True
+
+        assert files[f"{site}/data/archive-core.json"] == core.read_bytes()
+        assert not any(path.endswith(".gz") for path in files)

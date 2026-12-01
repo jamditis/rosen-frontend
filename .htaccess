@@ -9,6 +9,36 @@
     RedirectMatch 301 ^(.*/)?dissertation/faq/?(index\.html)?$ https://pressthink.org/j/rosen-archive/faq/
 </IfModule>
 
+# rosen-archive: serve stored gzip assets
+# The host disk is small, so the deploy stores large .json, .wasm and .onnx
+# files only as <name>.gz (backend/submission_runtime/compressed_assets.py).
+# A request for a missing <name> gets <name>.gz with the original type and
+# Content-Encoding: gzip, so the browser receives the same bytes at the same
+# URL. A raw file on disk always wins. The second rule runs on the rewritten
+# request and stops mod_deflate from compressing the stored bytes again.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.gz -f
+    RewriteRule ^(.+\.(?:json|wasm|onnx))$ $1.gz [L]
+    RewriteRule \.(?:json|wasm|onnx)\.gz$ - [E=no-gzip:1]
+</IfModule>
+<FilesMatch "\.json\.gz$">
+    ForceType application/json
+</FilesMatch>
+<FilesMatch "\.wasm\.gz$">
+    ForceType application/wasm
+</FilesMatch>
+<FilesMatch "\.onnx\.gz$">
+    ForceType application/octet-stream
+</FilesMatch>
+<FilesMatch "\.(?:json|wasm|onnx)\.gz$">
+    <IfModule mod_headers.c>
+        Header set Content-Encoding gzip
+        Header append Vary Accept-Encoding
+    </IfModule>
+</FilesMatch>
+
 # Give ?record= deep links record-specific metadata before the React app runs.
 # The internal rewrite keeps the public query-string URL unchanged, so the SPA
 # still opens the selected record. A second pass serves the normal archive shell
@@ -140,7 +170,7 @@
     Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://esm.sh https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://esm.sh https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; img-src 'self' data: https://images.unsplash.com https://journalism.nyu.edu https://pressthink.org; object-src 'none'; base-uri 'self'; form-action 'self'"
 
     # Add cache control headers for data files
-    <FilesMatch "\.(json)$">
+    <FilesMatch "\.json(\.gz)?$">
         Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
 </IfModule>

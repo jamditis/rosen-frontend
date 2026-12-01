@@ -19,6 +19,7 @@ import hashlib
 import json
 import logging
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -31,7 +32,7 @@ import requests
 from .artifacts import DATA_DEPLOY_JSON_FILES, data_deploy_files
 from .config import FTP_STAGING_DIR, PROJECT_ROOT
 from .record_pages import render_record_pages, validate_record_id
-from . import remote_transfer
+from . import compressed_assets, remote_transfer
 
 logger = logging.getLogger("submission_runtime.sftp_push")
 
@@ -107,9 +108,9 @@ def push_full_release(record_ids=()):
                     "error": error,
                 }
             return {"ok": True, "skipped": True, "files_pushed": 0, "error": None}
-        pages = deploy.generate_record_pages(PROJECT_ROOT)
+        deploy.generate_record_pages(PROJECT_ROOT)
         files = deploy.collect_local_files(PROJECT_ROOT)
-        result = deploy.push_files(files, PROJECT_ROOT, cfg, record_shells=pages)
+        result = deploy.push_files(files, PROJECT_ROOT, cfg, prune_remote=True)
         completed = result.get("files_pushed", 0)
         result["skipped"] = False
         if not result["ok"]:
@@ -244,6 +245,38 @@ def _atomic_upload(sftp, local: Path, remote_final: str) -> None:
         sftp.rename(remote_tmp, remote_final)
 
 
+def _remove_if_present(sftp, remote_path: str) -> None:
+    """Delete one remote file; stat first because some FTPS servers answer a
+    missing path with a generic 550."""
+    try:
+        sftp.stat(remote_path)
+    except IOError as exc:
+        if exc.errno == errno.ENOENT:
+            return
+        raise
+    sftp.remove(remote_path)
+
+
+def _host_serves_stored_gzip(sftp, site_root: str) -> bool:
+    """Return True when the live .htaccess serves <name>.gz for a missing <name>.
+
+    Stops a data push that runs before the first deploy of that rule from
+    deleting raw JSON the host could not yet serve as .gz (the public site
+    would lose its data until the deploy). The live byte check after the push
+    would catch it only after readers saw the failure. Delete this check once
+    a full deploy has published the rule; every deploy uploads .htaccess.
+    """
+    try:
+        text = _read_remote_text(
+            sftp, remote_transfer.scoped_archive_child(site_root, ".htaccess")
+        )
+    except IOError as exc:
+        if getattr(exc, "errno", None) == errno.ENOENT:
+            return False
+        raise
+    return compressed_assets.HTACCESS_MARKER in text
+
+
 def _record_site_path(remote_path: str) -> Optional[str]:
     """Return the fixed site-root parent only for the configured data dir."""
     path = PurePosixPath(remote_path)
@@ -340,12 +373,16 @@ def push_to_production(
     completed = False
     remote = None
     live_artifacts = {}
+    gz_dir = Path(tempfile.mkdtemp(prefix="rosen-data-gz-"))
 
     try:
         try:
             remote = remote_transfer.connect_remote(cfg)
         except (TypeError, ValueError, UnicodeError) as exc:
             raise _RemoteConnectionError(str(exc)) from exc
+        stored_gzip = _host_serves_stored_gzip(
+            remote, PurePosixPath(cfg["remote_path"]).parent.as_posix()
+        )
         if selected_ids:
             live_template = _read_remote_text(
                 remote,
@@ -375,7 +412,19 @@ def push_to_production(
                     parent = parent.parent
             for directory in reversed(missing_parents):
                 remote.mkdir(directory)
-            _atomic_upload(remote, local, remote_final)
+            stored = (
+                compressed_assets.compressed_copy(local, filename, gz_dir)
+                if stored_gzip
+                else None
+            )
+            if stored:
+                # Same stored form as the full deploy (compressed_assets.py).
+                _atomic_upload(remote, stored, f"{remote_final}.gz")
+                _remove_if_present(remote, remote_final)
+            else:
+                _atomic_upload(remote, local, remote_final)
+                if stored_gzip:
+                    _remove_if_present(remote, f"{remote_final}.gz")
             live_artifacts["data/" + filename] = local.read_bytes()
             pushed += 1
             logger.info(f"Pushed {filename} to {cfg['host']}:{remote_final}")
@@ -437,6 +486,7 @@ def push_to_production(
     finally:
         if remote is not None:
             remote.close()
+        shutil.rmtree(gz_dir, ignore_errors=True)
 
     if completed and error is None:
         try:

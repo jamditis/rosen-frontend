@@ -24,15 +24,15 @@ describe('retired status report (#633)', () => {
       'the upload manifest must not resurrect the retired report',
     );
     assert.match(
-      pythonTuple(deployScript, '_REMOTE_PRUNE_DIRS'),
-      /['"]features\/status-report['"]/,
+      deployScript,
+      /push_files\(files, repo_root, cfg, prune_remote=True\)/,
       'a successful full deploy must remove any stale remote copy',
     );
     assert.doesNotMatch(uploadManifest, /status-report\//,
       'the manual upload manifest must not list the retired report');
     assert.match(
       deploymentGuide,
-      /Retired routes and files removed by a full deploy[\s\S]*features\/status-report\//,
+      /Retired routes and files are absent from the manifest[\s\S]*features\/status-report\//,
       'the deployment guide must document the remote cleanup',
     );
   });

@@ -13,6 +13,8 @@ export const DEFAULT_ARTIFACT_PATHS = Object.freeze([
   'version.json',
   'index.html',
   'data/archive-core.json',
+  // Stored as .gz on the host; proves the .htaccess serves the right type.
+  'frontend/vendor/sql-wasm-1.10.3.wasm',
   'frontend/sw.js',
   'frontend/services/cacheConfig.js',
   'data/archive-data.json',
@@ -91,8 +93,12 @@ export async function verifyLiveArtifacts({
             'Cache-Control': 'no-cache',
           },
         });
+        const contentType = response.headers?.get?.('content-type') ?? '';
         if (!response.ok) {
           lastFailure = `HTTP ${response.status}`;
+        } else if (relativePath.endsWith('.wasm') && !contentType.startsWith('application/wasm')) {
+          // WebAssembly.instantiateStreaming refuses any other type.
+          lastFailure = `content type ${contentType || 'missing'} is not application/wasm`;
         } else {
           const liveBytes = Buffer.from(await response.arrayBuffer());
           const liveDigest = sha256(liveBytes);

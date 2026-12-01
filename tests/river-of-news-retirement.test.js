@@ -18,7 +18,7 @@ test('globally loaded discovery assets no longer carry River code or CSS', () =>
 
 test('deployment and current-status contracts retire stale public bytes', () => {
   const deploy = read('backend/scripts/deploy_full_site.py');
-  assert.match(deploy, /_REMOTE_PRUNE_FILES:[\s\S]*frontend\/components\/RiverOfNews\.js/);
-  assert.match(deploy, /for relpath in remote_prune_files:[\s\S]*_remove_remote_file/);
+  assert.match(deploy, /push_files\(files, repo_root, cfg, prune_remote=True\)/);
+  assert.match(read('DEPLOYMENT.md'), /absent from the manifest[\s\S]*frontend\/components\/RiverOfNews\.js/);
   assert.match(read('docs/feature-audit/CURRENT_STATUS.md'), /## River of News[\s\S]*Issue #584/);
 });
