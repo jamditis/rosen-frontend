@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T03:54:56.529Z",
+  "generated": "2026-12-01T04:03:16.464Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -685175,7 +685175,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "W1270"
+      ]
     },
     {
       "id": "TUMBLR-00019",
@@ -685622,7 +685625,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0158",
+        "W1268",
+        "O0179"
+      ]
     },
     {
       "id": "RECORD-00947",
@@ -686046,7 +686053,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0002",
+        "P0762",
+        "W1269"
+      ]
     },
     {
       "id": "TUMBLR-00006",
@@ -686095,7 +686106,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "W1269",
+        "O0115",
+        "P2724"
+      ]
     },
     {
       "id": "RECORD-00914",
@@ -687645,7 +687661,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2515",
+        "O0034"
+      ]
     },
     {
       "id": "RECORD-00774",
@@ -687925,7 +687945,14 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O0015",
+        "P2725",
+        "P0109",
+        "O2254"
+      ]
     },
     {
       "id": "TUMBLR-00008",
@@ -691951,7 +691978,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C0614",
+        "P0005",
+        "O0179"
+      ]
     },
     {
       "id": "TUMBLR-00050",
@@ -691977,7 +692008,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "W1039",
+        "P0290",
+        "P0010",
+        "O0179"
+      ]
     },
     {
       "id": "TUMBLR-00048",
@@ -692002,7 +692039,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P1225",
+        "O2255",
+        "W1271"
+      ]
     },
     {
       "id": "TUMBLR-00037",
@@ -692090,7 +692132,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005"
+      ]
     },
     {
       "id": "TUMBLR-00040",
@@ -692116,7 +692161,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "W1039",
+        "P0290"
+      ]
     },
     {
       "id": "TUMBLR-00041",
@@ -692141,7 +692190,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2726"
+      ]
     },
     {
       "id": "TUMBLR-00042",
@@ -692165,7 +692217,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P2726"
+      ]
     },
     {
       "id": "TUMBLR-00043",
@@ -692193,7 +692248,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "P0005",
+        "W1043",
+        "O0033",
+        "C1047"
+      ]
     },
     {
       "id": "TUMBLR-00044",
@@ -692219,7 +692279,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0179",
+        "P0005",
+        "P1225"
+      ]
     },
     {
       "id": "TUMBLR-00045",
@@ -692242,7 +692306,13 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0049",
+        "P0005",
+        "O0033",
+        "O0456",
+        "O0179"
+      ]
     },
     {
       "id": "TUMBLR-00046",
@@ -692266,7 +692336,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C1331",
+        "P0005",
+        "O0179"
+      ]
     },
     {
       "id": "TUMBLR-00047",
@@ -692293,7 +692367,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C1200",
+        "P0005",
+        "O0179"
+      ]
     },
     {
       "id": "RECORD-00893",
@@ -805809,6 +805887,116 @@
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00917",
       "totalMentions": 1
+    },
+    {
+      "id": "W1268",
+      "type": "Work",
+      "name": "The Euro Crisis Song",
+      "normalizedName": "the euro crisis song",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00002",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1269",
+      "type": "Work",
+      "name": "My Water’s On Fire Tonight (The Fracking Song)",
+      "normalizedName": "my water’s on fire tonight (the fracking song)",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00004",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2724",
+      "type": "Person",
+      "name": "Abrahm Lustgarten",
+      "normalizedName": "abrahm lustgarten",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00004",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2725",
+      "type": "Person",
+      "name": "Feisal Abdul Rauf",
+      "normalizedName": "feisal abdul rauf",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00009",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2254",
+      "type": "Organization",
+      "name": "Park51",
+      "normalizedName": "park51",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00009",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1270",
+      "type": "Work",
+      "name": "The Studio 20 @ NYU Explainer",
+      "normalizedName": "the studio 20 @ nyu explainer",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00020",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2726",
+      "type": "Person",
+      "name": "Dean Olsher",
+      "normalizedName": "dean olsher",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00041",
+      "totalMentions": 1
+    },
+    {
+      "id": "C1331",
+      "type": "Concept",
+      "name": "Mindcasting",
+      "normalizedName": "mindcasting",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00046",
+      "totalMentions": 1
+    },
+    {
+      "id": "W1271",
+      "type": "Work",
+      "name": "Heart of the City",
+      "normalizedName": "heart of the city",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00048",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2255",
+      "type": "Organization",
+      "name": "Black Entertainment Television",
+      "normalizedName": "black entertainment television",
+      "role": "",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "TUMBLR-00048",
+      "totalMentions": 1
     }
   ],
   "entityRedirects": {
@@ -808868,6 +809056,7 @@
     "About.Com",
     "About.com",
     "Abraham Lincoln",
+    "Abrahm Lustgarten",
     "Abrams Institute",
     "Absence of constraint",
     "Absence of weak phrasing",
@@ -811052,6 +811241,7 @@
     "Birx interview",
     "Birx sources",
     "Black Americans",
+    "Black Entertainment Television",
     "Black Friday coverage",
     "Black Lives Matter",
     "Black Saturday",
@@ -813643,6 +813833,7 @@
     "Dean Esmay",
     "Dean Landsman",
     "Dean Luk",
+    "Dean Olsher",
     "Dean Primer: Six PressThink Posts on How to Understand the Dean Movement",
     "Dean Scream",
     "Dean Singleton",
@@ -815485,6 +815676,7 @@
     "Feeling that part in blue more and more every day",
     "Feels like I have received this tweet 1,000+ times",
     "Feels to me like the beginning of a long trail of give-ups",
+    "Feisal Abdul Rauf",
     "Felicia Sonmez",
     "Felicity Barringer",
     "Felix Salmon",
@@ -817423,6 +817615,7 @@
     "Hearst",
     "Hearst Television",
     "Hearst Texas Newspapers",
+    "Heart of the City",
     "Heat of what sort?",
     "Heated newsletter",
     "Heather Armstrong",
@@ -827135,6 +827328,7 @@
     "My Simple Fix for the Messed Up Sunday Shows",
     "My Simple Fix for the Sunday Shows",
     "My WHCA? I am not a member. I'm a critic of...",
+    "My Water’s On Fire Tonight (The Fracking Song)",
     "My add: they will \"create as much informational chaos as they can so that it...",
     "My advice for the News & Record",
     "My advice is similar",
@@ -830443,6 +830637,7 @@
     "Paris Peace Conference",
     "Paris, France",
     "Parity Product",
+    "Park51",
     "Parker Higgens",
     "Parker Molloy",
     "Parler",
@@ -838532,6 +838727,7 @@
     "The End of Mass",
     "The End of the Modern Era",
     "The Era of Omniscience is Over",
+    "The Euro Crisis Song",
     "The Everett Herald",
     "The Executioner's Song",
     "The Ezra Klein Show",
@@ -846360,6 +846556,7 @@
     "aberrant standards",
     "abortion coverage",
     "about pages",
+    "abrahm lustgarten",
     "absence in news",
     "absentee ballot",
     "absolutism in language",
@@ -847726,6 +847923,7 @@
     "bizarre statement",
     "bizarre story",
     "black community",
+    "black entertainment television",
     "black journalists",
     "blame",
     "blame and accountability",
@@ -850011,6 +850209,7 @@
     "dealing with propaganda",
     "dean",
     "dean baquet",
+    "dean olsher",
     "death cult",
     "death penalty opinion",
     "death toll projections",
@@ -852274,6 +852473,7 @@
     "feedback mechanisms",
     "feeding trolls",
     "feigned surprise",
+    "feisal abdul rauf",
     "fellowship",
     "felony counts",
     "female journalists",
@@ -853033,6 +853233,7 @@
     "hearings",
     "hearken",
     "hearsay",
+    "heart of the city",
     "heartbreaking",
     "heat",
     "heated reaction",
@@ -857898,6 +858099,7 @@
     "military vets comments",
     "militias",
     "mind bending",
+    "mindcasting",
     "mindless journalism",
     "mindless partisanship",
     "minds changed",
@@ -858118,6 +858320,7 @@
     "muting",
     "mutual bafflement",
     "mutual blame",
+    "my water’s on fire tonight (the fracking song)",
     "mystery generation",
     "myth-making",
     "mythmaking",
@@ -859982,6 +860185,7 @@
     "pardon plans",
     "parent company statements",
     "parenting",
+    "park51",
     "parking tickets",
     "parliament",
     "parliamentary inquiry",
@@ -865464,6 +865668,7 @@
     "the big lie",
     "the bro or the row",
     "the conversation",
+    "the euro crisis song",
     "the hindu",
     "the idea race",
     "the masses",
@@ -865472,6 +865677,7 @@
     "the public",
     "the public notebook",
     "the role of the press",
+    "the studio 20 @ nyu explainer",
     "the view from nowhere",
     "the vivisectors",
     "the volk",

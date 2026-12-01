@@ -31,6 +31,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assertNoPendingCapture } from '../lib/pending-capture.js';
+import { parse } from 'csv-parse/sync';
 import { loadCsv, renderCsv, serializeRecord, verifyEdit } from '../lib/csv-record-surgery.js';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -132,7 +133,9 @@ async function main() {
     console.log('Nothing to change: this batch is already applied.');
     return;
   }
-  const retired = loadCsv(readFileSync(MERGES_PATH, 'utf-8')).entries.map((entry) => entry.record.retired_id);
+  // Read only, never rewritten, and LF-delimited unlike the CRLF tables, so a
+  // plain parse is enough; the byte-preserving loader expects CRLF records.
+  const retired = parse(readFileSync(MERGES_PATH, 'utf-8'), { columns: true }).map((row) => row.retired_id);
   const { newEntities, newRows } = planBatch(ROWS, {
     records: recordTexts,
     entities: entities.entries.map((entry) => entry.record),
