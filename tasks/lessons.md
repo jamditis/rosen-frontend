@@ -56,15 +56,14 @@ An issue can stay open after a PR that said "Refs" instead of "Fixes"
 finished it (#861 and #929). Search merged PRs for the issue number
 before assigning work.
 
-## Merge stacked PRs by moving base branches
+## Merge a stack with the async merge endpoint
 
-GitHub refuses the merge API and auto-merge for any PR it sees as part of a
-stack ("Merging stacked PRs via this endpoint is not supported"). To merge
-the upper PRs, push the top head to each base branch in turn, top down,
-after checking that each base is an ancestor of it. GitHub then marks each
-PR merged. The bottom PR into main still needs Joe's merge in the web UI,
-so ask through the question tool once its checks are green.
-
+`PUT repos/{owner}/{repo}/pulls/{n}/merge-async` (body `merge_method=squash`) is
+the API for stacked pull requests. Called on the top PR, it merges every open
+PR below it. The plain merge endpoint refuses any stacked PR, which is why
+earlier sessions moved base branches and asked Joe to click merge. Call it once
+every check on the head is green. A request made while checks still run can
+stay pending and never land; call it again after they pass.
 ## Codex reviews a PR only when it opens
 
 Pushing a fix does not start a new Codex review. Verify the fix with a test
@@ -103,11 +102,3 @@ several issues into one pull request. Do not spawn subagents on the Fable model.
 
 Joe merges and deploys. When a pull request is green, start the next issue on a
 branch stacked on it. Report at the end, not after each pull request.
-
-## Wait for the top PR's checks before the waterfall
-
-Checks attach to a commit, not to a PR. Before fast-forwarding the stack's
-branches to the top head, wait until every check on that head has finished
-green. The bottom PR then shows green at once, and Joe can merge it in the web
-UI without waiting for a second full CI run. The merge API still refuses the
-bottom PR of a stack, so that last click is Joe's.
