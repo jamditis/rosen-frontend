@@ -4,17 +4,17 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "dd79b7805c903bc82d4b0d58cef5bf326d02e2da",
+    "commit": "ff57e0d0f970fe75c25246e44befc2defbd4c29d",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
       {
         "path": "data/archive_records-public.csv",
-        "sha256": "491edf4688af78b80b38e583fbbe74b661b097b5beb0e75600728b0cd6583c5b"
+        "sha256": "9209f3b4bde916603fdf57cc45b4dd3ce3049baaeb6767d1ad183c6692990042"
       },
       {
         "path": "data/social_posts.csv",
-        "sha256": "abb3d50e375a92ff19d7ef5cd20c1c69f33d250917b9f6051636e6a9600d95c5"
+        "sha256": "4bf5ee001a137dbee61730c215492db8f77566503a33709f686384d1d9786cba"
       },
       {
         "path": "data/extracted_entities.csv",
@@ -26,19 +26,19 @@
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "b14db8c6782e0095ca6f1d0abd36bfa9c6d9acce0e07b0484f7fcf52ab66bfb3"
+        "sha256": "fe461126ce6dcf1e1b30c980ba1fe66c47c2b35ee1958664c52a744df13ac4f2"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "0612027c060cc6f6d5e70aefece18b249ee89c71a711194cd7874ec5ec54ddd6"
+        "sha256": "7b3d9ddd062d71c09c2edb93c8e6e7367d624ce107b678b5ec450ee7e8116961"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "4fcf142405e3dc71c68d750fd57dd2e9bc3b1e0a211d140a44cba976d70a9b3a"
+        "sha256": "4e2daf528b3b4abe7f1b20a110937c15438bd586b1164db20089b44682d4b224"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "79be1426b7a17a30f994c0c341f737526e04e603435a8c4e7b3dcea7bdecec74"
+        "sha256": "8a713806af5c9877566511ade0a947c42bada2d05bc51c79969a52b731df9983"
       },
       {
         "path": "data/authored-excerpts.csv",
