@@ -4,13 +4,13 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "e609db53060b08e5d4ca324f172a625550d6b87e",
+    "commit": "ba25e6466bf601a66d9e7b07137b7c6c0d77a57e",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
       {
         "path": "data/archive_records-public.csv",
-        "sha256": "f3e290abc5b923136a74824e221e3e07b07c71542c1e3704afc106fa107a356e"
+        "sha256": "abc1a50f24a09c5f9a73aec15844895af10f00dc28d9249717ca73ede1ffa8ee"
       },
       {
         "path": "data/social_posts.csv",
@@ -26,19 +26,19 @@
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "46d00632d6f6e9e6727bd784b8a0ae36d3a9e7b956ebc57f7c52724af49895bd"
+        "sha256": "eb8ad6c57d48f9535ce46a441e89eda1bb21eddb08325e3462bf216e31e79c83"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "446f24a55c3c06bc0f6443d88151886a2841addb6dc2508fcc990e01c4cbca40"
+        "sha256": "c372e5ff0baebfb9f6dae1e3947396edde00e646459c2f440801adac9ec9944b"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "38f2c65304dd156cd71d933037cc8a433c1d2ecb929e20c226ef85908a18c6c0"
+        "sha256": "96cd937c745cd61a7732991dd6b38ad7a4c7c55b6bf2327dc61fac7e0f011cca"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "e6dc8904ee862c3be51b5657c45b777a66abba987f6fcb6dbfeeb949f36bdb8e"
+        "sha256": "69a441728412110c9612cf4a02e73543f426e55422780b1485640151a3d49061"
       },
       {
         "path": "data/authored-excerpts.csv",
@@ -4658,8 +4658,8 @@
       },
       "raw_text": {
         "total": 1218,
-        "present": 1200,
-        "missing": 18
+        "present": 1198,
+        "missing": 20
       },
       "summary": {
         "total": 1218,
@@ -5314,8 +5314,8 @@
       ]
     },
     "embedded_candidates": {
-      "records": 91,
-      "matches": 4174,
+      "records": 89,
+      "matches": 4070,
       "evidence": [
         {
           "record_id": "RECORD-00340",
@@ -15356,526 +15356,6 @@
           "record_id": "RECORD-00730",
           "field": "raw_text",
           "value": "http://web.archive.org/web/20100304165015im_/http://www.niemanlab.org/images/jayrosennyttweet.png"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258*/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/http://eepurl.com/tP4Cn"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/http://web.archive.org/screenshot/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/http://www.njpublicradio.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://newsroom.ap.org/detail/APTOPIXElection2020Trump/237b851463b44e3382ddb3f397f613dd/photo?Query=town%20AND%20hall&mediaType=photo&sortBy=arrivaldatetime:desc&dateRange=Anytime&totalCount=17560&cu"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://pledge3.wnyc.org/donate/otm/onestep/?ref=button-donate-to-our-show"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://pledge3.wnyc.org/donate/otm/onestep/?ref=button-donate-to-our-show"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://twitter.com/WNYCStudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://twitter.com/onthemedia"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://wnycstudios.zendesk.com/hc/en-us"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.facebook.com/OnTheMedia"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.facebook.com/WNYCStudios/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.gothamist.com/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.newsounds.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.thegreenespace.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnyc.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnyc.org/press/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnyc.org/terms/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/people/brooke-gladstone/"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#close"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wnycstudios.org/podcasts/otm/segments/journalists-should-be-emergency-mode-on-the-media#expand"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.wqxr.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258/https://www.youtube.com/channel/UCrTWMuZyAIRP_IRxfO20k3w/videos"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258im_/https://media.wnyc.org/i/200/200/c/85/1/onthemedia.png"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258im_/https://media.wnyc.org/i/200/200/c/85/1/onthemedia.png"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258im_/https://media.wnyc.org/i/216/116/l/85/1/dark_at_2x.png"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20201017234258im_/https://media.wnyc.org/i/800/0/l/85/2020/10/trumptownhall.jpg"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "https://archive.org/account/login.php"
-        },
-        {
-          "record_id": "RECORD-00733",
-          "field": "raw_text",
-          "value": "https://archive.org/details/save-page-now"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/*/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/http://eepurl.com/tP4Cn"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/http://web.archive.org/screenshot/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/http://www.njpublicradio.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://pledge3.wnyc.org/donate/otm/onestep/?ref=button-donate-to-our-show"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://pledge3.wnyc.org/donate/otm/onestep/?ref=button-donate-to-our-show"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://pledge3.wnyc.org/donate/studios/onestep/?ref=button-studios-nav"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://twitter.com/WNYCStudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://twitter.com/onthemedia"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://wnycstudios.zendesk.com/hc/en-us"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.facebook.com/OnTheMedia"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.facebook.com/WNYCStudios/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.gothamist.com/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.newsounds.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.thegreenespace.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnyc.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnyc.org/press/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnyc.org/terms/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/people/brooke-gladstone/"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#close"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era#expand"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.wqxr.org/?utm_medium=partnersite&utm_campaign=brandheader&utm_source=wnycstudios"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847/https://www.youtube.com/channel/UCrTWMuZyAIRP_IRxfO20k3w/videos"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847im_/https://media.wnyc.org/i/200/200/c/85/1/onthemedia.png"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847im_/https://media.wnyc.org/i/200/200/c/85/1/onthemedia.png"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847im_/https://media.wnyc.org/i/216/116/l/85/1/dark_at_2x.png"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210123122847im_/https://media.wnyc.org/i/800/0/l/85/2021/01/AP21020478404301_QOjuKIr.jpg"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210127050823/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20210420233404/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "http://web.archive.org/web/20220521193949/https://www.wnycstudios.org/podcasts/otm/segments/what-press-have-and-should-have-learned-trump-era"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "https://archive.org/account/login.php"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "https://archive.org/details/archiveteam"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "https://archive.org/details/archiveteam_urls"
-        },
-        {
-          "record_id": "RECORD-00734",
-          "field": "raw_text",
-          "value": "https://web.archive.org/"
         },
         {
           "record_id": "RECORD-00736",

@@ -2,7 +2,7 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `e609db53060b08e5d4ca324f172a625550d6b87e` (input files clean)
+Input commit: `ba25e6466bf601a66d9e7b07137b7c6c0d77a57e` (input files clean)
 
 ## Record reconciliation
 
@@ -39,7 +39,7 @@ Classification is `first_match`; every omitted source row appears in exactly one
 | Field | Curated source | Social source | Runtime |
 | --- | --- | --- | --- |
 | url | 0 / 1,218 | 38 / 30,219 | 0 / 27,061 |
-| raw text | 18 / 1,218 | 5 / 30,219 | Not shipped by design |
+| raw text | 20 / 1,218 | 5 / 30,219 | Not shipped by design |
 | summary | 0 / 1,218 | 30,159 / 30,219 | 0 / 27,061 |
 | tags | 501 / 1,218 | 10,002 / 30,219 | 8,876 / 27,061 |
 | concepts | 266 / 1,218 | 29,720 / 30,219 | 25,647 / 27,061 |
@@ -74,7 +74,7 @@ Source: 31,389 unique external URLs across 123 hosts; 38 rows have no URL.
 
 Runtime: 27,060 unique external URLs across 123 hosts; 0 rows have no URL.
 
-Preservation link evidence appears in 6 source records. Another 91 records contain archive.org candidates only in prose fields.
+Preservation link evidence appears in 6 source records. Another 89 records contain archive.org candidates only in prose fields.
 
 ## Comparison with the 2026-07-22 baseline
 
