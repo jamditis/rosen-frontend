@@ -2,16 +2,16 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `d1e8dbd501c914f23edd23a7a8f0a7d10360b747` (input files clean)
+Input commit: `dd79b7805c903bc82d4b0d58cef5bf326d02e2da` (input files clean)
 
 ## Record reconciliation
 
 | Group | Source | Published source rows | Filtered |
 | --- | --- | --- | --- |
-| Curated | 1,221 | 1,221 | 0 |
+| Curated | 1,218 | 1,218 | 0 |
 | Social | 30,219 | 25,832 | 4,387 |
 
-Runtime total: 27,064 records, including 10 generated thread containers and 1 injected record.
+Runtime total: 27,061 records, including 10 generated thread containers and 1 injected record.
 
 ### Social source and runtime by platform
 
@@ -38,21 +38,21 @@ Classification is `first_match`; every omitted source row appears in exactly one
 
 | Field | Curated source | Social source | Runtime |
 | --- | --- | --- | --- |
-| url | 0 / 1,221 | 38 / 30,219 | 0 / 27,064 |
-| raw text | 19 / 1,221 | 5 / 30,219 | Not shipped by design |
-| summary | 0 / 1,221 | 30,159 / 30,219 | 0 / 27,064 |
-| tags | 501 / 1,221 | 10,002 / 30,219 | 8,876 / 27,064 |
-| concepts | 266 / 1,221 | 29,720 / 30,219 | 25,647 / 27,064 |
-| quote | 227 / 1,221 | 4,408 / 30,219 | 5 / 27,064 |
-| related ids | 505 / 1,221 | 22,147 / 30,219 | 25,996 / 27,064 |
+| url | 0 / 1,218 | 38 / 30,219 | 0 / 27,061 |
+| raw text | 18 / 1,218 | 5 / 30,219 | Not shipped by design |
+| summary | 0 / 1,218 | 30,159 / 30,219 | 0 / 27,061 |
+| tags | 501 / 1,218 | 10,002 / 30,219 | 8,876 / 27,061 |
+| concepts | 266 / 1,218 | 29,720 / 30,219 | 25,647 / 27,061 |
+| quote | 227 / 1,218 | 4,408 / 30,219 | 5 / 27,061 |
+| related ids | 505 / 1,218 | 22,147 / 30,219 | 25,996 / 27,061 |
 
 ## Graph coverage
 
-Entities: 7,486 source, 7,486 runtime. Relationship assertions: 11,202.
+Entities: 7,479 source, 7,479 runtime. Relationship assertions: 11,184.
 
 | Group | Source rows | Source rows with assertions | Assertions | Published rows | Published rows with assertions |
 | --- | --- | --- | --- | --- | --- |
-| Curated | 1,221 | 1,056 | 11,190 | 1,221 | 1,056 |
+| Curated | 1,218 | 1,053 | 11,172 | 1,218 | 1,053 |
 | Social | 30,219 | 12 | 12 | 25,832 | 12 |
 
 ### Reference findings
@@ -70,9 +70,9 @@ Entities: 7,486 source, 7,486 runtime. Relationship assertions: 11,202.
 
 ## URL and preservation inventory
 
-Source: 31,392 unique external URLs across 124 hosts; 38 rows have no URL.
+Source: 31,389 unique external URLs across 123 hosts; 38 rows have no URL.
 
-Runtime: 27,063 unique external URLs across 124 hosts; 0 rows have no URL.
+Runtime: 27,060 unique external URLs across 123 hosts; 0 rows have no URL.
 
 Preservation link evidence appears in 6 source records. Another 91 records contain archive.org candidates only in prose fields.
 
@@ -82,15 +82,15 @@ Baseline data commit: `5d3d5351346a9712de4f54d95e69ba0f410c6efd`.
 
 | Metric | 2026-07-22 | Current | Delta |
 | --- | --- | --- | --- |
-| curated source | 1,029 | 1,221 | +192 |
+| curated source | 1,029 | 1,218 | +189 |
 | social source | 29,747 | 30,219 | +472 |
-| published curated source | 950 | 1,221 | +271 |
+| published curated source | 950 | 1,218 | +268 |
 | published social source | 25,657 | 25,832 | +175 |
 | generated thread containers | 8 | 10 | +2 |
 | injected records | 1 | 1 | 0 |
-| published total | 26,616 | 27,064 | +448 |
-| entities | 8,150 | 7,486 | -664 |
-| relationships | 12,556 | 11,202 | -1,354 |
+| published total | 26,616 | 27,061 | +445 |
+| entities | 8,150 | 7,479 | -671 |
+| relationships | 12,556 | 11,184 | -1,372 |
 
 - PR #751 verified the previously held curated batch and regenerated the runtime corpus.
 - PR #751 also reconciled filtered social rows, first mentions, orphan entities, and relationship mappings, so graph totals intentionally differ from the baseline.
