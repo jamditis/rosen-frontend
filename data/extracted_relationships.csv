@@ -500,7 +500,6 @@ RECORD-00066_REL_007,RECORD-00066,C0047,Public Journalism,Expands On,C0096,Polit
 RECORD-00067_REL_003,RECORD-00067,C0047,Public Journalism,Discusses,O0050,The press,"Rosen argues, journalists need to repair the disconnect between the press and the public",0.9,2025-10-22
 RECORD-00067_REL_004,RECORD-00067,O0050,The press,Criticizes,O0196,Tabloid Television,Rather than compete with tabloid television...,0.8,2025-10-22
 RECORD-00067_REL_005,RECORD-00067,O0050,The press,Discusses,C0047,Public Journalism,"journalists need to repair the disconnect between the press and the public; regarding political coverage in particular, journalists must reshape the narrative of public life",0.9,2025-10-22
-RECORD-00068_REL_001,RECORD-00068,W0056,Running Records for Classroom Teachers,Discusses,C0097,Running records,Running Records for Classroom Teachers introduces key ideas about using Running records,0.9,2025-10-22
 RECORD-00070_REL_001,RECORD-00070,P0128,Dan Gillmor,Discusses,C0098,The people formerly known as the audience,"The ""former audience"" is Dan Gillmor's term for us.",0.9,2025-10-22
 RECORD-00070_REL_002,RECORD-00070,P0010,Jeff Jarvis,Discusses,C0098,The people formerly known as the audience,"Jeff Jarvis, a former media executive, has written a law about us.",0.9,2025-10-22
 RECORD-00070_REL_003,RECORD-00070,C0098,The people formerly known as the audience,Criticizes,O0198,National Association of Theater Owners,The people formerly known as the audience… criticizes the view of John Fithian (National Association of Theater Owners) who called them 'eyeballs'.,0.8,2025-10-22
@@ -3156,15 +3155,6 @@ RECORD-00386_REL_009,RECORD-00386,O0616,Baristanet,Mentions,L0120,"Montclair, N.
 RECORD-00386_REL_010,RECORD-00386,P0005,Jay Rosen,Mentions,O0002,The New York Times,Carr wrote about Assignment Zero in the New York Times,0.6,2025-10-22
 RECORD-00386_REL_012,RECORD-00386,P0883,Debbie Galant,Mentions,P0008,Josh Marshall,Debbie Galant was inspired by 'Conductor Josh’s' experiment,0.8,2025-10-22
 RECORD-00386_REL_013,RECORD-00386,P0883,Debbie Galant,Mentions,O1161,Assignment Zero,Galant will be working on Assignment Zero’s transit-traffic crowdsourcing story.,0.9,2025-10-22
-RECORD-00387_REL_001,RECORD-00387,C0231,"He Said, She Said Journalism",Discusses,O0002,The New York Times,"Discusses the New York Times' use of 'he said, she said' journalism",0.9,2025-10-22
-RECORD-00387_REL_002,RECORD-00387,O0002,The New York Times,Mentions,P1591,Hank Greenberg,The New York Times covered Mr. Greenberg,0.8,2025-10-22
-RECORD-00387_REL_003,RECORD-00387,P1592,Ryan Chittum,Criticizes,O0002,The New York Times,Ryan Chittum criticized The New York Times' story for offering no analysis.,0.9,2025-10-22
-RECORD-00387_REL_004,RECORD-00387,W0453,The Audit,Published In,O0358,Columbia Journalism Review,The Audit column for Columbia Journalism Review,1.0,2025-10-22
-RECORD-00387_REL_006,RECORD-00387,C0480,Regression toward a phony mean,Originated By,P0177,Paul Taylor,Regression toward a phony mean... explained by Paul Taylor,0.9,2025-10-22
-RECORD-00387_REL_007,RECORD-00387,P1594,Ron Fournier,Affiliated With,O0024,Associated Press,Ron Fournier... at the AP's Washington bureau.,1.0,2025-10-22
-RECORD-00387_REL_008,RECORD-00387,O0024,Associated Press,Discusses,C0231,"He Said, She Said Journalism","In other words, we can’t skate by on he said, she said any more",0.8,2025-10-22
-RECORD-00387_REL_009,RECORD-00387,C0231,"He Said, She Said Journalism",Mentions,C0140,False Balance,"Any good blogger, competing journalist or alert press critic can spot and publicize false balance...",0.8,2025-10-22
-RECORD-00387_REL_010,RECORD-00387,P1595,Edmund L. Andrews,Affiliated With,O0002,The New York Times,Times reporter Edmund L. Andrews,1.0,2025-10-22
 RECORD-00388_REL_001,RECORD-00388,W0454,Tea Party Lights Fuse for Rebellion on Right,Published In,O0002,The New York Times,A recent article in the New York Times: Tea Party Lights Fuse for Rebellion on Right.,1.0,2025-10-22
 RECORD-00388_REL_002,RECORD-00388,P1597,David Barstow,Affiliated With,O0002,The New York Times,Reporter David Barstow spent five months reporting and researching the Tea Party phenomenon,1.0,2025-10-22
 RECORD-00388_REL_003,RECORD-00388,P1597,David Barstow,Discusses,E0159,Tea Party phenomenon,David Barstow spent five months reporting and researching the Tea Party phenomenon.,1.0,2025-10-22
@@ -7990,14 +7980,6 @@ RECORD-00776_REL_005,RECORD-00776,O0173,De Correspondent,Affiliated With,W0925,M
 RECORD-00776_REL_006,RECORD-00776,W0925,Membership Puzzle Project,Discusses,C1052,Membership model in journalism,spread successful membership models to journalists across the country,1,2026-05-27
 RECORD-00776_REL_007,RECORD-00776,W0925,Membership Puzzle Project,Discusses,C1085,Audience engagement,develop innovations in audience engagement,1,2026-05-27
 RECORD-00776_REL_008,RECORD-00776,C1052,Membership model in journalism,Originated By,O0173,De Correspondent,De Correspondent's first ambassador in the United States,0.7,2026-05-27
-RECORD-00777_REL_001,RECORD-00777,C1037,Thin legitimacy,Criticizes,O0076,Facebook,"When you sign up for a Facebook account, you have to agree to this long list that most people don't read. That's thin legitimacy.",1,2026-05-27
-RECORD-00777_REL_002,RECORD-00777,C1037,Thin legitimacy,Discusses,C1038,Thick legitimacy,Thick legitimacy is when you really understand the deal.,1,2026-05-27
-RECORD-00777_REL_003,RECORD-00777,C1038,Thick legitimacy,Discusses,O0076,Facebook,"they may realize that thick legitimacy is what they need to keep operating, because people trust Facebook",0.9,2026-05-27
-RECORD-00777_REL_004,RECORD-00777,O0033,PressThink,Affiliated With,O1313,New York University,New York University journalism professor Jay Rosen. He runs the Web site PressThink.org,1,2026-05-27
-RECORD-00777_REL_005,RECORD-00777,P0244,Judy Woodruff,Affiliated With,O1381,PBS Newshour,JUDY WOODRUFF: Now to another in our Brief But Spectacular series,1,2026-05-27
-RECORD-00777_REL_006,RECORD-00777,W0048,Brief But Spectacular,Published In,O1381,PBS Newshour,"another in our Brief But Spectacular series, where we ask interesting people to share their passions",1,2026-05-27
-RECORD-00777_REL_007,RECORD-00777,C1087,Social Media as News Source,Discusses,O0076,Facebook,Facebook doesn't have an editor in chief -- so it's up to consumers to be selective about their news sources,0.9,2026-05-27
-RECORD-00777_REL_008,RECORD-00777,C1086,Democracy as Participation,Discusses,C1087,Social Media as News Source,"Choosing serious journalism is related to an even more serious choice we have, which is choosing to continue to be a democracy.",0.8,2026-05-27
 RECORD-00782_REL_001,RECORD-00782,W0067,Network,Mentions,P0554,Howard Beale,"It's from the 1976 film Network, which is about a crazed television newsman named Howard Beale who begins to act out his craziness on the air.",1,2026-05-27
 RECORD-00782_REL_002,RECORD-00782,W0067,Network,Discusses,C1089,Audience atomization,the filmmakers are showing us what the mass audience was: a particular way of arranging and connecting people in space... they are 'atomized.',0.9,2026-05-27
 RECORD-00782_REL_003,RECORD-00782,W0933,The Structural Transformation of the Public Sphere,Originated By,P2118,Jürgen Habermas,Jurgen Habermas's Structural Transformation of the Public Sphere.,1,2026-05-27

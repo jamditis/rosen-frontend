@@ -86,14 +86,14 @@ Configured in `frontend/constants.js` via `DATA_CONFIG`.
 
 ### Source CSV files
 
-Source-row snapshot checked against repository data on **2026-11-30**. The [stewardship census](data/stewardship-census.md) distinguishes source rows from published records: 1,221 curated records, 25,832 published social source records, 10 generated social thread containers, and 1 dissertation make up the 27,064 published records.
+Source-row snapshot checked against repository data on **2026-12-01**. The [stewardship census](data/stewardship-census.md) distinguishes source rows from published records: 1,218 curated records, 25,832 published social source records, 10 generated social thread containers, and 1 dissertation make up the 27,061 published records.
 
 | File | Rows | Contents |
 |------|------|----------|
-| `data/archive_records-public.csv` | 1,221 | Curated archive records (992 RECORD, 137 TUMBLR, 82 CLIP, 10 THREAD). Multiline text means file line counts are not record counts. |
+| `data/archive_records-public.csv` | 1,218 | Curated archive records (989 RECORD, 137 TUMBLR, 82 CLIP, 10 THREAD). Multiline text means file line counts are not record counts. |
 | `data/social_posts.csv` | 30,219 | Twitter, Bluesky, and Mastodon source posts; some are filtered from publication |
-| `data/extracted_entities.csv` | 7,486 | Named entities (people, orgs, concepts) |
-| `data/extracted_relationships.csv` | 11,202 | Entity-to-entity assertions with source-record provenance |
+| `data/extracted_entities.csv` | 7,479 | Named entities (people, orgs, concepts) |
+| `data/extracted_relationships.csv` | 11,184 | Entity-to-entity assertions with source-record provenance |
 | `data/authored-excerpts.csv` | 17 | Optional summary overrides keyed by record ID; nonblank entries replace the record summary |
 | `data/entity-merges.csv` | 18 | Retired entity IDs and the canonical ID each was merged into; exported as `entityRedirects` in `archive-entities.json` |
 

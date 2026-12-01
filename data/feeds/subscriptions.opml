@@ -2,7 +2,7 @@
 <opml version="2.0">
   <head>
     <title>Jay Rosen's Internet Archive - RSS Subscriptions</title>
-    <dateCreated>Tue, 01 Dec 2026 01:48:28 GMT</dateCreated>
+    <dateCreated>Tue, 01 Dec 2026 02:37:00 GMT</dateCreated>
     <docs>http://opml.org/spec2.opml</docs>
   </head>
   <body>
@@ -13,6 +13,10 @@
     <outline text="Categories: Press media criticism" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/press-media-criticism.xml"/>
     <outline text="Categories: Politics democracy" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml"/>
     <outline text="Categories: Journalism theory practice" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/journalism-theory-practice.xml"/>
+    <outline text="Categories: Objectivity the view from nowhere" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/objectivity-the-view-from-nowhere.xml"/>
+    <outline text="Categories: Public civic journalism" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/public-civic-journalism.xml"/>
+    <outline text="Categories: Savvy insider journalism" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/savvy-insider-journalism.xml"/>
+    <outline text="Categories: Campaign election coverage" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/campaign-election-coverage.xml"/>
     <outline text="Categories: Journalism education" type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/categories/journalism-education.xml"/>
     <outline text="Eras: Platform transition future models 2021 present " type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/eras/platform-transition-future-models-2021-present-.xml"/>
     <outline text="Eras: Democracy in crisis 20s " type="rss" xmlUrl="https://pressthink.org/j/rosen-archive/data/feeds/eras/democracy-in-crisis-20s-.xml"/>

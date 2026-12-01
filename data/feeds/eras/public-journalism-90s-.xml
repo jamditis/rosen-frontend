@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the Public Journalism (90s) era</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:37:00 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/public-journalism-90s-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -17,6 +17,7 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Some feel media needs to give Kennedys time, space</title>
@@ -26,6 +27,7 @@
     <description>An article examining media coverage of the JFK Jr. plane crash and death, discussing whether reporters should give the Kennedy family more privacy during their time of grief. Experts including Jay Rosen from the New York University Graduate School of Journalism are quoted about the media&apos;s performance and the balance between public interest and family privacy.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>The moral confusion of the media</title>
@@ -34,6 +36,8 @@
     <pubDate>Wed, 23 Jun 1999 00:00:00 GMT</pubDate>
     <description>Article discusses moral and ethical challenges facing contemporary media. References Jay Rosen&apos;s work for the Nieman Foundation in the context of a discussion about new journalism and media ethics.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Pistols for Two: Jay Rosen vs Thomas Frank</title>
@@ -44,16 +48,7 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
     <category>Press &amp; Media Criticism</category>
-  </item>
-  <item>
-    <title>What Are Journalists For?</title>
-    <link>https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_</link>
-    <guid isPermaLink="true">https://www.goodreads.com/book/show/139644.What_Are_Journalists_For_</guid>
-    <pubDate>Fri, 01 Jan 1999 00:00:00 GMT</pubDate>
-    <description>Jay Rosen&apos;s 1999 book (Yale University Press) on the public-journalism movement. Cleared raw_text 2026-05-25: Goodreads book ID 139644 was rebound upstream to a different title (Marie M. Clay), so the previously-scraped body was wrong-book content. Re-scrape from a stable source (publisher / library catalog) deferred to follow-up.</description>
-    <category>Journalism Theory &amp; Practice</category>
-    <category>Politics &amp; Democracy</category>
-    <category>Press &amp; Media Criticism</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>What Are Journalists For? - Rosen, Professor Jay: 9780300078237 - AbeBooks</title>
@@ -64,6 +59,8 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Good news</title>
@@ -74,6 +71,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Caring response, or cynical ploy?</title>
@@ -84,6 +82,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Public backs paper&apos;s handling of Ore. shootings</title>
@@ -92,6 +91,7 @@
     <pubDate>Thu, 28 May 1998 00:00:00 GMT</pubDate>
     <description>Article discusses public reaction to The Oregonian&apos;s coverage of school shootings, including quotes from media experts assessing the paper&apos;s approach. Jay Rosen is quoted praising the paper&apos;s handling of the coverage.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Gee! Seinfeld&apos;s on a magazine cover</title>
@@ -101,6 +101,8 @@
     <description>Maybe that&apos;s, human nature being what it is, enough to satisfy the civic impulse that motivates the Rosen and the civic journalism movement.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Work together for city&apos;s future</title>
@@ -111,6 +113,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Volusia today</title>
@@ -121,6 +124,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Education</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Stetson media forum: News media and the community</title>
@@ -132,6 +136,7 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Education</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>College students look at local news coverage and see a lot of bias</title>
@@ -140,6 +145,7 @@
     <pubDate>Fri, 27 Mar 1998 00:00:00 GMT</pubDate>
     <description>An article about college students analyzing local news coverage for bias. The article mentions an upcoming panel discussion featuring Washington Post media writer Howard Kurtz and Jay Rosen, who holds the Chair in Media Ethics and Press Policy at New York University.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Part of Our World: Journalism as Civic Leadership</title>
@@ -148,6 +154,7 @@
     <pubDate>Thu, 01 Jan 1998 00:00:00 GMT</pubDate>
     <description>Argues that the press is an active agent in public life and uses public journalism experiments to show how journalists can exercise civic leadership, strengthen citizens&apos; capacity, and improve democratic discourse.</description>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Talking heads</title>
@@ -156,6 +163,7 @@
     <pubDate>Sun, 09 Nov 1997 00:00:00 GMT</pubDate>
     <description>This article discusses changes in the format and content of news shows, and how they are trying to adapt to maintain relevance. It mentions Jay Rosen in relation to someone trying to find out what people need to know.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Re-examining Reporting</title>
@@ -166,6 +174,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>A newspaper can be a catalyst for community dialogue</title>
@@ -175,6 +184,7 @@
     <description>A viewpoint article exploring the role of newspapers in facilitating community dialogue and civic engagement. The article mentions Jay Rosen as an author and professor who writes on the topic of public journalism and newspapers&apos; potential to serve as catalysts for community conversation.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Book example of how media miss real issues</title>
@@ -184,6 +194,8 @@
     <description>Book review discussing &apos;The Choice&apos; and how media coverage misses real political issues, focusing on consultants rather than substance. Jay Rosen is mentioned as someone who studies media coverage.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>MEDIA from A21 Skepticism is considered a key quality of journalism</title>
@@ -192,6 +204,7 @@
     <pubDate>Sun, 18 Aug 1996 00:00:00 GMT</pubDate>
     <description>The article discusses the role of skepticism in journalism and how journalists cover newsworthy events.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>&apos;Choice&apos; pays too little attention to issues</title>
@@ -201,6 +214,7 @@
     <description>A review of Bob Woodward&apos;s book &apos;The Choice&apos; discusses the book&apos;s focus on campaign strategy rather than issues. Jay Rosen is quoted as a public journalism leader criticizing the book&apos;s premise and focus on political consultants.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Inside again: The choice was ... theirs</title>
@@ -210,6 +224,7 @@
     <description>Review of Bob Woodward&apos;s book &apos;The Choice&apos; which covers the 1996 presidential election. The review mentions that the book gives little evidence of the &apos;public journalism&apos; movement, with Jay Rosen identified as its evangelist.</description>
     <category>Audience &amp; Public Engagement</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Work in progress: Can public journalism save a troubled profession?</title>
@@ -219,6 +234,7 @@
     <description>A book review discussing public journalism and its potential to revitalize the troubled journalism profession. The review mentions Jay Rosen, described as a former New York University journalism professor, as a key figure in the public journalism movement.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Getting the Connections Right: Public Journalism and the Troubles in the Press (Perspectives on the News)</title>
@@ -228,6 +244,8 @@
     <description>At the same time, the profession itself is facing economic decline, as well as challenges from new information and communication technologies that threaten to eclipse traditional journalism. What is a journalist to do?Jay Rosen makes the case that journalists can avoid succumbing to these worrisome trends by practicing what is increasingly being called &quot;public journalism.&quot; What is needed is a new connection between public and press, one in which the press recognizes its influence in public life and helps citizens to participate, and be fully informed and engaged.</description>
     <category>Audience &amp; Public Engagement</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>&quot;Public journalism&quot; - just another way of doing what we&apos;ve always done</title>
@@ -237,6 +255,7 @@
     <description>Article discusses the concept of public journalism and its various forms. Jay Rosen is mentioned as someone who has written extensively about and analyzed public journalism, with reference to reviewing the literature on the subject.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Newspaper &apos;public journalism&apos; effort to revitalize public life triggers debate</title>
@@ -247,6 +266,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Public Journalism A Case for Public Scholarship</title>
@@ -257,6 +277,8 @@
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Newspapers need to give citizens a voice, critics say</title>
@@ -265,6 +287,7 @@
     <pubDate>Fri, 28 Apr 1995 00:00:00 GMT</pubDate>
     <description>Coverage of a conference about newspapers giving citizens a voice. Jay Rosen is quoted defining public journalism as a self-conscious examination of professional newspaper culture.</description>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>&apos;Public journalism&apos; gets an ethical going-over</title>
@@ -273,6 +296,7 @@
     <pubDate>Fri, 28 Apr 1995 00:00:00 GMT</pubDate>
     <description>A panel yesterday discussed the advantages and potential irritants of newspaper writing that begins and ends with an audience in mind - &apos;public journalism,&apos; termed by The Home News for its innovative reporting approach before an auditorium filled with students at the Busch Campus Center.</description>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>NEGATIVE NEWS misses the point</title>
@@ -283,6 +307,8 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Education</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Journalism</title>
@@ -292,6 +318,7 @@
     <description>A column on public journalism cites Jay Rosen&apos;s contrast between journalism&apos;s traditional concern with professional separation and public journalism&apos;s effort to repair connections with citizens.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Every day a Saturday: Newspapers and community</title>
@@ -302,6 +329,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>What role do you play as citizen?</title>
@@ -311,6 +339,7 @@
     <description>A major editorial/opinion piece by Davis Merritt Jr. explaining the public journalism movement as a cultural change in how newspapers relate to their communities. The article includes multiple references to Jay Rosen&apos;s work and writings on public journalism, including quotes from his papers for the Kettering Foundation.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Media advocacy to push causes steps over line</title>
@@ -321,6 +350,8 @@
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Publishers, editors told future lies in &apos;public journalism&apos;</title>
@@ -329,6 +360,7 @@
     <pubDate>Fri, 28 Oct 1994 00:00:00 GMT</pubDate>
     <description>Article reports on remarks to Pacific Northwest newspaper publishers and editors about the future of newspapers lying in &apos;public journalism,&apos; which draws people in and asks them what&apos;s worth doing. The article notes declining readership and rising cynicism as motivations for the public journalism movement.</description>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Journalists urged to try reaching out</title>
@@ -337,6 +369,7 @@
     <pubDate>Fri, 28 Oct 1994 00:00:00 GMT</pubDate>
     <description>A brief article reporting on a conference where Jay Rosen spoke to Pacific Northwest journalists about public journalism and community engagement. Rosen urged newspapers to use their unique ability to help rebuild community.</description>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Newspapers must reconnect citizens with issues, execs told</title>
@@ -347,6 +380,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>What is R/UDAT? And what am I doing with it?</title>
@@ -356,6 +390,7 @@
     <description>First-person article by a journalist describing involvement in an R/UDAT community assessment. The author discusses the rise of &apos;public journalism&apos; and how journalists can get involved in community problem-solving, mentioning a group at New York University&apos;s journalism program.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Journalists should champion free speech, not fee speech</title>
@@ -365,6 +400,7 @@
     <description>Media column discussing paid speaking fees and public trust in journalists. It ends with New York University journalism professor Jay Rosen predicting that journalists would become subjects of character stories.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Public access, not excess, is media problem</title>
@@ -375,6 +411,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Elite Press Reporting On Elite Government</title>
@@ -383,6 +420,8 @@
     <pubDate>Sat, 04 Jun 1994 00:00:00 GMT</pubDate>
     <description>An opinion piece by Washington Post media critic Richard Harwood discussing changes in the journalism landscape and the relationship between elite press and elite government. The article references Jay Rosen&apos;s writing about how newspaper journalists have been replaced at networks and magazines.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Mixed message</title>
@@ -391,6 +430,8 @@
     <pubDate>Sat, 19 Feb 1994 00:00:00 GMT</pubDate>
     <description>A letter to the editor criticizing a statement by Jay Rosen about objectivity in journalism. The letter writer takes issue with Rosen&apos;s claim that objectivity should be used to frame problems to enable societal discussion, arguing this suggests journalists manipulate how stories are presented.</description>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Open phones; A new role for journalism</title>
@@ -400,6 +441,7 @@
     <description>An early On The Media broadcast featuring a panel discussion on new roles for journalism. Rosen appears alongside John Dinges and Davis Merritt Jr. -- a key figure in the public journalism movement -- to discuss how journalism might evolve to better serve democratic life. This is one of Rosen&apos;s earliest known broadcast appearances, predating PressThink and his major written works.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>A reluctant editor takes the plunge into participation</title>
@@ -410,6 +452,8 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>President meets the press</title>
@@ -419,6 +463,7 @@
     <description>Editorial discussing the relationship between President Clinton and the White House press corps, arguing for more civility and sense. The piece mentions Jay Rosen as being correct in chastising the press corps to exercise more sense and civility.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Journalism professor barks at press, but the culprit escapes</title>
@@ -428,6 +473,8 @@
     <description>An Arizona Republic editorial challenges Jay Rosen&apos;s Tikkun argument that repetitive coverage of minor controversies was damaging Bill Clinton&apos;s presidency, saying the press was neglecting more serious policy failures.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Education</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>I Am Not Optimistic But I Do Have Hope: The Future of Journalism in A Media Age</title>
@@ -438,6 +485,8 @@
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Study of network TV is out of touch</title>
@@ -457,6 +506,8 @@
     <description>Article stating that New York University journalism professor Jay Rosen describes the heart of a criticism.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Should newspapers print the time of a candidate&apos;s TV ad?</title>
@@ -467,6 +518,17 @@
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Public &amp; Civic Journalism</category>
+  </item>
+  <item>
+    <title>Dems hope to shine with glitzy convention</title>
+    <link>https://www.newspapers.com/image/1144546575/</link>
+    <guid isPermaLink="true">https://www.newspapers.com/image/1144546575/</guid>
+    <pubDate>Wed, 08 Jul 1992 00:00:00 GMT</pubDate>
+    <description>USA Today article on the 1992 Democratic National Convention quoting New York University journalism professor Jay Rosen saying a well-crafted show would not go over well with voters.</description>
+    <category>Politics &amp; Democracy</category>
+    <category>Press &amp; Media Criticism</category>
+    <category>Audience &amp; Public Engagement</category>
   </item>
   </channel>
 </rss>

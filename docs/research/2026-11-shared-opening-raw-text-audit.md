@@ -218,8 +218,9 @@ done here.
 2. Done on 2026-12-01: `RECORD-00032` holds the panel's video description in
    place of the ABC transcript. The video has no captions, so a full
    transcript would have to be made by hand.
-3. Rule on the three duplicate pairs: `RECORD-00387`/`RECORD-00700`,
-   `RECORD-00068`/`RECORD-00069`, `RECORD-00749`/`RECORD-00777`.
+3. Done on 2026-12-01: the curator kept `RECORD-00700`, `RECORD-00069`, and
+   `RECORD-00749`, and retired `RECORD-00387`, `RECORD-00068`, and `RECORD-00777`.
+   `data/fixes/apply-2026-12-01-duplicate-rulings.js` applies the rulings.
 4. Clean capture chrome out of `raw_text` for the boilerplate groups, starting
    with the 19 Wayback page captures. Where the article starts and ends inside
    each capture is a per-site judgment, and some captures may hold no article
@@ -234,7 +235,8 @@ done here.
    `RECORD-00361`. `RECORD-00678` is still dated 2005-12-01 against
    `RECORD-00355`'s Q&A of 2005-12-13. Its capture has no posting line, but it
    links to a 2005-12-14 item and Wayback captured it on 2005-12-16, so it was
-   posted between those two days. A curator needs to set the exact date.
+   posted between those two days. On 2026-12-01 the curator set 2005-12-14
+   (`data/fixes/apply-2026-12-01-curator-record-rulings.js`).
 
 ## Reproducing
 

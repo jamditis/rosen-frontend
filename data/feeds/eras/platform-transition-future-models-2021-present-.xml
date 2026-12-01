@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the Platform Transition &amp; Future Models (2021-Present) era</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:37:00 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/platform-transition-future-models-2021-present-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -58,6 +58,7 @@
     <description>Vasudevan Mukunth opens his review of Missouri Williams’s novel The Vivisectors with Jay Rosen’s “view from nowhere,” arguing that journalists always hold a view from somewhere even when it is not apparent in their work, before turning to the novel’s themes of intimacy, interpretation, and unknowability.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Press &amp; Media Criticism</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Bluesky’s new CEO wants a big tent, not a bubble...</title>
@@ -76,6 +77,9 @@
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Technology &amp; Digital Media</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Savvy &amp; Insider Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Hmmm...</title>
@@ -109,6 +113,7 @@
     <description>Rosen recommends Margaret Sullivan&apos;s assessment of midterm press coverage, noting that she explicitly uses the frame of stakes rather than odds.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Exposure and accountability as different political tasks</title>
@@ -146,6 +151,7 @@
     <description>Rosen highlights David Ellison&apos;s stated support for restoring CNN&apos;s access to cover Trump and argues that this conflict should lead coverage of the new CNN.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Not the odds but the stakes in election coverage</title>
@@ -155,6 +161,7 @@
     <description>Rosen restates his proposed organizing principle for election coverage: Focus on consequences for American democracy rather than winning probabilities. He refers back to September 11, 2023.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Where can readers find the citizens agenda itself?</title>
@@ -164,6 +171,7 @@
     <description>After James Brooks describes an Alaska Beacon decision guided by a citizens agenda, Rosen asks where the site presents the agenda itself rather than commentary about it.</description>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>David Ellison&apos;s claims about truth, trust, and Trump</title>
@@ -182,6 +190,7 @@
     <description>Responding to a comment about earlier work by Ornstein and Mann, Rosen rejects the suggestion that the discussion claims these ideas had never been expressed before.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>A revised recommendation of Polarization Is Not the Problem</title>
@@ -192,6 +201,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>An earlier Bluesky example of the same journalism problem</title>
@@ -201,6 +211,7 @@
     <description>In the discussion of Polarization Is Not the Problem, Rosen links to a 2024 Bluesky post that presents part of his earlier formulation.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>&quot;Polarization Is Not the Problem&quot; This paragraph says more about &quot;both sides&quot; jo...</title>
@@ -211,6 +222,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>The Daily Beast&apos;s character-driven election coverage</title>
@@ -221,6 +233,8 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>A PressThink example from before Trump</title>
@@ -257,6 +271,7 @@
     <description>Rosen recommends a Washington Post column, shared by Brian Stelter, as an explanation of why disputes over press pool access matter.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Send the interns and the press pool boycott</title>
@@ -266,6 +281,7 @@
     <description>Quoting On the Media&apos;s question about why journalists took so long to reconsider their norms, Rosen points to his January 2017 PressThink essay Send the interns.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>The problem of an unbiased detector of newsroom bias</title>
@@ -275,6 +291,7 @@
     <description>Rosen questions the idea of an unbiased measure of newsroom bias in a Paramount agreement discussed by CNN.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>An unbiased hat does not settle judgments about commentators</title>
@@ -284,6 +301,7 @@
     <description>Replying to Alex&apos;s suggested list of commentators in the discussion of newsroom bias, Rosen uses irony to show how an assertion of impartiality does not settle the underlying judgment.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Josh Marshall on platform audiences</title>
@@ -311,6 +329,7 @@
     <description>Rosen shares Brian Stelter&apos;s account of a presidential appearance without a television camera supplying footage to the wider press corps.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Revisiting Send the interns</title>
@@ -320,6 +339,7 @@
     <description>Rosen recommends his PressThink essay Send the interns, published on the second day of the first Trump White House.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>The propaganda risks of a media merger</title>
@@ -338,6 +358,7 @@
     <description>In the opening post of a two-part argument, Rosen questions news subscription imagery that promises readers greater access to an inner circle.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Two meanings of journalism&apos;s inner circle</title>
@@ -347,6 +368,7 @@
     <description>Continuing his post about news subscription imagery, Rosen distinguishes reporting that makes readers feel present from a paid promise of knowledge withheld from others.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Commercialization, gatekeepers, and internet distribution</title>
@@ -392,6 +414,7 @@
     <description>Rosen shares Margaret Sullivan&apos;s plan to track midterm coverage with greater attention to consequences and less attention to winning probabilities.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Brian Williams on normalization in news coverage</title>
@@ -444,6 +467,7 @@
     <description>Rosen returns to the Bangor Daily News values statement and highlights its refusal to be impartial about harms such as corruption, racism, and government incompetence.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>Truth Social mentions as unpaid promotion</title>

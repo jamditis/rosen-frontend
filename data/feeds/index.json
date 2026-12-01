@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated": "2026-12-01T01:48:28.022Z",
+  "generated": "2026-12-01T02:37:00.456Z",
   "baseUrl": "https://pressthink.org/j/rosen-archive",
   "feeds": [
     {
@@ -37,6 +37,26 @@
       "name": "categories - journalism-theory-practice",
       "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/journalism-theory-practice.xml",
       "path": "./data/feeds/categories/journalism-theory-practice.xml"
+    },
+    {
+      "name": "categories - objectivity-the-view-from-nowhere",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/objectivity-the-view-from-nowhere.xml",
+      "path": "./data/feeds/categories/objectivity-the-view-from-nowhere.xml"
+    },
+    {
+      "name": "categories - public-civic-journalism",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/public-civic-journalism.xml",
+      "path": "./data/feeds/categories/public-civic-journalism.xml"
+    },
+    {
+      "name": "categories - savvy-insider-journalism",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/savvy-insider-journalism.xml",
+      "path": "./data/feeds/categories/savvy-insider-journalism.xml"
+    },
+    {
+      "name": "categories - campaign-election-coverage",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/campaign-election-coverage.xml",
+      "path": "./data/feeds/categories/campaign-election-coverage.xml"
     },
     {
       "name": "categories - journalism-education",

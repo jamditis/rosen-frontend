@@ -4,41 +4,41 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "d1e8dbd501c914f23edd23a7a8f0a7d10360b747",
+    "commit": "24135ff61ca455d1dd47ac89818fbdec32870e34",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
       {
         "path": "data/archive_records-public.csv",
-        "sha256": "ef1fa9ad4eb773151111bc0ff71ed5b59c7df00952fa26f28ce112732b3c2e78"
+        "sha256": "5a35d20b3f36b4364d867768ab71588fbd31466ae980762f34b5927f82418dca"
       },
       {
         "path": "data/social_posts.csv",
-        "sha256": "abb3d50e375a92ff19d7ef5cd20c1c69f33d250917b9f6051636e6a9600d95c5"
+        "sha256": "4bf5ee001a137dbee61730c215492db8f77566503a33709f686384d1d9786cba"
       },
       {
         "path": "data/extracted_entities.csv",
-        "sha256": "02b3b7ed99bbbe7abd84979a62f991beb6a5e3f6d5b233e1177272201be6078a"
+        "sha256": "b48fce6b2fc6bcfce91be193d57570881888756cddb97ceb7d6ade5d5f998f5b"
       },
       {
         "path": "data/extracted_relationships.csv",
-        "sha256": "d8ba1bfe980cce95069e1889bef9eede2a203f188beff39935ebb26c40271430"
+        "sha256": "4f2181895495be3d3e6768f57ffd2216fec01d2238ff919effde3da2bf89500e"
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "bdb78d84404ee65a7e6e2a33132e002f9dcab8d2b89f35c7a7ca609746aa5008"
+        "sha256": "748066ee07559effb6c759714f9fbc52568b18e2127630a6e06e5a869c03a8f3"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "6077f7fa4e24241a3444d1f0cac153fed1e734bb7dc700543fb3d927895ba8d7"
+        "sha256": "3cc06dd375ecab82d43bdfafdfbb955d85022c5f51d78bbe72de42fa8f3031e2"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "a6fdb3ca25112363fbb6b0a167d1fe4aa240e4b4f976a853ed1dcfde99f137c8"
+        "sha256": "ed55e63b031c6dc3bd3767aedda762b8516305a7f011cbd04c1408e475cbc150"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "45b1a380a9058b938abf914867fb07ebb357ac4ac547d8329e8a9b121e44d635"
+        "sha256": "203de45d10414e26395c3e3e44c837b5e3f8a7b7dd857fab1da4f61865ad8541"
       },
       {
         "path": "data/authored-excerpts.csv",
@@ -48,13 +48,13 @@
   },
   "records": {
     "source": {
-      "total": 31440,
+      "total": 31437,
       "curated": {
-        "total": 1221,
+        "total": 1218,
         "by_record_type": {
-          "Article": 1090,
+          "Article": 1088,
           "Book Chapter": 2,
-          "Interview (Audio/Video)": 86,
+          "Interview (Audio/Video)": 85,
           "Newspaper Clipping": 26,
           "Panel Discussion": 1,
           "Social Media Thread": 10,
@@ -63,7 +63,7 @@
           "Video": 3
         },
         "verification": {
-          "verified": 1221,
+          "verified": 1218,
           "unverified": 0,
           "blank": 0
         }
@@ -86,19 +86,19 @@
       }
     },
     "runtime": {
-      "total": 27064,
+      "total": 27061,
       "by_type": {
         "Dissertation": 1,
-        "article": 1221,
+        "article": 1218,
         "social": 25842
       },
       "source_backed": {
-        "total": 27053,
-        "curated": 1221,
+        "total": 27050,
+        "curated": 1218,
         "curated_by_record_type": {
-          "Article": 1090,
+          "Article": 1088,
           "Book Chapter": 2,
-          "Interview (Audio/Video)": 86,
+          "Interview (Audio/Video)": 85,
           "Newspaper Clipping": 26,
           "Panel Discussion": 1,
           "Social Media Thread": 10,
@@ -136,15 +136,15 @@
         ]
       },
       "verification": {
-        "verified": 27064,
+        "verified": 27061,
         "unverified": 0,
         "blank": 0
       }
     },
     "reconciliation": {
       "curated": {
-        "source": 1221,
-        "published": 1221,
+        "source": 1218,
+        "published": 1218,
         "filtered": 0
       },
       "social": {
@@ -4652,38 +4652,38 @@
   "fields": {
     "curated_source": {
       "url": {
-        "total": 1221,
-        "present": 1221,
+        "total": 1218,
+        "present": 1218,
         "missing": 0
       },
       "raw_text": {
-        "total": 1221,
-        "present": 1202,
-        "missing": 19
+        "total": 1218,
+        "present": 1200,
+        "missing": 18
       },
       "summary": {
-        "total": 1221,
-        "present": 1221,
+        "total": 1218,
+        "present": 1218,
         "missing": 0
       },
       "tags": {
-        "total": 1221,
-        "present": 720,
+        "total": 1218,
+        "present": 717,
         "missing": 501
       },
       "concepts": {
-        "total": 1221,
-        "present": 955,
+        "total": 1218,
+        "present": 952,
         "missing": 266
       },
       "quote": {
-        "total": 1221,
-        "present": 994,
+        "total": 1218,
+        "present": 991,
         "missing": 227
       },
       "related_ids": {
-        "total": 1221,
-        "present": 716,
+        "total": 1218,
+        "present": 713,
         "missing": 505
       }
     },
@@ -4726,37 +4726,37 @@
     },
     "runtime": {
       "url": {
-        "total": 27064,
-        "present": 27064,
+        "total": 27061,
+        "present": 27061,
         "missing": 0
       },
       "summary": {
-        "total": 27064,
-        "present": 27064,
+        "total": 27061,
+        "present": 27061,
         "missing": 0
       },
       "tags": {
-        "total": 27064,
-        "present": 18188,
+        "total": 27061,
+        "present": 18185,
         "missing": 8876
       },
       "concepts": {
-        "total": 27064,
-        "present": 1417,
+        "total": 27061,
+        "present": 1414,
         "missing": 25647
       },
       "quote": {
-        "total": 27064,
-        "present": 27059,
+        "total": 27061,
+        "present": 27056,
         "missing": 5
       },
       "related_ids": {
-        "total": 27064,
-        "present": 1068,
+        "total": 27061,
+        "present": 1065,
         "missing": 25996
       },
       "raw_text": {
-        "total": 27064,
+        "total": 27061,
         "present": null,
         "missing": null,
         "status": "not_shipped_by_design"
@@ -4765,50 +4765,50 @@
   },
   "graph": {
     "entities": {
-      "total": 7486,
+      "total": 7479,
       "by_type": {
-        "Concept": 1299,
+        "Concept": 1296,
         "Event": 465,
         "Location": 262,
         "Organization": 1641,
-        "Person": 2661,
-        "Work": 1158
+        "Person": 2659,
+        "Work": 1156
       },
-      "detached_from_relationships": 1712,
+      "detached_from_relationships": 1711,
       "blank_first_mention": 0,
-      "runtime_total": 7486
+      "runtime_total": 7479
     },
     "relationships": {
-      "total": 11202,
+      "total": 11184,
       "by_type": {
-        "Affiliated With": 3159,
+        "Affiliated With": 3155,
         "Authored By": 188,
         "Cites": 167,
         "Covers": 1,
         "Created": 1,
-        "Criticizes": 1118,
-        "Discusses": 2468,
+        "Criticizes": 1116,
+        "Discusses": 2461,
         "Expands On": 187,
         "Founded By": 124,
         "Inspired By": 60,
-        "Mentions": 1596,
+        "Mentions": 1594,
         "Occurred At": 248,
-        "Originated By": 731,
+        "Originated By": 730,
         "Owned By": 38,
         "Owns": 64,
         "Pioneered": 226,
-        "Published In": 537,
+        "Published In": 535,
         "Supports": 289
       },
       "by_confidence_score": {
-        "1": 4511,
+        "1": 4506,
         "0.5": 3,
         "0.6": 74,
         "0.7": 703,
-        "0.8": 1385,
+        "0.8": 1381,
         "0.84": 2,
         "0.85": 60,
-        "0.9": 2449,
+        "0.9": 2443,
         "0.91": 1,
         "0.92": 1,
         "0.93": 3,
@@ -4818,28 +4818,28 @@
         "0.97": 6,
         "0.98": 12,
         "0.99": 39,
-        "1.0": 1739
+        "1.0": 1736
       },
       "by_confidence": {
-        "high": 10422,
+        "high": 10404,
         "medium": 780
       }
     },
     "coverage": {
       "curated": {
         "source": {
-          "rows": 1221,
-          "rows_with_relationship_assertions": 1056,
-          "relationship_assertions": 11190,
-          "rows_with_entity_links": 1056,
-          "distinct_record_entity_links": 13174
+          "rows": 1218,
+          "rows_with_relationship_assertions": 1053,
+          "relationship_assertions": 11172,
+          "rows_with_entity_links": 1053,
+          "distinct_record_entity_links": 13150
         },
         "published": {
-          "source_backed_rows": 1221,
-          "rows_with_relationship_assertions": 1056,
-          "relationship_assertions": 11190,
-          "rows_with_entity_links": 1056,
-          "distinct_record_entity_links": 13174
+          "source_backed_rows": 1218,
+          "rows_with_relationship_assertions": 1053,
+          "relationship_assertions": 11172,
+          "rows_with_entity_links": 1053,
+          "distinct_record_entity_links": 13150
         }
       },
       "social": {
@@ -4985,10 +4985,10 @@
   },
   "urls": {
     "source": {
-      "total_rows": 31440,
+      "total_rows": 31437,
       "missing": 38,
-      "external_values": 31402,
-      "unique_external_urls": 31392,
+      "external_values": 31399,
+      "unique_external_urls": 31389,
       "duplicate_external_values": 10,
       "internal_values": 0,
       "malformed_values": 0,
@@ -5001,7 +5001,7 @@
         "archive.blogs.harvard.edu": 1,
         "archive.nytimes.com": 1,
         "archive.org": 2,
-        "archive.pressthink.org": 420,
+        "archive.pressthink.org": 419,
         "archive.thinkprogress.org": 1,
         "asc.upenn.edu": 1,
         "ascmediarisk.org": 1,
@@ -5030,7 +5030,6 @@
         "fora.tv": 1,
         "gazettenet.com": 1,
         "georgiahumanities.org": 1,
-        "goodreads.com": 1,
         "grist.org": 1,
         "hac.bard.edu": 1,
         "huffingtonpost.com": 25,
@@ -5068,7 +5067,7 @@
         "nyunews.com": 1,
         "offmessage.net": 2,
         "ona17.journalists.org": 1,
-        "pbs.org": 5,
+        "pbs.org": 4,
         "peabodyawards.com": 1,
         "platformer.news": 1,
         "podcasts.apple.com": 4,
@@ -5122,10 +5121,10 @@
       }
     },
     "runtime": {
-      "total_rows": 27064,
+      "total_rows": 27061,
       "missing": 0,
-      "external_values": 27063,
-      "unique_external_urls": 27063,
+      "external_values": 27060,
+      "unique_external_urls": 27060,
       "duplicate_external_values": 0,
       "internal_values": 1,
       "malformed_values": 0,
@@ -5138,7 +5137,7 @@
         "archive.blogs.harvard.edu": 1,
         "archive.nytimes.com": 1,
         "archive.org": 2,
-        "archive.pressthink.org": 420,
+        "archive.pressthink.org": 419,
         "archive.thinkprogress.org": 1,
         "asc.upenn.edu": 1,
         "ascmediarisk.org": 1,
@@ -5167,7 +5166,6 @@
         "fora.tv": 1,
         "gazettenet.com": 1,
         "georgiahumanities.org": 1,
-        "goodreads.com": 1,
         "grist.org": 1,
         "hac.bard.edu": 1,
         "huffingtonpost.com": 25,
@@ -5205,7 +5203,7 @@
         "nyunews.com": 1,
         "offmessage.net": 2,
         "ona17.journalists.org": 1,
-        "pbs.org": 5,
+        "pbs.org": 4,
         "peabodyawards.com": 1,
         "platformer.news": 1,
         "podcasts.apple.com": 4,
@@ -30512,8 +30510,8 @@
       {
         "metric": "curated_source",
         "baseline": 1029,
-        "current": 1221,
-        "delta": 192
+        "current": 1218,
+        "delta": 189
       },
       {
         "metric": "social_source",
@@ -30524,8 +30522,8 @@
       {
         "metric": "published_curated_source",
         "baseline": 950,
-        "current": 1221,
-        "delta": 271
+        "current": 1218,
+        "delta": 268
       },
       {
         "metric": "published_social_source",
@@ -30548,20 +30546,20 @@
       {
         "metric": "published_total",
         "baseline": 26616,
-        "current": 27064,
-        "delta": 448
+        "current": 27061,
+        "delta": 445
       },
       {
         "metric": "entities",
         "baseline": 8150,
-        "current": 7486,
-        "delta": -664
+        "current": 7479,
+        "delta": -671
       },
       {
         "metric": "relationships",
         "baseline": 12556,
-        "current": 11202,
-        "delta": -1354
+        "current": 11184,
+        "delta": -1372
       }
     ],
     "explanation": [

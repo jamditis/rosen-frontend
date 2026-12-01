@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records in the &quot;Audience &amp; Public Engagement&quot; category</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:37:00 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/categories/audience-public-engagement.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -27,6 +27,9 @@
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Technology &amp; Digital Media</category>
+    <category>Public &amp; Civic Journalism</category>
+    <category>Savvy &amp; Insider Journalism</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Helping the web archive itself</title>
@@ -45,6 +48,7 @@
     <description>After James Brooks describes an Alaska Beacon decision guided by a citizens agenda, Rosen asks where the site presents the agenda itself rather than commentary about it.</description>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Josh Marshall on platform audiences</title>
@@ -72,6 +76,7 @@
     <description>In the opening post of a two-part argument, Rosen questions news subscription imagery that promises readers greater access to an inner circle.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Two meanings of journalism&apos;s inner circle</title>
@@ -81,6 +86,7 @@
     <description>Continuing his post about news subscription imagery, Rosen distinguishes reporting that makes readers feel present from a paid promise of knowledge withheld from others.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Audience &amp; Public Engagement</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>A community&apos;s bond with the Lexington Herald-Leader</title>
@@ -118,6 +124,7 @@
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Citizens Agenda &apos;26: Help CDN pin down candidates on issues that matter to you</title>
@@ -128,6 +135,7 @@
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Why The Ubyssey is covering the World Cup</title>
@@ -401,6 +409,7 @@
     <category>Technology &amp; Digital Media</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Public &amp; Civic Journalism</category>
   </item>
   <item>
     <title>Thank you!</title>

@@ -5,7 +5,7 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records in the &quot;Politics &amp; Democracy&quot; category</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 01:48:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:37:00 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
   <item>
@@ -40,6 +40,7 @@
     <description>Rosen recommends Margaret Sullivan&apos;s assessment of midterm press coverage, noting that she explicitly uses the frame of stakes rather than odds.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Exposure and accountability as different political tasks</title>
@@ -68,6 +69,7 @@
     <description>Rosen highlights David Ellison&apos;s stated support for restoring CNN&apos;s access to cover Trump and argues that this conflict should lead coverage of the new CNN.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Not the odds but the stakes in election coverage</title>
@@ -77,6 +79,7 @@
     <description>Rosen restates his proposed organizing principle for election coverage: Focus on consequences for American democracy rather than winning probabilities. He refers back to September 11, 2023.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>David Ellison&apos;s claims about truth, trust, and Trump</title>
@@ -96,6 +99,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>&quot;Polarization Is Not the Problem&quot; This paragraph says more about &quot;both sides&quot; jo...</title>
@@ -106,6 +110,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
   </item>
   <item>
     <title>The Daily Beast&apos;s character-driven election coverage</title>
@@ -116,6 +121,8 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Objectivity &amp; the View from Nowhere</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>An older PressThink post in a discussion of political advertising</title>
@@ -143,6 +150,7 @@
     <description>Rosen recommends a Washington Post column, shared by Brian Stelter, as an explanation of why disputes over press pool access matter.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Send the interns and the press pool boycott</title>
@@ -152,6 +160,7 @@
     <description>Quoting On the Media&apos;s question about why journalists took so long to reconsider their norms, Rosen points to his January 2017 PressThink essay Send the interns.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>A press pool without shared presidential video</title>
@@ -161,6 +170,7 @@
     <description>Rosen shares Brian Stelter&apos;s account of a presidential appearance without a television camera supplying footage to the wider press corps.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>Revisiting Send the interns</title>
@@ -170,6 +180,7 @@
     <description>Rosen recommends his PressThink essay Send the interns, published on the second day of the first Trump White House.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Savvy &amp; Insider Journalism</category>
   </item>
   <item>
     <title>The propaganda risks of a media merger</title>
@@ -197,6 +208,7 @@
     <description>Rosen shares Margaret Sullivan&apos;s plan to track midterm coverage with greater attention to consequences and less attention to winning probabilities.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Brian Williams on normalization in news coverage</title>
@@ -215,6 +227,7 @@
     <description>A reader compares Rosen&apos;s approach to election stakes with George Lakoff&apos;s moral framing. Rosen replies that he has not met Lakoff but sees similarities in their approaches.</description>
     <category>Journalism Theory &amp; Practice</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>Two weeks of reading for a journalism course</title>
@@ -234,6 +247,7 @@
     <description>Rosen points to Mike Podhorzer&apos;s midterm overview as an example of election coverage organized around consequences rather than winning probabilities.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>You may know that I try to show newsrooms that they have an alternative to the h...</title>
@@ -253,6 +267,7 @@
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>The New York Times:...</title>
@@ -271,6 +286,7 @@
     <category>Politics &amp; Democracy</category>
     <category>Audience &amp; Public Engagement</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>It was a political hire, cont...</title>
@@ -442,6 +458,7 @@
     <category>Press &amp; Media Criticism</category>
     <category>Politics &amp; Democracy</category>
     <category>Journalism Theory &amp; Practice</category>
+    <category>Campaign &amp; Election Coverage</category>
   </item>
   <item>
     <title>New York Times editorial board has compiled &quot;a list of 12 markers of democratic...</title>
