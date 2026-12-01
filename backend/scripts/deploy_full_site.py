@@ -5,8 +5,8 @@
 Invoked from `.github/workflows/deploy.yml` on workflow_dispatch. Walks the
 hardcoded manifest below and uploads every file through the shared remote
 adapter with an atomic temporary-file rename. Large compressible assets are
-stored as .gz (see submission_runtime/compressed_assets.py); the raw copies
-they replace are deleted first, so a deploy can start on a full disk. After
+stored as .gz (see submission_runtime/compressed_assets.py); each raw copy is
+deleted after its .gz lands, or before it when the host has no space. After
 every upload succeeds, remote files under the site path that the build does
 not upload are deleted.
 It aborts on the first transfer failure (a partial deploy is worse than no
@@ -870,7 +870,7 @@ def list_remote_tree(
 class RemotePlan(NamedTuple):
     """What a deploy deletes and how much space it uses, in push order."""
 
-    delete_first: List[str]
+    replaced: List[str]
     delete_after: List[str]
     remove_dirs: List[str]
     current_bytes: int
@@ -880,26 +880,66 @@ class RemotePlan(NamedTuple):
 
 
 def _operations(
-    uploads: List[Tuple[str, Path]], delete_first: List[str]
+    uploads: List[Tuple[str, Path]], replaced: List[str]
 ) -> List[Tuple[str, str]]:
-    """Order deletes and uploads so the deploy can start on a full disk.
+    """Order uploads and deletes so no URL goes unserved on the normal path.
 
-    Each raw file replaced by a stored .gz is deleted first, largest first,
-    and its .gz uploads right after it. The new .htaccess uploads right after
-    the first delete, so the .gz files are served before most raw copies go.
+    When raw files are replaced by stored .gz files, the new .htaccess uploads
+    first, then each .gz (largest raw first) followed by the delete of its raw
+    copy. If an upload in this phase runs out of space, push_files deletes a
+    replaced raw file before retrying (_upload_or_free_space).
     """
     targets = [target for target, _ in uploads]
     done: Set[str] = set()
     ops: List[Tuple[str, str]] = []
-    for index, raw in enumerate(delete_first):
-        ops.append(("delete", raw))
-        if index == 0 and ".htaccess" in targets:
-            ops.append(("upload", ".htaccess"))
-            done.add(".htaccess")
+    if replaced and ".htaccess" in targets:
+        ops.append(("upload", ".htaccess"))
+        done.add(".htaccess")
+    for raw in replaced:
         ops.append(("upload", f"{raw}.gz"))
+        ops.append(("delete", raw))
         done.add(f"{raw}.gz")
     ops.extend(("upload", target) for target in targets if target not in done)
     return ops
+
+
+def _is_no_space(exc: BaseException) -> bool:
+    """FTPS reports a full disk as 452; SFTP and local errors use ENOSPC."""
+    message = str(exc).lower()
+    return (
+        getattr(exc, "errno", None) == errno.ENOSPC
+        or message.startswith("452")
+        or "no space left" in message
+    )
+
+
+def _upload_or_free_space(
+    remote,
+    local: Path,
+    rel: str,
+    site: str,
+    dir_cache: Set[str],
+    pending_raw: List[str],
+) -> None:
+    """Upload one file; on a full disk delete one replaced raw file and retry.
+
+    The raw file freed is this .gz's own raw copy when it is still pending,
+    otherwise the largest pending one. Its URL is unserved until its .gz lands.
+    """
+    remote_final = remote_transfer.scoped_archive_child(site, rel)
+    try:
+        _upload_one(remote, local, remote_final, dir_cache)
+        return
+    except Exception as exc:
+        if not (pending_raw and _is_no_space(exc)):
+            raise
+        own_raw = rel[: -len(".gz")] if rel.endswith(".gz") else None
+        raw = own_raw if own_raw in pending_raw else pending_raw[0]
+        logger.warning(f"No space for {rel}; removing {raw} first and retrying")
+    _remove_remote_if_exists(remote, f"{remote_final}.tmp")
+    _remove_remote_if_exists(remote, remote_transfer.scoped_archive_child(site, raw))
+    pending_raw.remove(raw)
+    _upload_one(remote, local, remote_final, dir_cache)
 
 
 def plan_remote(
@@ -912,7 +952,7 @@ def plan_remote(
     """Plan deletes and simulate disk use for one deploy."""
     sizes = {target: local.stat().st_size for target, local in uploads}
     targets = set(sizes)
-    delete_first = sorted(
+    replaced = sorted(
         (
             target[: -len(".gz")]
             for target in targets
@@ -922,7 +962,7 @@ def plan_remote(
         ),
         key=lambda rel: (-remote_files[rel], rel),
     )
-    first = set(delete_first)
+    first = set(replaced)
     delete_after: List[str] = []
     remove_dirs: List[str] = []
     if prune:
@@ -944,7 +984,7 @@ def plan_remote(
     state = dict(remote_files)
     current = used = peak = sum(state.values())
     pair_of = {member: pair for pair in _RECALL_ARTIFACT_PAIRS for member in pair}
-    for op, rel in _operations(uploads, delete_first):
+    for op, rel in _operations(uploads, replaced):
         if op == "delete":
             used -= state.pop(rel, 0)
             continue
@@ -964,7 +1004,7 @@ def plan_remote(
             state[member] = sizes[member]
     final = used - sum(remote_files[rel] for rel in delete_after)
     return RemotePlan(
-        delete_first=delete_first,
+        replaced=replaced,
         delete_after=delete_after,
         remove_dirs=remove_dirs,
         current_bytes=current,
@@ -996,8 +1036,9 @@ def push_files(
 ) -> Dict[str, Any]:
     """Upload files atomically and reconcile the remote site path.
 
-    Returns {ok, files_pushed, error}. Raw files that the build now stores as
-    .gz are deleted before the upload so it can start on a full disk. With
+    Returns {ok, files_pushed, error}. A raw file that the build now stores as
+    .gz is deleted after its .gz lands; when an upload in that phase hits a
+    full disk, one raw file is deleted first and the upload retried. With
     ``prune_remote`` (a full manifest only), every other remote file under the
     site path that the build does not upload is deleted after all uploads
     succeed, and directories left empty are removed.
@@ -1060,10 +1101,14 @@ def push_files(
             dir_cache: Set[str] = {site} | {
                 remote_transfer.scoped_archive_child(site, d) for d in remote_dirs
             }
-            for op, rel in _operations(uploads, plan.delete_first):
-                remote_final = remote_transfer.scoped_archive_child(site, rel)
+            pending_raw = list(plan.replaced)
+            for op, rel in _operations(uploads, plan.replaced):
                 if op == "delete":
-                    _remove_remote_if_exists(remote, remote_final)
+                    if rel in pending_raw:
+                        _remove_remote_if_exists(
+                            remote, remote_transfer.scoped_archive_child(site, rel)
+                        )
+                        pending_raw.remove(rel)
                     logger.info(f"Removed {rel} (stored as .gz from now on)")
                     continue
                 if rel in pair_by_trigger:
@@ -1075,7 +1120,14 @@ def push_files(
                 elif rel in pair_by_member:
                     continue
                 else:
-                    _upload_one(remote, local_by_target[rel], remote_final, dir_cache)
+                    _upload_or_free_space(
+                        remote,
+                        local_by_target[rel],
+                        rel,
+                        site,
+                        dir_cache,
+                        pending_raw,
+                    )
                     pushed += 1
                 if pushed % 25 == 0 or pushed == len(files):
                     logger.info(f"Pushed {pushed}/{len(files)} files")
@@ -1149,7 +1201,11 @@ def _print_remote_plan(plan: RemotePlan, remote_files: Dict[str, int], others) -
             print(f"  {path} ({_mb(remote_files.get(path, 0))})")
 
     print(f"remote now: {len(remote_files)} files, {_mb(plan.current_bytes)}")
-    listing("delete before upload (replaced by .gz)", plan.delete_first)
+    listing(
+        "replaced by .gz (each deleted after its .gz lands, or before it "
+        "if the upload runs out of space)",
+        plan.replaced,
+    )
     print(f"upload: {_mb(plan.upload_bytes)}")
     listing("delete after upload (not in the build)", plan.delete_after)
     print(f"remove empty directories: {len(plan.remove_dirs)}")
@@ -1161,7 +1217,12 @@ def _print_remote_plan(plan: RemotePlan, remote_files: Dict[str, int], others) -
         f"remote after deploy: {_mb(plan.final_bytes)} "
         f"(frees {_mb(plan.current_bytes - plan.final_bytes)})"
     )
-    print(f"free space needed at the peak: {_mb(plan.peak_extra_bytes)}")
+    # A listing cannot see digests, so an unchanged recall pair (which writes
+    # nothing) is still charged for its new copies and backups.
+    print(
+        f"free space needed at the peak: {_mb(plan.peak_extra_bytes)} "
+        "(upper bound; an unchanged recall pair writes nothing)"
+    )
 
 
 def _config_or_exit() -> Tuple[Optional[Dict[str, Any]], int]:

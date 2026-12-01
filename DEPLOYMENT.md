@@ -221,12 +221,16 @@ The root `.htaccess` answers a request for a missing `<name>` with
 browsers and the live verifier receive the same bytes at the same URL. A raw
 file on the host always wins over its `.gz`.
 
-The deploy orders its writes so it can start on a full disk:
+The deploy orders its writes so no URL goes unserved, and so it can still
+start on a full disk:
 
 1. It lists the remote site path.
-2. It deletes each raw file that the build now stores as `.gz`, largest
-   first, and uploads that `.gz` right after it. The new `.htaccess` uploads
-   right after the first delete.
+2. When raw files are replaced by `.gz`, the new `.htaccess` uploads first.
+   Then each `.gz` uploads (largest raw file first) and its raw copy is
+   deleted after it lands. If one of these uploads fails with 452 or ENOSPC,
+   the deploy deletes one replaced raw file (that `.gz`'s own raw copy, or the
+   largest pending one), logs it, and retries once. That URL is unserved until
+   its `.gz` lands.
 3. It uploads the rest of the manifest in the order described above, each
    file through a `.tmp` name and a rename.
 4. After every upload succeeds, it deletes every remote file under the site
@@ -237,8 +241,8 @@ The deploy orders its writes so it can start on a full disk:
 `python backend/scripts/deploy_full_site.py --dry-run` prints the upload
 list and the size of each stored asset type before and after compression,
 without connecting. `--dry-run --remote` also lists the remote site path
-read-only and prints every file it will delete, the space it frees, and the
-free space the upload needs at its peak. The workflow's dry-run input runs
+read-only and prints every file it will delete, the space it frees, and an
+upper bound on the free space the upload needs at its peak. The workflow's dry-run input runs
 `--dry-run --remote`.
 
 Retired routes and files are absent from the manifest, so step 4 removes any

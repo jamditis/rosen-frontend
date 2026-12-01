@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import errno
+import ftplib
 import gzip
 import importlib.util
 import io
@@ -34,12 +35,24 @@ ROOT = "/srv/j/rosen-archive"
 class TreeRemote:
     """A remote filesystem with a write log; listing is the only read used."""
 
-    def __init__(self, files=None, dirs=(), links=(), fail_put=None):
+    def __init__(
+        self, files=None, dirs=(), links=(), fail_put=None, capacity=None, watch=()
+    ):
         self.files = dict(files or {})
         self.dirs = {ROOT, *dirs}
         self.links = set(links)
         self.fail_put = fail_put
+        # Bytes the disk holds; a put past it fails like the host's FTPS server.
+        self.capacity = capacity
+        # Paths that must stay served (raw or .gz) after every write.
+        self.watch = tuple(watch)
+        self.unserved = []
         self.log = []
+
+    def _check_served(self):
+        for path in self.watch:
+            if path not in self.files and f"{path}.gz" not in self.files:
+                self.unserved.append((len(self.log), path))
 
     def _parent_dirs(self, path):
         parent = path.rsplit("/", 1)[0]
@@ -82,13 +95,19 @@ class TreeRemote:
     def put(self, local, remote):
         if self.fail_put and remote.startswith(self.fail_put):
             raise IOError(errno.ENOSPC, "No space left on device")
+        data = Path(local).read_bytes()
+        used = sum(len(v) for k, v in self.files.items() if k != remote)
+        if self.capacity is not None and used + len(data) > self.capacity:
+            self.log.append(("put-refused", remote))
+            raise ftplib.error_temp("452 Transfer aborted. No space left on device")
         self._parent_dirs(remote)
-        self.files[remote] = Path(local).read_bytes()
+        self.files[remote] = data
         self.log.append(("put", remote))
 
     def posix_rename(self, source, target):
         self.files[target] = self.files.pop(source)
         self.log.append(("rename", target))
+        self._check_served()
 
     rename = posix_rename
 
@@ -97,6 +116,7 @@ class TreeRemote:
             raise FileNotFoundError(errno.ENOENT, path)
         del self.files[path]
         self.log.append(("remove", path))
+        self._check_served()
 
     def rmdir(self, path):
         assert not any(
@@ -200,10 +220,8 @@ class TestCompressedCopy:
         ]
 
 
-class TestFullDiskWriteOrder:
-    def test_replaced_raw_files_go_first_and_htaccess_follows_the_first_delete(
-        self, tmp_path, monkeypatch
-    ):
+class TestReplacementWriteOrder:
+    def _setup(self, tmp_path, capacity=None):
         repo = tmp_path / "repo"
         files = [
             _write(repo, ".htaccess", b"# rosen-archive: serve stored gzip assets\n"),
@@ -211,34 +229,117 @@ class TestFullDiskWriteOrder:
             _write(repo, "data/archive-data.json", _big_json("data") * 2),
             _write(repo, "index.html", b"<html>new</html>"),
         ]
+        remote_files = {
+            f"{ROOT}/.htaccess": b"# old\n",
+            f"{ROOT}/data/archive-details.json": b"d" * 500_000,
+            f"{ROOT}/data/archive-data.json": b"a" * 900_000,
+            f"{ROOT}/index.html": b"<html>old</html>",
+        }
+        if capacity == "full":
+            capacity = sum(len(v) for v in remote_files.values())
         remote = TreeRemote(
-            files={
-                f"{ROOT}/.htaccess": b"# old\n",
-                f"{ROOT}/data/archive-details.json": b"d" * 500_000,
-                f"{ROOT}/data/archive-data.json": b"a" * 900_000,
-                f"{ROOT}/index.html": b"<html>old</html>",
-            },
+            files=remote_files,
             dirs={f"{ROOT}/data"},
+            capacity=capacity,
+            watch=(
+                f"{ROOT}/data/archive-details.json",
+                f"{ROOT}/data/archive-data.json",
+            ),
         )
+        return repo, files, remote
+
+    def _assert_final_state(self, repo, remote):
+        assert f"{ROOT}/data/archive-data.json" not in remote.files
+        assert f"{ROOT}/data/archive-details.json" not in remote.files
+        for name in ("archive-data.json", "archive-details.json"):
+            assert (
+                gzip.decompress(remote.files[f"{ROOT}/data/{name}.gz"])
+                == (repo / "data" / name).read_bytes()
+            )
+        assert remote.files[f"{ROOT}/index.html"] == b"<html>new</html>"
+        assert remote.files[f"{ROOT}/.htaccess"].startswith(b"# rosen-archive")
+
+    def test_with_room_each_gz_lands_before_its_raw_copy_goes(
+        self, tmp_path, monkeypatch
+    ):
+        repo, files, remote = self._setup(tmp_path)
 
         result = _push(monkeypatch, remote, files, repo)
 
         assert result == {"ok": True, "files_pushed": 4, "error": None}
-        writes = [entry for entry in remote.log if entry[0] in ("put", "remove")]
+        writes = [e for e in remote.log if e[0] in ("put", "remove")]
         assert writes[:6] == [
+            ("put", f"{ROOT}/.htaccess.tmp"),
+            ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
+            ("remove", f"{ROOT}/data/archive-data.json"),
+            ("put", f"{ROOT}/data/archive-details.json.gz.tmp"),
+            ("remove", f"{ROOT}/data/archive-details.json"),
+            ("put", f"{ROOT}/index.html.tmp"),
+        ]
+        assert remote.unserved == []
+        self._assert_final_state(repo, remote)
+
+    def test_on_a_full_disk_a_452_frees_one_raw_file_and_retries(
+        self, tmp_path, monkeypatch, caplog
+    ):
+        repo, files, remote = self._setup(tmp_path, capacity="full")
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result == {"ok": True, "files_pushed": 4, "error": None}
+        writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
+        assert writes[:5] == [
+            # .htaccess has no raw copy of its own, so the largest goes.
+            ("put-refused", f"{ROOT}/.htaccess.tmp"),
             ("remove", f"{ROOT}/data/archive-data.json"),
             ("put", f"{ROOT}/.htaccess.tmp"),
             ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
-            ("remove", f"{ROOT}/data/archive-details.json"),
             ("put", f"{ROOT}/data/archive-details.json.gz.tmp"),
-            ("put", f"{ROOT}/index.html.tmp"),
         ]
-        assert f"{ROOT}/data/archive-data.json" not in remote.files
-        assert (
-            gzip.decompress(remote.files[f"{ROOT}/data/archive-data.json.gz"])
-            == (repo / "data/archive-data.json").read_bytes()
-        )
-        assert remote.files[f"{ROOT}/index.html"] == b"<html>new</html>"
+        assert "No space for .htaccess; removing data/archive-data.json" in caplog.text
+        # Only the freed file was briefly unserved, until its .gz landed.
+        assert {path for _, path in remote.unserved} == {
+            f"{ROOT}/data/archive-data.json"
+        }
+        self._assert_final_state(repo, remote)
+
+    def test_a_gz_upload_frees_its_own_raw_copy_first(self, tmp_path, monkeypatch):
+        repo, files, remote = self._setup(tmp_path)
+        files = files[1:]  # no .htaccess change; the first .gz meets the full disk
+        remote.capacity = sum(len(v) for v in remote.files.values())
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
+        assert writes[:3] == [
+            ("put-refused", f"{ROOT}/data/archive-data.json.gz.tmp"),
+            ("remove", f"{ROOT}/data/archive-data.json"),
+            ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
+        ]
+
+    def test_no_space_even_after_freeing_stops_the_deploy(self, tmp_path, monkeypatch):
+        repo, files, remote = self._setup(tmp_path, capacity=1000)
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is False
+        assert "452" in result["error"]
+        removed = [e[1] for e in remote.log if e[0] == "remove"]
+        assert removed == [f"{ROOT}/data/archive-data.json"]
+
+    def test_other_upload_errors_do_not_free_space(self, tmp_path, monkeypatch):
+        repo, files, remote = self._setup(tmp_path)
+
+        def refuse(local, path):
+            raise ftplib.error_perm("550 Permission denied")
+
+        remote.put = refuse
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is False
+        assert not [e for e in remote.log if e[0] == "remove"]
 
     def test_plan_reports_space_freed_and_peak_need(self, tmp_path):
         repo = tmp_path / "repo"
@@ -258,14 +359,14 @@ class TestFullDiskWriteOrder:
             uploads, remote_files, {"data", "features", "features/old"}, set(), True
         )
 
-        assert plan.delete_first == ["data/core.json"]
+        assert plan.replaced == ["data/core.json"]
         assert plan.delete_after == ["features/old/index.html"]
         assert plan.remove_dirs == ["features/old", "features"]
         assert plan.current_bytes == 705_800
         assert plan.final_bytes == gz_size + 1000
-        # The raw copy is gone before anything lands, so the largest moment is
-        # index.html's .tmp beside its old copy, still below the start.
-        assert plan.peak_extra_bytes == 0
+        # The .gz lands beside the raw copy before the raw copy goes; that is
+        # the largest moment.
+        assert plan.peak_extra_bytes == gz_size
 
     def test_peak_counts_a_tmp_copy_beside_its_old_file(self, tmp_path):
         repo = tmp_path / "repo"
@@ -403,10 +504,11 @@ class TestDryRunRemote:
 
         out = capsys.readouterr().out
         assert "  .json: 1 files, " in out
-        assert "delete before upload (replaced by .gz): 1 files, 0.6 MB" in out
+        assert "replaced by .gz (each deleted after its .gz lands" in out
+        assert "if the upload runs out of space): 1 files, 0.6 MB" in out
         assert "  data/archive-core.json (0.6 MB)" in out
         assert "delete after upload (not in the build): 1 files" in out
         assert "  features/status-report/index.html" in out
         assert "remote after deploy:" in out and "(frees " in out
-        assert "free space needed at the peak: 0.0 MB" in out
+        assert "free space needed at the peak: 0.0 MB (upper bound" in out
         assert remote.log == []
