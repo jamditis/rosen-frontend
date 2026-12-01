@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-01T04:23:13.911Z",
+  "generated": "2026-12-01T04:28:34.543Z",
   "records": [
     {
       "id": "RECORD-01109",
@@ -234096,7 +234096,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O0014"
+      ]
     },
     {
       "id": "TWTR-22678",
@@ -682887,7 +682891,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00981",
@@ -693085,7 +693092,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1557",
+        "O0098"
+      ]
     },
     {
       "id": "RECORD-00438",
@@ -721782,7 +721792,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O0807",
+        "P0005"
+      ]
     },
     {
       "id": "RECORD-00663",
@@ -721880,7 +721893,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0062"
+      ]
     },
     {
       "id": "CLIP-00078",
@@ -721938,7 +721955,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00022",
@@ -722250,7 +722270,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00026",
@@ -722300,7 +722323,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "C0047"
+      ]
     },
     {
       "id": "CLIP-00052",
@@ -722672,7 +722699,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O2261",
+        "P2732",
+        "C0047"
+      ]
     },
     {
       "id": "CLIP-00035",
@@ -722696,7 +722727,10 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "C0047",
+        "P0005"
+      ]
     },
     {
       "id": "CLIP-00049",
@@ -722966,7 +723000,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0601"
+      ]
     },
     {
       "id": "CLIP-00038",
@@ -722992,7 +723030,11 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "O1359"
+      ]
     },
     {
       "id": "CLIP-00028",
@@ -723020,7 +723062,12 @@
       "verified": true,
       "needsReview": false,
       "type": "article",
-      "relatedIds": []
+      "relatedIds": [
+        "O1313",
+        "P0005",
+        "P0117",
+        "O2260"
+      ]
     },
     {
       "id": "RECORD-00574",
@@ -724207,7 +724254,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00033",
-      "totalMentions": 8
+      "totalMentions": 9
     },
     {
       "id": "C0043",
@@ -724262,7 +724309,7 @@
       "affiliation": "",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00038",
-      "totalMentions": 15
+      "totalMentions": 20
     },
     {
       "id": "C0048",
@@ -724405,7 +724452,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00045",
-      "totalMentions": 3
+      "totalMentions": 4
     },
     {
       "id": "C0063",
@@ -727738,7 +727785,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00291",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0373",
@@ -730026,7 +730073,7 @@
       "affiliation": "",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00554",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0587",
@@ -730334,7 +730381,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00576",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0615",
@@ -735240,7 +735287,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 190
+      "totalMentions": 195
     },
     {
       "id": "O0003",
@@ -735251,7 +735298,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 16
+      "totalMentions": 17
     },
     {
       "id": "O0004",
@@ -735372,7 +735419,7 @@
       "affiliation": "",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00003",
-      "totalMentions": 38
+      "totalMentions": 39
     },
     {
       "id": "O0015",
@@ -735383,7 +735430,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00003",
-      "totalMentions": 68
+      "totalMentions": 70
     },
     {
       "id": "O0016",
@@ -735471,7 +735518,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00003",
-      "totalMentions": 146
+      "totalMentions": 147
     },
     {
       "id": "O0024",
@@ -735581,7 +735628,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00056",
-      "totalMentions": 253
+      "totalMentions": 257
     },
     {
       "id": "O0034",
@@ -735592,7 +735639,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00330",
-      "totalMentions": 23
+      "totalMentions": 24
     },
     {
       "id": "O0035",
@@ -735713,7 +735760,7 @@
       "affiliation": "",
       "prominence": 3,
       "firstMentionRecordId": "RECORD-00022",
-      "totalMentions": 71
+      "totalMentions": 76
     },
     {
       "id": "O0050",
@@ -735889,7 +735936,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00029",
-      "totalMentions": 7
+      "totalMentions": 8
     },
     {
       "id": "O0069",
@@ -736219,7 +736266,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00036",
-      "totalMentions": 3
+      "totalMentions": 4
     },
     {
       "id": "O0099",
@@ -736406,7 +736453,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00045",
-      "totalMentions": 6
+      "totalMentions": 7
     },
     {
       "id": "O0116",
@@ -736824,7 +736871,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00057",
-      "totalMentions": 15
+      "totalMentions": 16
     },
     {
       "id": "O0159",
@@ -737055,7 +737102,7 @@
       "affiliation": "New York University",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00060",
-      "totalMentions": 3
+      "totalMentions": 40
     },
     {
       "id": "O0180",
@@ -737429,7 +737476,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00074",
-      "totalMentions": 3
+      "totalMentions": 4
     },
     {
       "id": "O0214",
@@ -737440,7 +737487,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00074",
-      "totalMentions": 8
+      "totalMentions": 9
     },
     {
       "id": "O0215",
@@ -738419,7 +738466,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00103",
-      "totalMentions": 7
+      "totalMentions": 8
     },
     {
       "id": "O0305",
@@ -740014,7 +740061,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00185",
-      "totalMentions": 25
+      "totalMentions": 26
     },
     {
       "id": "O0457",
@@ -741213,7 +741260,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00212",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O0569",
@@ -742973,7 +743020,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00299",
-      "totalMentions": 1
+      "totalMentions": 3
     },
     {
       "id": "O0737",
@@ -743743,7 +743790,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00333",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O0808",
@@ -747296,7 +747343,7 @@
       "affiliation": "",
       "prominence": 2,
       "firstMentionRecordId": "RECORD-00545",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O1143",
@@ -748407,7 +748454,7 @@
       "affiliation": "None",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 378
+      "totalMentions": 428
     },
     {
       "id": "P0006",
@@ -748462,7 +748509,7 @@
       "affiliation": "None",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00002",
-      "totalMentions": 65
+      "totalMentions": 66
     },
     {
       "id": "P0011",
@@ -748682,7 +748729,7 @@
       "affiliation": "The New York Times",
       "prominence": 10,
       "firstMentionRecordId": "RECORD-00005",
-      "totalMentions": 34
+      "totalMentions": 35
     },
     {
       "id": "P0031",
@@ -749518,7 +749565,7 @@
       "affiliation": "CNN",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00027",
-      "totalMentions": 3
+      "totalMentions": 4
     },
     {
       "id": "P0110",
@@ -749606,7 +749653,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00028",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "P0118",
@@ -750112,7 +750159,7 @@
       "affiliation": "The Wichita Eagle",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00038",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "P0164",
@@ -750167,7 +750214,7 @@
       "affiliation": "CNN",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00039",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P0169",
@@ -751487,7 +751534,7 @@
       "affiliation": "Founder of blogging",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00070",
-      "totalMentions": 25
+      "totalMentions": 30
     },
     {
       "id": "P0291",
@@ -751652,7 +751699,7 @@
       "affiliation": "Studio 20",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00074",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P0306",
@@ -751663,7 +751710,7 @@
       "affiliation": "Studio 20, New York Daily News",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00074",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P0307",
@@ -751707,7 +751754,7 @@
       "affiliation": "None",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00075",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "P0311",
@@ -754875,7 +754922,7 @@
       "affiliation": "The Washington Post",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00161",
-      "totalMentions": 5
+      "totalMentions": 6
     },
     {
       "id": "P0602",
@@ -756646,7 +756693,7 @@
       "affiliation": "The New York Times",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00192",
-      "totalMentions": 7
+      "totalMentions": 8
     },
     {
       "id": "P0763",
@@ -761695,7 +761742,7 @@
       "affiliation": "ABCNews.com, Studio 20 (NYU)",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00291",
-      "totalMentions": 1
+      "totalMentions": 11
     },
     {
       "id": "P1226",
@@ -761706,7 +761753,7 @@
       "affiliation": "New York University",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00291",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P1227",
@@ -762652,7 +762699,7 @@
       "affiliation": "The New York Times",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00323",
-      "totalMentions": 4
+      "totalMentions": 5
     },
     {
       "id": "P1314",
@@ -763147,7 +763194,7 @@
       "affiliation": "Nieman Foundation",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00333",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P1359",
@@ -768350,7 +768397,7 @@
       "affiliation": "Poynter",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00456",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P1837",
@@ -768372,7 +768419,7 @@
       "affiliation": "NPR",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00456",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "P1839",
@@ -768383,7 +768430,7 @@
       "affiliation": "Apture",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00456",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P1840",
@@ -771925,7 +771972,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "RECORD-00595",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2165",
@@ -772640,7 +772687,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00073",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "W0058",
@@ -772662,7 +772709,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00074",
-      "totalMentions": 2
+      "totalMentions": 3
     },
     {
       "id": "W0060",
@@ -778668,7 +778715,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00837",
-      "totalMentions": 1
+      "totalMentions": 21
     },
     {
       "id": "W0673",
@@ -778932,7 +778979,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00001",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "E0228",
@@ -781000,7 +781047,7 @@
       "affiliation": "",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00486",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0710",
@@ -784047,7 +784094,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00587",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "W0761",
@@ -788095,7 +788142,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00687",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C0902",
@@ -789855,7 +789902,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00707",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O1503",
@@ -791978,7 +792025,7 @@
       "affiliation": "NYU Studio 20",
       "prominence": 3,
       "firstMentionRecordId": "RECORD-00730",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O1540",
@@ -793166,7 +793213,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00750",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O1558",
@@ -793452,7 +793499,7 @@
       "affiliation": "",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00753",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C1048",
@@ -793474,7 +793521,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00753",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "E0353",
@@ -794728,7 +794775,7 @@
       "affiliation": "Knight Foundation",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00767",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2576",
@@ -794959,7 +795006,7 @@
       "affiliation": "",
       "prominence": 9,
       "firstMentionRecordId": "RECORD-00769",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2584",
@@ -795861,7 +795908,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00790",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O1617",
@@ -797104,7 +797151,7 @@
       "affiliation": "",
       "prominence": 5,
       "firstMentionRecordId": "RECORD-00810",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "W0951",
@@ -799249,7 +799296,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00835",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C1201",
@@ -802087,7 +802134,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00891",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2676",
@@ -802131,7 +802178,7 @@
       "affiliation": "",
       "prominence": 8,
       "firstMentionRecordId": "RECORD-00892",
-      "totalMentions": 1
+      "totalMentions": 5
     },
     {
       "id": "W1040",
@@ -802307,7 +802354,7 @@
       "affiliation": "",
       "prominence": 6,
       "firstMentionRecordId": "RECORD-00893",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "W1044",
@@ -803242,7 +803289,7 @@
       "affiliation": "",
       "prominence": 7,
       "firstMentionRecordId": "RECORD-00781",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "W1071",
@@ -806091,7 +806138,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00004",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2724",
@@ -806146,7 +806193,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00041",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "C1331",
@@ -806168,7 +806215,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00048",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O2255",
@@ -806179,7 +806226,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00048",
-      "totalMentions": 1
+      "totalMentions": 4
     },
     {
       "id": "W1272",
@@ -806267,7 +806314,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00075",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "O2258",
@@ -806278,7 +806325,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00075",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2729",
@@ -806289,7 +806336,7 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "TUMBLR-00076",
-      "totalMentions": 1
+      "totalMentions": 2
     },
     {
       "id": "P2730",
@@ -806421,6 +806468,39 @@
       "affiliation": "",
       "prominence": 4,
       "firstMentionRecordId": "CLIP-00013",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2260",
+      "type": "Organization",
+      "name": "Tikkun",
+      "normalizedName": "tikkun",
+      "role": "Magazine",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00028",
+      "totalMentions": 1
+    },
+    {
+      "id": "P2732",
+      "type": "Person",
+      "name": "Roger Tatarian",
+      "normalizedName": "roger tatarian",
+      "role": "Professor of journalism, California State University, Fresno",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00039",
+      "totalMentions": 1
+    },
+    {
+      "id": "O2261",
+      "type": "Organization",
+      "name": "California State University, Fresno",
+      "normalizedName": "california state university, fresno",
+      "role": "University",
+      "affiliation": "",
+      "prominence": 4,
+      "firstMentionRecordId": "CLIP-00039",
       "totalMentions": 1
     }
   ],
@@ -812525,6 +812605,7 @@
     "California Recall Election",
     "California Recall Election 2003",
     "California Recall Vote 2003",
+    "California State University, Fresno",
     "California policy",
     "California recall election in 2003",
     "Caliphate podcast",
@@ -834662,6 +834743,7 @@
     "Roger Mudd",
     "Roger Simon",
     "Roger Sollenberger",
+    "Roger Tatarian",
     "Roger that",
     "Rogers Cadenhead",
     "Roland Barthes",
@@ -841634,6 +841716,7 @@
     "Tiffany B. Brown",
     "Tightening social media restrictions against the expression of political...",
     "TikTok",
+    "Tikkun",
     "Tim Alberta",
     "Tim Armstrong",
     "Tim Blair",
@@ -848740,6 +848823,7 @@
     "calculus",
     "calculus change",
     "calibrated centrism",
+    "california state university, fresno",
     "call for assistance",
     "call for proposals",
     "call out bigotry",
@@ -864328,6 +864412,7 @@
     "robcosengroven",
     "rochester democrat and chronicle",
     "rodney benson",
+    "roger tatarian",
     "rogue presidency",
     "role of experts",
     "role of journalism",
@@ -866219,6 +866304,7 @@
     "thumbsucker profiles",
     "ticket purchase",
     "tightrope",
+    "tikkun",
     "time",
     "time accuracy",
     "time deadlines",

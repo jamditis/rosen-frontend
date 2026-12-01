@@ -1,4 +1,4 @@
-import { html } from '../html.js?v=3.8.99';
+import { html } from '../html.js?v=3.9.0';
 import { X } from 'lucide-react';
 
 /**

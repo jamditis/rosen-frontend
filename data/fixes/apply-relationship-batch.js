@@ -20,6 +20,10 @@
  * reuses that entity, so a batch cannot mint a duplicate. New ids continue each
  * prefix's sequence and never reuse a retired id from entity-merges.csv.
  *
+ * total_mentions counts the records an entity is mentioned in. Each record
+ * where the batch links an entity that had no relationship there yet adds one;
+ * a new entity starts at the number of batch records that mention it.
+ *
  * Rows the batch does not change keep their bytes; see data/lib/csv-record-surgery.js.
  * A batch whose rows are all present already is a no-op, so re-runs are safe; a
  * batch with only some of its rows present is refused rather than half-applied.
@@ -45,13 +49,20 @@ const PREFIX = { Person: 'P', Organization: 'O', Work: 'W', Concept: 'C', Event:
 
 /**
  * Whether a batch is already applied: 'applied' when every row exists (same
- * record, type, and snippet), 'new' when none does. A partial match is refused,
- * so an overlapping batch cannot silently drop its unapplied rows.
+ * record, type, snippet, source, and target), 'new' when none does. An endpoint
+ * given as an id matches that id; one given as { name, type } matches by name,
+ * case-insensitive. A partial match is refused, so an overlapping batch cannot
+ * silently drop its unapplied rows.
  */
 export function batchState(rows, relationships) {
-  const existing = new Set(relationships.map((row) => (
-    `${row.source_record_id}|${row.relationship_type}|${row.context_snippet}`)));
-  const present = rows.filter((row) => existing.has(`${row.record}|${row.type}|${row.snippet}`)).length;
+  const sameEndpoint = (endpoint, id, name) => (typeof endpoint === 'string'
+    ? endpoint === id
+    : endpoint.name.trim().toLowerCase() === (name || '').toLowerCase());
+  const present = rows.filter((row) => relationships.some((rel) => rel.source_record_id === row.record
+    && rel.relationship_type === row.type
+    && rel.context_snippet === row.snippet
+    && sameEndpoint(row.source, rel.source_entity_id, rel.source_entity_name)
+    && sameEndpoint(row.target, rel.target_entity_id, rel.target_entity_name))).length;
   if (present === 0) return 'new';
   if (present === rows.length) return 'applied';
   throw new Error(`batch is partly applied (${present} of ${rows.length} rows exist); resolve the overlap first`);
@@ -87,7 +98,7 @@ export function planBatch(rows, { records, entities, relationships, retired, reg
       affiliation: '',
       prominence_score: '4',
       first_mention_record_id: recordId,
-      total_mentions: '1',
+      total_mentions: '0',
       related_entities: '',
       notes: `Added from a reviewed relationship batch, ${date}.`,
     };
@@ -129,7 +140,21 @@ export function planBatch(rows, { records, entities, relationships, retired, reg
       extracted_date: date,
     };
   });
-  return { newEntities, newRows };
+
+  // One mention per record where an entity gains its first relationship.
+  const known = new Set(relationships.flatMap((row) => [
+    `${row.source_record_id}|${row.source_entity_id}`, `${row.source_record_id}|${row.target_entity_id}`]));
+  const mentionsAdded = new Map();
+  for (const row of newRows) {
+    for (const id of [row.source_entity_id, row.target_entity_id]) {
+      const key = `${row.source_record_id}|${id}`;
+      if (known.has(key)) continue;
+      known.add(key);
+      mentionsAdded.set(id, (mentionsAdded.get(id) || 0) + 1);
+    }
+  }
+  for (const entity of newEntities) entity.total_mentions = String(mentionsAdded.get(entity.entity_id));
+  return { newEntities, newRows, mentionsAdded };
 }
 
 async function main() {
@@ -150,7 +175,7 @@ async function main() {
   // Read only, never rewritten, and LF-delimited unlike the CRLF tables, so a
   // plain parse is enough; the byte-preserving loader expects CRLF records.
   const retired = parse(readFileSync(MERGES_PATH, 'utf-8'), { columns: true }).map((row) => row.retired_id);
-  const { newEntities, newRows } = planBatch(ROWS, {
+  const { newEntities, newRows, mentionsAdded } = planBatch(ROWS, {
     records: recordTexts,
     entities: entities.entries.map((entry) => entry.record),
     relationships: relationships.entries.map((entry) => entry.record),
@@ -159,10 +184,19 @@ async function main() {
     date: DATE,
   });
 
+  // Existing entities the batch mentions in new records get those mentions added.
+  const entityRows = entities.entries.map((entry) => (mentionsAdded.has(entry.record.entity_id)
+    ? { ...entry.record, total_mentions: String((Number(entry.record.total_mentions) || 0) + mentionsAdded.get(entry.record.entity_id)) }
+    : entry.record));
+  const raised = entityRows.filter((row, i) => row !== entities.entries[i].record).length;
+
   const outputs = [];
-  for (const [file, filePath, additions] of [[entities, ENTITIES_PATH, newEntities], [relationships, RELATIONSHIPS_PATH, newRows]]) {
-    const raws = file.entries.map((entry) => entry.raw);
-    const expected = file.entries.map((entry) => entry.record);
+  for (const [file, filePath, additions, current] of [
+    [entities, ENTITIES_PATH, newEntities, entityRows],
+    [relationships, RELATIONSHIPS_PATH, newRows, relationships.entries.map((entry) => entry.record)],
+  ]) {
+    const raws = file.entries.map((entry, i) => (current[i] === entry.record ? entry.raw : serializeRecord(current[i], file.columns)));
+    const expected = [...current];
     for (const addition of additions) {
       const record = Object.fromEntries(file.columns.map((column) => [column, addition[column] ?? '']));
       raws.push(serializeRecord(record, file.columns));
@@ -174,6 +208,7 @@ async function main() {
     outputs.push([filePath, text]);
   }
   console.log(`${path.basename(batchPath)}: ${newRows.length} relationships across ${batchRecords.size} records, ${newEntities.length} new entities`);
+  console.log(`  total_mentions raised on ${raised} existing entities`);
   for (const entity of newEntities) console.log(`  new ${entity.entity_id} ${entity.entity_type} ${entity.entity_name}`);
   if (process.argv.includes('--dry-run')) return;
   assertNoPendingCapture(RECORDS_PATH);

@@ -239,7 +239,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 7,
-        "totalRows": 1116,
+        "totalRows": 1120,
         "asOfDate": "2026-12-01",
         "exampleRelationshipIds": [
           "RECORD-00503_REL_032",
@@ -248,7 +248,7 @@
           "RECORD-00684_REL_014",
           "RECORD-00708_REL_021"
         ],
-        "note": "7 of 1116 current Criticizes rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes (concepts can criticize other concepts, e.g. \"Weblogging criticizes View from Nowhere\"). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "7 of 1120 current Criticizes rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes (concepts can criticize other concepts, e.g. \"Weblogging criticizes View from Nowhere\"). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 7,
@@ -371,7 +371,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 125,
-        "totalRows": 2487,
+        "totalRows": 2489,
         "asOfDate": "2026-12-01",
         "exampleRelationshipIds": [
           "RECORD-00003_REL_006",
@@ -380,7 +380,7 @@
           "RECORD-00071_REL_007",
           "RECORD-00082_REL_001"
         ],
-        "note": "125 of 2487 current Discusses rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes and Organization plus Person to allowedTargetTypes. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "125 of 2489 current Discusses rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Concept to allowedSourceTypes and Organization plus Person to allowedTargetTypes. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 9,
@@ -488,7 +488,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 685,
-        "totalRows": 3228,
+        "totalRows": 3238,
         "asOfDate": "2026-12-01",
         "exampleRelationshipIds": [
           "RECORD-00003_REL_004",
@@ -497,7 +497,7 @@
           "RECORD-00020_REL_009",
           "RECORD-00020_REL_010"
         ],
-        "note": "685 of 3228 current Affiliated With rows have a source or target entity type outside the declared allowlist. The issue #737 curator ruling, 2026-08-27, keeps this type strictly directed (Person source, Organization target); do not widen it. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "685 of 3238 current Affiliated With rows have a source or target entity type outside the declared allowlist. The issue #737 curator ruling, 2026-08-27, keeps this type strictly directed (Person source, Organization target); do not widen it. These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 56,
@@ -549,7 +549,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 127,
-        "totalRows": 553,
+        "totalRows": 555,
         "asOfDate": "2026-12-01",
         "exampleRelationshipIds": [
           "RECORD-00005_REL_002",
@@ -558,7 +558,7 @@
           "RECORD-00060_REL_001",
           "RECORD-00098_REL_014"
         ],
-        "note": "127 of 553 current Published In rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Person to allowedSourceTypes (\"Jay Rosen published in PressThink\" is normal byline shorthand, not an error). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "127 of 555 current Published In rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Person to allowedSourceTypes (\"Jay Rosen published in PressThink\" is normal byline shorthand, not an error). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 11,
@@ -728,7 +728,7 @@
       "endpointEnforcement": "reviewed",
       "endpointDivergence": {
         "violatingRows": 6,
-        "totalRows": 291,
+        "totalRows": 294,
         "asOfDate": "2026-12-01",
         "exampleRelationshipIds": [
           "RECORD-00001_REL_007",
@@ -737,7 +737,7 @@
           "RECORD-00717_REL_009",
           "RECORD-00721_REL_016"
         ],
-        "note": "6 of 291 current Supports rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Work to allowedTargetTypes (\"an organization supports a project or publication\" is common usage). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
+        "note": "6 of 294 current Supports rows still have a source or target entity type outside the declared allowlist, even after the issue #737 curator ruling, 2026-08-27 added Work to allowedTargetTypes (\"an organization supports a project or publication\" is common usage). These rows are listed in data/relationship-review-report.json for curator review; they are not validation failures. New rows must follow the declared endpoint types."
       },
       "directionalContradictions": {
         "pairCount": 8,
