@@ -38,6 +38,8 @@ runners. Do not run repository CI on the local machine or fleet.
 
 ## Deployment and rollback
 
+`.github/workflows/source-discovery-deploy.yml` runs these two commands after a merge to `main` that changes this directory, then requires `/health` to report the merged `SOURCE_MANIFEST_VERSION`. A daily run fails when the live `manifestVersion` differs from `main`. Run them by hand only when that workflow cannot run.
+
 Apply migrations before deploying the reviewed native ES modules. The configuration disables local bundling; all repository checks run on hosted CI:
 
 ```bash

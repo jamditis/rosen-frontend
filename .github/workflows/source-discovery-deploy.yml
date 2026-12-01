@@ -1,0 +1,99 @@
+name: Source-discovery Worker deploy
+
+# Deploys workers/source-discovery after a merge to main that changes it, then
+# reads /health back and requires the merged SOURCE_MANIFEST_VERSION. A daily
+# drift check fails when the live manifestVersion differs from main, so merged
+# but undeployed Worker code is reported (issue #1008: #975 merged Nov. 17 and
+# stayed undeployed until Dec. 1).
+#
+# Setup (owner action, not done by this file):
+#   - Environment `source-discovery`, deployment branch `main` only.
+#   - Environment secret CLOUDFLARE_API_TOKEN: account-scoped to the jamditis
+#     Cloudflare account only, permissions Workers Scripts:Edit and D1:Edit
+#     (D1 edit is needed for `d1 migrations apply`).
+#   - Environment variable CLOUDFLARE_ACCOUNT_ID: that account's ID.
+# Until the secret exists, the deploy job fails at its first step and the
+# drift check keeps reporting any gap.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/source-discovery/**'
+      - '.github/workflows/source-discovery-deploy.yml'
+      - '.github/scripts/check-source-discovery-manifest.mjs'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 10 * * *'
+
+permissions:
+  contents: read
+
+# One Worker deploy at a time; never cancel a deploy mid-flight.
+concurrency:
+  group: source-discovery-deploy
+  cancel-in-progress: false
+
+env:
+  WRANGLER_VERSION: '4.168.0'
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  test:
+    if: github.event_name != 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - run: npm ci
+      - run: npm run test:workers
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: source-discovery
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: workers/source-discovery
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+
+      - name: Require Cloudflare credentials
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN (secret) and CLOUDFLARE_ACCOUNT_ID (variable) on the source-discovery environment."
+            exit 1
+          fi
+
+      # Order from workers/source-discovery/README.md: migrations, then code.
+      - name: Apply D1 migrations
+        run: npx --yes "wrangler@$WRANGLER_VERSION" d1 migrations apply rosen-source-discovery-ledger --remote --config wrangler.jsonc
+
+      - name: Deploy Worker
+        run: npx --yes "wrangler@$WRANGLER_VERSION" deploy --no-bundle --config wrangler.jsonc --message "main $GITHUB_SHA"
+
+      - name: Read back /health manifestVersion
+        working-directory: .
+        run: node .github/scripts/check-source-discovery-manifest.mjs --attempts 12
+
+  drift:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - name: Compare live manifestVersion with main
+        run: node .github/scripts/check-source-discovery-manifest.mjs
