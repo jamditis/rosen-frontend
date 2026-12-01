@@ -1438,9 +1438,7 @@ def _dry_run(files: List[Path], repo_root: Path, remote_plan: bool) -> int:
                 read_only, site, mtimes
             )
             manifest = _read_deploy_manifest(read_only, site, remote_files)
-            digests = {
-                target: _local_file_digest(local) for target, local in uploads
-            }
+            digests = {target: _local_file_digest(local) for target, local in uploads}
             unchanged = _unchanged_targets(
                 read_only, site, uploads, remote_files, mtimes, manifest, digests
             )

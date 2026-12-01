@@ -688,7 +688,9 @@ class TestChangedFilesOnly:
         assert result["ok"] is True
         assert manifest_tmp not in remote.files
 
-    def test_dry_run_reports_changed_count_and_bytes(self, tmp_path, monkeypatch, capsys):
+    def test_dry_run_reports_changed_count_and_bytes(
+        self, tmp_path, monkeypatch, capsys
+    ):
         repo, files = self._build(tmp_path)
         remote = TreeRemote()
         _push(monkeypatch, remote, files, repo)
@@ -702,8 +704,7 @@ class TestChangedFilesOnly:
 
         out = capsys.readouterr().out
         assert (
-            "changed: would upload 1 files, 0.0 MB; unchanged, skipped: 2 files"
-            in out
+            "changed: would upload 1 files, 0.0 MB; unchanged, skipped: 2 files" in out
         )
         assert "delete after upload (not in the build): 0 files" in out
         assert remote.log == []
