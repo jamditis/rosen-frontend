@@ -198,6 +198,15 @@ _RECALL_ARTIFACT_PAIRS: Tuple[Tuple[str, str], ...] = (
     _RECALL_ARTIFACT_PAIR,
     _SOCIAL_RECALL_ARTIFACT_PAIR,
 )
+# Public-path transaction files of an older pair publisher. The pair publish
+# reads them to restore an interrupted pair, so the deploy never removes them
+# before it.
+_PAIR_TRANSACTION_FILES: frozenset = frozenset(
+    f"{member}{suffix}"
+    for pair in _RECALL_ARTIFACT_PAIRS
+    for member in pair
+    for suffix in (".pair-tmp", ".pair-backup", ".pair-backup-tmp", ".pair-restore-tmp")
+)
 
 # Walking _DEPLOY_DIRS, prune these.
 _EXCLUDE_NAMES: frozenset = frozenset({"__pycache__", ".DS_Store", ".gitkeep"})
@@ -989,6 +998,7 @@ class RemotePlan(NamedTuple):
 
     replaced: List[str]
     delete_first: List[str]
+    delete_after: List[str]
     remove_dirs: List[str]
     current_bytes: int
     upload_bytes: int
@@ -1044,12 +1054,15 @@ def _write_or_free_space(
 
     ``reclaim`` lists the remote files whose current copies this deploy
     overwrites or deletes anyway, largest first, and ``sizes`` their sizes.
-    Before each retry the write's own old copies (its targets, or the raw copy
-    a .gz replaces) go first, then the largest others, until the freed bytes
+    Before each retry the write's own old copies (its targets, or the other
+    stored form of the same asset) go first, then the largest others, until the freed bytes
     cover ``need``. A freed URL is unserved until its new copy lands
     (accepted, Joe, Dec. 1, 2026: a static archive whose every file we hold).
     """
-    own = {*targets, *(t[: -len(".gz")] for t in targets if t.endswith(".gz"))}
+    own = {
+        *targets,
+        *(t[: -len(".gz")] if t.endswith(".gz") else f"{t}.gz" for t in targets),
+    }
     while True:
         try:
             write()
@@ -1104,14 +1117,18 @@ def plan_remote(
     )
     first = set(replaced)
     delete_first: List[str] = []
+    delete_after: List[str] = []
     remove_dirs: List[str] = []
     if prune:
-        delete_first = sorted(
+        # A .gz whose asset now ships raw serves its URL until the raw copy
+        # lands, and pair transaction files serve the pair publish.
+        held = _PAIR_TRANSACTION_FILES | {f"{target}.gz" for target in targets}
+        gone = sorted(
             rel for rel in remote_files if rel not in targets and rel not in first
         )
-        remaining = (
-            (set(remote_files) - first - set(delete_first)) | targets | remote_others
-        )
+        delete_first = [rel for rel in gone if rel not in held]
+        delete_after = [rel for rel in gone if rel in held]
+        remaining = (set(remote_files) - first - set(gone)) | targets | remote_others
         remove_dirs = sorted(
             (
                 directory
@@ -1149,10 +1166,11 @@ def plan_remote(
     return RemotePlan(
         replaced=replaced,
         delete_first=delete_first,
+        delete_after=delete_after,
         remove_dirs=remove_dirs,
         current_bytes=current,
         upload_bytes=sum(sizes.values()),
-        final_bytes=used,
+        final_bytes=used - sum(remote_files[rel] for rel in delete_after),
         peak_extra_bytes=max(0, peak - current),
     )
 
@@ -1191,8 +1209,9 @@ def push_files(
     (_unchanged_targets); with ``prune_remote`` the deploy manifest is written
     after the uploads. With ``prune_remote`` (a full manifest only), every
     remote file under the site path that the build does not ship is deleted
-    before the first upload, and directories left empty are removed after the
-    last. A raw file that the build now stores as .gz is deleted after its .gz
+    before the first upload, except an old .gz whose asset now ships raw and
+    pair transaction files, which go after the last upload with directories
+    left empty. A raw file that the build now stores as .gz is deleted after its .gz
     lands. When any write meets a full disk, remote bytes the deploy replaces
     anyway are freed and the write retried (_write_or_free_space).
     """
@@ -1285,7 +1304,11 @@ def push_files(
             # Remote bytes this deploy replaces anyway; a write that meets a
             # full disk frees them, largest first (_write_or_free_space).
             reclaim = sorted(
-                {*plan.replaced, *(t for t in local_by_target if t in remote_files)},
+                {
+                    *plan.replaced,
+                    *(t for t in local_by_target if t in remote_files),
+                    *(rel for rel in plan.delete_after if rel.endswith(".gz")),
+                },
                 key=lambda rel: (-remote_files[rel], rel),
             )
             for op, rel in _operations(uploads, plan.replaced):
@@ -1332,6 +1355,10 @@ def push_files(
                 if pushed % 25 == 0 or pushed == len(uploads):
                     logger.info(f"Pushed {pushed}/{len(uploads)} files")
 
+            for rel in plan.delete_after:
+                _remove_remote_if_exists(
+                    remote, remote_transfer.scoped_archive_child(site, rel)
+                )
             for directory in plan.remove_dirs:
                 remote.rmdir(remote_transfer.scoped_archive_child(site, directory))
                 logger.info(f"Removed empty directory: {directory}")
@@ -1416,6 +1443,10 @@ def _print_remote_plan(plan: RemotePlan, remote_files: Dict[str, int], others) -
     )
     print(f"upload: {_mb(plan.upload_bytes)}")
     listing("delete before upload (not in the build)", plan.delete_first)
+    listing(
+        "delete after upload (old .gz of an asset now raw, pair transaction files)",
+        plan.delete_after,
+    )
     print(f"remove empty directories: {len(plan.remove_dirs)}")
     for directory in plan.remove_dirs:
         print(f"  {directory}")

@@ -546,6 +546,39 @@ class TestRemoteCleanup:
         for rel in ("index.html", "r/RECORD-00001.html", "frontend/components/App.js"):
             assert f"{ROOT}/{rel}" in remote.files
 
+    def test_an_old_gz_serves_until_its_raw_replacement_lands(
+        self, tmp_path, monkeypatch
+    ):
+        repo = tmp_path / "repo"
+        files = [_write(repo, "data/small.json", b'{"now":"below the threshold"}')]
+        remote = TreeRemote(
+            files={f"{ROOT}/data/small.json.gz": b"old gzip bytes"},
+            dirs={f"{ROOT}/data"},
+            watch=(f"{ROOT}/data/small.json",),
+        )
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert f"{ROOT}/data/small.json.gz" not in remote.files
+        assert remote.unserved == []
+
+    def test_pair_transaction_files_wait_for_the_pair_publish(self, tmp_path):
+        remote_files = {
+            "data/archive-embeddings.bin.pair-backup": 10,
+            "data/archive-embeddings.json.pair-backup": 10,
+            "r/STALE-00002.html": 10,
+        }
+
+        plan = deploy.plan_remote([], remote_files, {"data", "r"}, set(), True)
+
+        assert plan.delete_first == ["r/STALE-00002.html"]
+        assert plan.delete_after == [
+            "data/archive-embeddings.bin.pair-backup",
+            "data/archive-embeddings.json.pair-backup",
+        ]
+        assert plan.remove_dirs == ["data", "r"]
+
     def test_on_a_full_disk_stale_files_make_the_room(self, tmp_path, monkeypatch):
         repo, files = self._build(tmp_path)
         remote = self._remote()

@@ -229,7 +229,11 @@ each `.tmp` copy.
 
 1. It lists the remote site path, then deletes every remote file under it
    that the build does not upload or skip (retired pages, leftover `.tmp`
-   files). Their space is the first space freed.
+   files). Their space is the first space freed. Two kinds wait until after
+   the last upload: an old `.gz` whose asset now ships raw (it serves the URL
+   until the raw copy lands) and the public `.pair-*` transaction files of
+   the older recall pair publisher (the pair publish reads them to restore an
+   interrupted pair).
 2. When raw files are replaced by `.gz`, the new `.htaccess` uploads first.
    Then each `.gz` uploads (largest raw file first) and its raw copy is
    deleted after it lands.
@@ -240,7 +244,8 @@ each `.tmp` copy.
    `j/rosen-archive/.deploy-manifest.json` by the last full deploy still
    match, or the deploy reads the remote file and compares its SHA-256.
    Reading uses no host disk.
-4. After the last upload, it removes directories left empty and writes a new
+4. After the last upload, it deletes those two kinds, removes directories left
+   empty and writes a new
    manifest. A manifest that fails to upload is logged and does not fail the
    deploy; the next deploy reads remote files instead.
 
