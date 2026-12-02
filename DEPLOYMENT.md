@@ -222,16 +222,17 @@ The root `.htaccess` answers a request for a missing `<name>` with
 browsers and the live verifier receive the same bytes at the same URL. A raw
 file on the host always wins over its `.gz`.
 
-The deploy orders its writes so no URL goes unserved, and so it can still
-start on a full disk:
+The deploy orders its writes so it can still run on a full disk. The host
+disk is shared with the rest of the PressThink account, so other files can
+fill it; a deploy that replaces files of the same size still needs room for
+each `.tmp` copy.
 
-1. It lists the remote site path.
+1. It lists the remote site path, then deletes every remote file under it
+   that the build does not upload or skip (retired pages, leftover `.tmp`
+   files). Their space is the first space freed.
 2. When raw files are replaced by `.gz`, the new `.htaccess` uploads first.
    Then each `.gz` uploads (largest raw file first) and its raw copy is
-   deleted after it lands. If one of these uploads fails with 452 or ENOSPC,
-   the deploy deletes one replaced raw file (that `.gz`'s own raw copy, or the
-   largest pending one), logs it, and retries once. That URL is unserved until
-   its `.gz` lands.
+   deleted after it lands.
 3. It uploads the rest of the manifest in the order described above, each
    file through a `.tmp` name and a rename. It skips a file whose remote copy
    already holds the same bytes. The sizes must match; then either the size,
@@ -239,12 +240,19 @@ start on a full disk:
    `j/rosen-archive/.deploy-manifest.json` by the last full deploy still
    match, or the deploy reads the remote file and compares its SHA-256.
    Reading uses no host disk.
-4. After every upload succeeds, it deletes every remote file under the site
-   path that the build did not upload or skip, then removes directories left
-   empty, and last writes a new manifest. A manifest that fails to upload is
-   logged and does not fail the deploy; the next deploy reads remote files instead.
-   Symlinks and other special entries are left alone. Every path is scoped
-   to `j/rosen-archive`; nothing outside it is listed or changed.
+4. After the last upload, it removes directories left empty and writes a new
+   manifest. A manifest that fails to upload is logged and does not fail the
+   deploy; the next deploy reads remote files instead.
+
+Any write in steps 2 and 3, recall pairs included, that fails with 452 or
+ENOSPC removes its partial `.tmp`, then deletes remote files the deploy
+replaces anyway: the write's own old copy (or the raw copy its `.gz`
+replaces) first, then the largest pending ones, until the freed bytes cover
+the write. It logs each delete and retries. A freed URL is unserved until its
+new copy lands (accepted, Joe, Dec. 1, 2026: the archive is static and every
+file is in the repository). The deploy stops only when nothing is left to free.
+Symlinks and other special entries are left alone. Every path is scoped to
+`j/rosen-archive`; nothing outside it is listed or changed.
 
 `python backend/scripts/deploy_full_site.py --dry-run` prints the upload
 list and the size of each stored asset type before and after compression,
@@ -254,7 +262,7 @@ changed and will upload, every file it will delete, the space it frees, and an
 upper bound on the free space the upload needs at its peak. The workflow's dry-run input runs
 `--dry-run --remote`.
 
-Retired routes and files are absent from the manifest, so step 4 removes any
+Retired routes and files are absent from the manifest, so step 1 removes any
 stale production copy:
 
 ```

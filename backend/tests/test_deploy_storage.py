@@ -290,9 +290,11 @@ class TestReplacementWriteOrder:
 
         assert result == {"ok": True, "files_pushed": 4, "error": None}
         writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
-        assert writes[:5] == [
-            # .htaccess has no raw copy of its own, so the largest goes.
+        assert writes[:6] == [
+            # Its own old copy is too small to make room, so the largest
+            # replaced file goes with it.
             ("put-refused", f"{ROOT}/.htaccess.tmp"),
+            ("remove", f"{ROOT}/.htaccess"),
             ("remove", f"{ROOT}/data/archive-data.json"),
             ("put", f"{ROOT}/.htaccess.tmp"),
             ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
@@ -314,11 +316,73 @@ class TestReplacementWriteOrder:
 
         assert result["ok"] is True
         writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
-        assert writes[:3] == [
+        assert writes[:4] == [
+            # Not in this build, so it goes first.
+            ("remove", f"{ROOT}/.htaccess"),
             ("put-refused", f"{ROOT}/data/archive-data.json.gz.tmp"),
             ("remove", f"{ROOT}/data/archive-data.json"),
             ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
         ]
+
+    def test_a_changed_file_on_a_full_disk_frees_its_own_old_copy(
+        self, tmp_path, monkeypatch
+    ):
+        # Dec. 2, 2026: a version bump changed every page, nothing was stale
+        # or stored as .gz for the first time, and the first upload met 452.
+        repo = tmp_path / "repo"
+        files = [
+            _write(repo, "frontend/app.js", b"a" * 2_000),
+            _write(repo, "index.html", b"<html>new</html>"),
+        ]
+        remote = TreeRemote(
+            files={
+                f"{ROOT}/frontend/app.js": b"b" * 2_000,
+                f"{ROOT}/index.html": b"<html>old</html>",
+            },
+            dirs={f"{ROOT}/frontend"},
+        )
+        remote.capacity = sum(len(v) for v in remote.files.values())
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result == {"ok": True, "files_pushed": 2, "error": None}
+        writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
+        assert writes[:3] == [
+            ("put-refused", f"{ROOT}/frontend/app.js.tmp"),
+            ("remove", f"{ROOT}/frontend/app.js"),
+            ("put", f"{ROOT}/frontend/app.js.tmp"),
+        ]
+        assert remote.files[f"{ROOT}/frontend/app.js"] == b"a" * 2_000
+        assert remote.files[f"{ROOT}/index.html"] == b"<html>new</html>"
+
+    def test_a_recall_pair_on_a_full_disk_frees_its_own_old_pair(
+        self, tmp_path, monkeypatch
+    ):
+        repo = tmp_path / "repo"
+        files = [
+            _write(repo, "data/archive-embeddings.bin", b"n" * 3_000),
+            _write(repo, "data/archive-embeddings.json", b'{"binarySha256":"new"}'),
+        ]
+        remote = TreeRemote(
+            files={
+                f"{ROOT}/data/archive-embeddings.bin": b"o" * 3_000,
+                f"{ROOT}/data/archive-embeddings.json": b'{"binarySha256":"old"}',
+            },
+            dirs={f"{ROOT}/data"},
+        )
+        remote.capacity = sum(len(v) for v in remote.files.values())
+        cfg = {**_cfg(), "transaction_path": "/srv/.rosen-archive-transactions"}
+        monkeypatch.setattr(deploy.remote_transfer, "connect_remote", lambda c: remote)
+
+        result = deploy.push_files(files, repo, cfg, prune_remote=True)
+
+        assert result == {"ok": True, "files_pushed": 2, "error": None}
+        assert remote.files[f"{ROOT}/data/archive-embeddings.bin"] == b"n" * 3_000
+        assert (
+            remote.files[f"{ROOT}/data/archive-embeddings.json"]
+            == b'{"binarySha256":"new"}'
+        )
+        assert not [p for p in remote.files if p.endswith((".tmp", "-tmp"))]
 
     def test_no_space_even_after_freeing_stops_the_deploy(self, tmp_path, monkeypatch):
         repo, files, remote = self._setup(tmp_path, capacity=1000)
@@ -327,8 +391,17 @@ class TestReplacementWriteOrder:
 
         assert result["ok"] is False
         assert "452" in result["error"]
+        # Only files the build replaces were freed, each once.
         removed = [e[1] for e in remote.log if e[0] == "remove"]
-        assert removed == [f"{ROOT}/data/archive-data.json"]
+        assert sorted(removed) == sorted(
+            f"{ROOT}/{rel}"
+            for rel in (
+                ".htaccess",
+                "data/archive-data.json",
+                "data/archive-details.json",
+                "index.html",
+            )
+        )
 
     def test_other_upload_errors_do_not_free_space(self, tmp_path, monkeypatch):
         repo, files, remote = self._setup(tmp_path)
@@ -362,13 +435,13 @@ class TestReplacementWriteOrder:
         )
 
         assert plan.replaced == ["data/core.json"]
-        assert plan.delete_after == ["features/old/index.html"]
+        assert plan.delete_first == ["features/old/index.html"]
         assert plan.remove_dirs == ["features/old", "features"]
         assert plan.current_bytes == 705_800
         assert plan.final_bytes == gz_size + 1000
-        # The .gz lands beside the raw copy before the raw copy goes; that is
-        # the largest moment.
-        assert plan.peak_extra_bytes == gz_size
+        # The stale page goes first; then the .gz lands beside the raw copy
+        # before the raw copy goes, the largest moment.
+        assert plan.peak_extra_bytes == gz_size - 5_000
 
     def test_peak_counts_a_tmp_copy_beside_its_old_file(self, tmp_path):
         repo = tmp_path / "repo"
@@ -416,7 +489,9 @@ class TestRemoteCleanup:
             _write(repo, "index.html", b"new"),
         ]
 
-    def test_files_not_in_the_build_go_after_every_upload(self, tmp_path, monkeypatch):
+    def test_files_not_in_the_build_go_before_the_first_upload(
+        self, tmp_path, monkeypatch
+    ):
         repo, files = self._build(tmp_path)
         remote = self._remote()
 
@@ -429,14 +504,18 @@ class TestRemoteCleanup:
             f"{ROOT}/index.html",
             f"{ROOT}/r/RECORD-00001.html",
         ]
-        # The deploy manifest is written last, after cleanup.
+        # Stale files go before the first upload; empty directories and the
+        # deploy manifest come after the last.
+        first_put = min(i for i, e in enumerate(remote.log) if e[0] == "put")
+        last_remove = max(i for i, e in enumerate(remote.log) if e[0] == "remove")
+        assert last_remove < first_put
         last_rename = max(
             i
             for i, e in enumerate(remote.log)
             if e[0] == "rename" and not e[1].endswith(".deploy-manifest.json")
         )
-        first_remove = min(i for i, e in enumerate(remote.log) if e[0] == "remove")
-        assert first_remove > last_rename
+        first_rmdir = min(i for i, e in enumerate(remote.log) if e[0] == "rmdir")
+        assert first_rmdir > last_rename
         # Nested files go before their directories; the symlink and its
         # directory stay.
         assert [e[1] for e in remote.log if e[0] == "rmdir"] == [
@@ -448,18 +527,36 @@ class TestRemoteCleanup:
         assert f"{ROOT}/keep" in remote.dirs
         assert f"{ROOT}/keep/outside" in remote.links
 
-    def test_failed_upload_deletes_nothing(self, tmp_path, monkeypatch):
+    def test_a_failed_upload_deletes_only_files_not_in_the_build(
+        self, tmp_path, monkeypatch
+    ):
         repo, files = self._build(tmp_path)
         remote = self._remote()
-        remote.fail_put = f"{ROOT}/r/"
-        before = dict(remote.files)
+
+        def refuse(local, path):
+            raise ftplib.error_perm("550 Permission denied")
+
+        remote.put = refuse
 
         result = _push(monkeypatch, remote, files, repo)
 
         assert result["ok"] is False
-        assert "No space left on device" in result["error"]
-        assert not [e for e in remote.log if e[0] in ("remove", "rmdir")]
-        assert set(before) <= set(remote.files)
+        assert not [e for e in remote.log if e[0] == "rmdir"]
+        # Every file the build ships is still there.
+        for rel in ("index.html", "r/RECORD-00001.html", "frontend/components/App.js"):
+            assert f"{ROOT}/{rel}" in remote.files
+
+    def test_on_a_full_disk_stale_files_make_the_room(self, tmp_path, monkeypatch):
+        repo, files = self._build(tmp_path)
+        remote = self._remote()
+        remote.files[f"{ROOT}/r/STALE-00002.html"] = b"x" * 5_000
+        remote.capacity = sum(len(v) for v in remote.files.values())
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is True
+        assert not [e for e in remote.log if e[0] == "put-refused"]
+        assert remote.files[f"{ROOT}/index.html"] == b"new"
 
     def test_partial_manifest_callers_prune_nothing(self, tmp_path, monkeypatch):
         repo, files = self._build(tmp_path)
@@ -514,9 +611,9 @@ class TestDryRunRemote:
         out = capsys.readouterr().out
         assert "  .json: 1 files, " in out
         assert "replaced by .gz (each deleted after its .gz lands" in out
-        assert "if the upload runs out of space): 1 files, 0.6 MB" in out
+        assert "if a write runs out of space): 1 files, 0.6 MB" in out
         assert "  data/archive-core.json (0.6 MB)" in out
-        assert "delete after upload (not in the build): 1 files" in out
+        assert "delete before upload (not in the build): 1 files" in out
         assert "  features/status-report/index.html" in out
         assert "remote after deploy:" in out and "(frees " in out
         assert "free space needed at the peak: 0.0 MB (upper bound" in out
@@ -706,5 +803,5 @@ class TestChangedFilesOnly:
         assert (
             "changed: would upload 1 files, 0.0 MB; unchanged, skipped: 2 files" in out
         )
-        assert "delete after upload (not in the build): 0 files" in out
+        assert "delete before upload (not in the build): 0 files" in out
         assert remote.log == []

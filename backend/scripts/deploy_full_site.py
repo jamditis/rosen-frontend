@@ -65,7 +65,18 @@ import stat
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Iterable,
+    List,
+    NamedTuple,
+    Optional,
+    Sequence,
+    Set,
+    Tuple,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -977,7 +988,7 @@ class RemotePlan(NamedTuple):
     """What a deploy deletes and how much space it uses, in push order."""
 
     replaced: List[str]
-    delete_after: List[str]
+    delete_first: List[str]
     remove_dirs: List[str]
     current_bytes: int
     upload_bytes: int
@@ -992,8 +1003,8 @@ def _operations(
 
     When raw files are replaced by stored .gz files, the new .htaccess uploads
     first, then each .gz (largest raw first) followed by the delete of its raw
-    copy. If an upload in this phase runs out of space, push_files deletes a
-    replaced raw file before retrying (_upload_or_free_space).
+    copy. If any upload runs out of space, push_files frees remote bytes the
+    deploy replaces anyway before retrying (_write_or_free_space).
     """
     targets = [target for target, _ in uploads]
     done: Set[str] = set()
@@ -1020,38 +1031,49 @@ def _is_no_space(exc: BaseException) -> bool:
     )
 
 
-def _upload_or_free_space(
+def _write_or_free_space(
     remote,
-    local: Path,
-    rel: str,
     site: str,
-    dir_cache: Set[str],
-    pending_raw: List[str],
+    write: Callable[[], None],
+    targets: Sequence[str],
+    need: int,
+    reclaim: List[str],
+    sizes: Dict[str, int],
 ) -> None:
-    """Upload one file; on a full disk delete one replaced raw file and retry.
+    """Run one write; on a full disk free remote bytes and retry.
 
-    The raw file freed is this .gz's own raw copy when it is still pending,
-    otherwise the largest pending one. Its URL is unserved until its .gz lands.
+    ``reclaim`` lists the remote files whose current copies this deploy
+    overwrites or deletes anyway, largest first, and ``sizes`` their sizes.
+    Before each retry the write's own old copies (its targets, or the raw copy
+    a .gz replaces) go first, then the largest others, until the freed bytes
+    cover ``need``. A freed URL is unserved until its new copy lands
+    (accepted, Joe, Dec. 1, 2026: a static archive whose every file we hold).
     """
-    remote_final = remote_transfer.scoped_archive_child(site, rel)
-    try:
-        _upload_one(remote, local, remote_final, dir_cache)
-        return
-    except Exception as exc:
-        if not (pending_raw and _is_no_space(exc)):
-            raise
-        own_raw = rel[: -len(".gz")] if rel.endswith(".gz") else None
-        raw = own_raw if own_raw in pending_raw else pending_raw[0]
-        logger.warning(f"No space for {rel}; removing {raw} first and retrying")
-    # Accepted risk (coordinator ruling, loj-rosengz, Dec. 1, 2026): if the
-    # retry below also fails, this raw URL stays unserved until the next
-    # deploy, which uploads its .gz. No copy can be kept: the disk is full and
-    # the raw copy is larger than its .gz. Only a full disk reaches this path;
-    # a normal deploy uploads every .gz before its raw copy goes.
-    _remove_remote_if_exists(remote, f"{remote_final}.tmp")
-    _remove_remote_if_exists(remote, remote_transfer.scoped_archive_child(site, raw))
-    pending_raw.remove(raw)
-    _upload_one(remote, local, remote_final, dir_cache)
+    own = {*targets, *(t[: -len(".gz")] for t in targets if t.endswith(".gz"))}
+    while True:
+        try:
+            write()
+            break
+        except Exception as exc:
+            if not _is_no_space(exc):
+                raise
+            victims = [rel for rel in reclaim if rel in own]
+            others = [rel for rel in reclaim if rel not in own]
+            while others and sum(sizes[rel] for rel in victims) < need:
+                victims.append(others.pop(0))
+            if not victims:
+                raise
+            for rel in victims:
+                logger.warning(
+                    f"No space for {targets[0]}; removing {rel} first and retrying"
+                )
+                _remove_remote_if_exists(
+                    remote, remote_transfer.scoped_archive_child(site, rel)
+                )
+                reclaim.remove(rel)
+    for rel in targets:  # now the new copy, never to be freed
+        if rel in reclaim:
+            reclaim.remove(rel)
 
 
 def plan_remote(
@@ -1081,14 +1103,14 @@ def plan_remote(
         key=lambda rel: (-remote_files[rel], rel),
     )
     first = set(replaced)
-    delete_after: List[str] = []
+    delete_first: List[str] = []
     remove_dirs: List[str] = []
     if prune:
-        delete_after = sorted(
+        delete_first = sorted(
             rel for rel in remote_files if rel not in targets and rel not in first
         )
         remaining = (
-            (set(remote_files) - first - set(delete_after)) | targets | remote_others
+            (set(remote_files) - first - set(delete_first)) | targets | remote_others
         )
         remove_dirs = sorted(
             (
@@ -1100,7 +1122,11 @@ def plan_remote(
         )
 
     state = dict(remote_files)
-    current = used = peak = sum(state.values())
+    current = sum(state.values())
+    # Files the build does not ship go before the first upload.
+    for rel in delete_first:
+        state.pop(rel)
+    used = peak = sum(state.values())
     pair_of = {member: pair for pair in _RECALL_ARTIFACT_PAIRS for member in pair}
     for op, rel in _operations(uploads, replaced):
         if op == "delete":
@@ -1120,14 +1146,13 @@ def plan_remote(
         for member in members:
             used += sizes[member] - state.get(member, 0)
             state[member] = sizes[member]
-    final = used - sum(remote_files[rel] for rel in delete_after)
     return RemotePlan(
         replaced=replaced,
-        delete_after=delete_after,
+        delete_first=delete_first,
         remove_dirs=remove_dirs,
         current_bytes=current,
         upload_bytes=sum(sizes.values()),
-        final_bytes=final,
+        final_bytes=used,
         peak_extra_bytes=max(0, peak - current),
     )
 
@@ -1135,7 +1160,15 @@ def plan_remote(
 def _upload_one(remote, local: Path, remote_final: str, dir_cache: Set[str]) -> None:
     remote_tmp = f"{remote_final}.tmp"
     _ensure_remote_dir(remote, remote_final.rsplit("/", 1)[0], dir_cache)
-    remote.put(str(local), remote_tmp)
+    try:
+        remote.put(str(local), remote_tmp)
+    except Exception:
+        # A partial .tmp holds disk space the retry or the next deploy needs.
+        try:
+            _remove_remote_if_exists(remote, remote_tmp)
+        except Exception as cleanup_exc:
+            logger.warning(f"Partial upload not removed: {cleanup_exc}")
+        raise
     try:
         remote.posix_rename(remote_tmp, remote_final)
     except (IOError, AttributeError):
@@ -1156,12 +1189,12 @@ def push_files(
 
     Returns {ok, files_pushed, error}. Unchanged files are skipped
     (_unchanged_targets); with ``prune_remote`` the deploy manifest is written
-    after the uploads. A raw file that the build now stores as
-    .gz is deleted after its .gz lands; when an upload in that phase hits a
-    full disk, one raw file is deleted first and the upload retried. With
-    ``prune_remote`` (a full manifest only), every other remote file under the
-    site path that the build does not upload is deleted after all uploads
-    succeed, and directories left empty are removed.
+    after the uploads. With ``prune_remote`` (a full manifest only), every
+    remote file under the site path that the build does not ship is deleted
+    before the first upload, and directories left empty are removed after the
+    last. A raw file that the build now stores as .gz is deleted after its .gz
+    lands. When any write meets a full disk, remote bytes the deploy replaces
+    anyway are freed and the write retried (_write_or_free_space).
     """
     try:
         cfg["site_path"] = remote_transfer.validate_archive_root(
@@ -1217,15 +1250,6 @@ def push_files(
             remote_files, remote_dirs, remote_others = list_remote_tree(
                 remote, site, mtimes
             )
-            # A manifest .tmp left by a failed write holds space the uploads
-            # may need; reclaim it before any upload.
-            leftover = f"{_DEPLOY_MANIFEST}.tmp"
-            if leftover in remote_files:
-                _remove_remote_if_exists(
-                    remote, remote_transfer.scoped_archive_child(site, leftover)
-                )
-                del remote_files[leftover]
-                mtimes.pop(leftover, None)
             manifest = _read_deploy_manifest(remote, site, remote_files)
             unchanged = _unchanged_targets(
                 remote, site, all_uploads, remote_files, mtimes, manifest, digests
@@ -1250,48 +1274,69 @@ def push_files(
             dir_cache: Set[str] = {site} | {
                 remote_transfer.scoped_archive_child(site, d) for d in remote_dirs
             }
-            pending_raw = list(plan.replaced)
+            # Files the build does not ship (stale pages, leftover .tmp files)
+            # go first: on a full disk their space is the only free space.
+            for rel in plan.delete_first:
+                _remove_remote_if_exists(
+                    remote, remote_transfer.scoped_archive_child(site, rel)
+                )
+            if plan.delete_first:
+                logger.info(f"Removed {len(plan.delete_first)} files not in the build")
+            # Remote bytes this deploy replaces anyway; a write that meets a
+            # full disk frees them, largest first (_write_or_free_space).
+            reclaim = sorted(
+                {*plan.replaced, *(t for t in local_by_target if t in remote_files)},
+                key=lambda rel: (-remote_files[rel], rel),
+            )
             for op, rel in _operations(uploads, plan.replaced):
                 if op == "delete":
-                    if rel in pending_raw:
+                    if rel in reclaim:
                         _remove_remote_if_exists(
                             remote, remote_transfer.scoped_archive_child(site, rel)
                         )
-                        pending_raw.remove(rel)
+                        reclaim.remove(rel)
                     logger.info(f"Removed {rel} (stored as .gz from now on)")
                     continue
                 if rel in pair_by_trigger:
                     artifact_pair = pair_by_trigger[rel]
-                    _publish_recall_artifact_pair(
-                        remote, local_by_relpath, cfg, dir_cache, artifact_pair
+                    _write_or_free_space(
+                        remote,
+                        site,
+                        lambda: _publish_recall_artifact_pair(
+                            remote, local_by_relpath, cfg, dir_cache, artifact_pair
+                        ),
+                        artifact_pair,
+                        sum(local_by_target[m].stat().st_size for m in artifact_pair),
+                        reclaim,
+                        remote_files,
                     )
                     pushed += len(artifact_pair)
                 elif rel in pair_by_member:
                     continue
                 else:
-                    _upload_or_free_space(
+                    _write_or_free_space(
                         remote,
-                        local_by_target[rel],
-                        rel,
                         site,
-                        dir_cache,
-                        pending_raw,
+                        lambda: _upload_one(
+                            remote,
+                            local_by_target[rel],
+                            remote_transfer.scoped_archive_child(site, rel),
+                            dir_cache,
+                        ),
+                        (rel,),
+                        local_by_target[rel].stat().st_size,
+                        reclaim,
+                        remote_files,
                     )
                     pushed += 1
                 if pushed % 25 == 0 or pushed == len(uploads):
                     logger.info(f"Pushed {pushed}/{len(uploads)} files")
 
-            for rel in plan.delete_after:
-                _remove_remote_if_exists(
-                    remote, remote_transfer.scoped_archive_child(site, rel)
-                )
-            if plan.delete_after:
-                logger.info(f"Removed {len(plan.delete_after)} files not in the build")
             for directory in plan.remove_dirs:
                 remote.rmdir(remote_transfer.scoped_archive_child(site, directory))
                 logger.info(f"Removed empty directory: {directory}")
             if prune_remote:
-                # Last, so cleanup frees space first. The site is complete
+                # Last. The site is complete
                 # without it; a stale or missing manifest only costs reads.
                 try:
                     _write_deploy_manifest(
@@ -1299,14 +1344,6 @@ def push_files(
                     )
                 except Exception as exc:
                     logger.warning(f"Deploy manifest not written: {exc}")
-                    # A partial .tmp would hold disk space the next deploy needs.
-                    manifest_tmp = remote_transfer.scoped_archive_child(
-                        site, f"{_DEPLOY_MANIFEST}.tmp"
-                    )
-                    try:
-                        _remove_remote_if_exists(remote, manifest_tmp)
-                    except Exception as cleanup_exc:
-                        logger.warning(f"Partial manifest not removed: {cleanup_exc}")
         except Exception as exc:
             error = f"Transfer error: {exc}"
             logger.error(error)
@@ -1373,12 +1410,12 @@ def _print_remote_plan(plan: RemotePlan, remote_files: Dict[str, int], others) -
 
     print(f"remote now: {len(remote_files)} files, {_mb(plan.current_bytes)}")
     listing(
-        "replaced by .gz (each deleted after its .gz lands, or before it "
-        "if the upload runs out of space)",
+        "replaced by .gz (each deleted after its .gz lands, or sooner if a "
+        "write runs out of space)",
         plan.replaced,
     )
     print(f"upload: {_mb(plan.upload_bytes)}")
-    listing("delete after upload (not in the build)", plan.delete_after)
+    listing("delete before upload (not in the build)", plan.delete_first)
     print(f"remove empty directories: {len(plan.remove_dirs)}")
     for directory in plan.remove_dirs:
         print(f"  {directory}")
