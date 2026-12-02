@@ -65,18 +65,7 @@ import stat
 import sys
 import tempfile
 from pathlib import Path
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Iterable,
-    List,
-    NamedTuple,
-    Optional,
-    Sequence,
-    Set,
-    Tuple,
-)
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 logging.basicConfig(
     level=logging.INFO,
@@ -1013,8 +1002,8 @@ def _operations(
 
     When raw files are replaced by stored .gz files, the new .htaccess uploads
     first, then each .gz (largest raw first) followed by the delete of its raw
-    copy. If any upload runs out of space, push_files frees remote bytes the
-    deploy replaces anyway before retrying (_write_or_free_space).
+    copy. If an upload runs out of space, push_files may free that file's own
+    old copies before retrying (_upload_or_free_space).
     """
     targets = [target for target, _ in uploads]
     done: Set[str] = set()
@@ -1041,52 +1030,46 @@ def _is_no_space(exc: BaseException) -> bool:
     )
 
 
-def _write_or_free_space(
+def _upload_or_free_space(
     remote,
+    local: Path,
+    rel: str,
     site: str,
-    write: Callable[[], None],
-    targets: Sequence[str],
-    need: int,
-    reclaim: List[str],
+    dir_cache: Set[str],
+    old_copies: Set[str],
     sizes: Dict[str, int],
 ) -> None:
-    """Run one write; on a full disk free remote bytes and retry.
+    """Upload one file; on a full disk free its own old copies and retry once.
 
-    ``reclaim`` lists the remote files whose current copies this deploy
-    overwrites or deletes anyway, largest first, and ``sizes`` their sizes.
-    Before each retry the write's own old copies (its targets, or the other
-    stored form of the same asset) go first, then the largest others, until the freed bytes
-    cover ``need``. A freed URL is unserved until its new copy lands
-    (accepted, Joe, Dec. 1, 2026: a static archive whose every file we hold).
+    Its own old copies are the remote file it overwrites and the other stored
+    form of the same asset (the raw file a .gz replaces, or the .gz of an
+    asset now shipped raw), when ``old_copies`` still holds them. They go
+    only when they free at least the new file's size, so the retry fits
+    unless a writer outside the archive takes the space first; that URL is
+    then unserved until the next deploy. Otherwise the deploy stops and every
+    served file stays in place (coordinator, Dec. 2, 2026).
     """
-    own = {
-        *targets,
-        *(t[: -len(".gz")] if t.endswith(".gz") else f"{t}.gz" for t in targets),
-    }
-    while True:
-        try:
-            write()
-            break
-        except Exception as exc:
-            if not _is_no_space(exc):
-                raise
-            victims = [rel for rel in reclaim if rel in own]
-            others = [rel for rel in reclaim if rel not in own]
-            while others and sum(sizes[rel] for rel in victims) < need:
-                victims.append(others.pop(0))
-            if not victims:
-                raise
-            for rel in victims:
-                logger.warning(
-                    f"No space for {targets[0]}; removing {rel} first and retrying"
-                )
-                _remove_remote_if_exists(
-                    remote, remote_transfer.scoped_archive_child(site, rel)
-                )
-                reclaim.remove(rel)
-    for rel in targets:  # now the new copy, never to be freed
-        if rel in reclaim:
-            reclaim.remove(rel)
+    remote_final = remote_transfer.scoped_archive_child(site, rel)
+    try:
+        _upload_one(remote, local, remote_final, dir_cache)
+        retry = False
+    except Exception as exc:
+        if not _is_no_space(exc):
+            raise
+        other = rel[: -len(".gz")] if rel.endswith(".gz") else f"{rel}.gz"
+        own = sorted(path for path in (rel, other) if path in old_copies)
+        if sum(sizes[path] for path in own) < local.stat().st_size:
+            raise
+        for path in own:
+            logger.warning(f"No space for {rel}; removing {path} first and retrying")
+            _remove_remote_if_exists(
+                remote, remote_transfer.scoped_archive_child(site, path)
+            )
+            old_copies.discard(path)
+        retry = True
+    if retry:
+        _upload_one(remote, local, remote_final, dir_cache)
+    old_copies.discard(rel)
 
 
 def plan_remote(
@@ -1212,8 +1195,8 @@ def push_files(
     before the first upload, except an old .gz whose asset now ships raw and
     pair transaction files, which go after the last upload with directories
     left empty. A raw file that the build now stores as .gz is deleted after its .gz
-    lands. When any write meets a full disk, remote bytes the deploy replaces
-    anyway are freed and the write retried (_write_or_free_space).
+    lands. An upload that meets a full disk may free its own old copies and
+    retry once (_upload_or_free_space).
     """
     try:
         cfg["site_path"] = remote_transfer.validate_archive_root(
@@ -1301,54 +1284,38 @@ def push_files(
                 )
             if plan.delete_first:
                 logger.info(f"Removed {len(plan.delete_first)} files not in the build")
-            # Remote bytes this deploy replaces anyway; a write that meets a
-            # full disk frees them, largest first (_write_or_free_space).
-            reclaim = sorted(
-                {
-                    *plan.replaced,
-                    *(t for t in local_by_target if t in remote_files),
-                    *(rel for rel in plan.delete_after if rel.endswith(".gz")),
-                },
-                key=lambda rel: (-remote_files[rel], rel),
-            )
+            # Remote files this deploy replaces anyway; an upload that meets
+            # a full disk may free its own (_upload_or_free_space).
+            old_copies = {
+                *plan.replaced,
+                *(t for t in local_by_target if t in remote_files),
+                *(rel for rel in plan.delete_after if rel.endswith(".gz")),
+            }
             for op, rel in _operations(uploads, plan.replaced):
                 if op == "delete":
-                    if rel in reclaim:
+                    if rel in old_copies:
                         _remove_remote_if_exists(
                             remote, remote_transfer.scoped_archive_child(site, rel)
                         )
-                        reclaim.remove(rel)
+                        old_copies.discard(rel)
                     logger.info(f"Removed {rel} (stored as .gz from now on)")
                     continue
                 if rel in pair_by_trigger:
                     artifact_pair = pair_by_trigger[rel]
-                    _write_or_free_space(
-                        remote,
-                        site,
-                        lambda: _publish_recall_artifact_pair(
-                            remote, local_by_relpath, cfg, dir_cache, artifact_pair
-                        ),
-                        artifact_pair,
-                        sum(local_by_target[m].stat().st_size for m in artifact_pair),
-                        reclaim,
-                        remote_files,
+                    _publish_recall_artifact_pair(
+                        remote, local_by_relpath, cfg, dir_cache, artifact_pair
                     )
                     pushed += len(artifact_pair)
                 elif rel in pair_by_member:
                     continue
                 else:
-                    _write_or_free_space(
+                    _upload_or_free_space(
                         remote,
+                        local_by_target[rel],
+                        rel,
                         site,
-                        lambda: _upload_one(
-                            remote,
-                            local_by_target[rel],
-                            remote_transfer.scoped_archive_child(site, rel),
-                            dir_cache,
-                        ),
-                        (rel,),
-                        local_by_target[rel].stat().st_size,
-                        reclaim,
+                        dir_cache,
+                        old_copies,
                         remote_files,
                     )
                     pushed += 1

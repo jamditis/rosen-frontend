@@ -249,13 +249,15 @@ each `.tmp` copy.
    manifest. A manifest that fails to upload is logged and does not fail the
    deploy; the next deploy reads remote files instead.
 
-Any write in steps 2 and 3, recall pairs included, that fails with 452 or
-ENOSPC removes its partial `.tmp`, then deletes remote files the deploy
-replaces anyway: the write's own old copy (or the raw copy its `.gz`
-replaces) first, then the largest pending ones, until the freed bytes cover
-the write. It logs each delete and retries. A freed URL is unserved until its
-new copy lands (accepted, Joe, Dec. 1, 2026: the archive is static and every
-file is in the repository). The deploy stops only when nothing is left to free.
+An upload in steps 2 and 3 that fails with 452 or ENOSPC removes its partial
+`.tmp`. When its own old copies (the file it overwrites, or the other stored
+form of the same asset: the raw file a `.gz` replaces, or the `.gz` of an
+asset now shipped raw) free at least its size, the deploy deletes them, logs
+each, and retries once. Otherwise, or when the retry also fails, the deploy
+stops; every other served file stays in place. A recall pair frees nothing
+and fails safely. The only URL a full disk can leave unserved is the one being
+replaced, and only if something outside the archive takes the freed space
+before the retry lands; the next deploy uploads it again.
 Symlinks and other special entries are left alone. Every path is scoped to
 `j/rosen-archive`; nothing outside it is listed or changed.
 

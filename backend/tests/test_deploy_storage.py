@@ -281,31 +281,22 @@ class TestReplacementWriteOrder:
         assert remote.unserved == []
         self._assert_final_state(repo, remote)
 
-    def test_on_a_full_disk_a_452_frees_one_raw_file_and_retries(
-        self, tmp_path, monkeypatch, caplog
+    def test_a_write_its_own_old_copy_cannot_make_room_for_stops_the_deploy(
+        self, tmp_path, monkeypatch
     ):
         repo, files, remote = self._setup(tmp_path, capacity="full")
+        before = dict(remote.files)
 
         result = _push(monkeypatch, remote, files, repo)
 
-        assert result == {"ok": True, "files_pushed": 4, "error": None}
-        writes = [e for e in remote.log if e[0] in ("put", "put-refused", "remove")]
-        assert writes[:6] == [
-            # Its own old copy is too small to make room, so the largest
-            # replaced file goes with it.
-            ("put-refused", f"{ROOT}/.htaccess.tmp"),
-            ("remove", f"{ROOT}/.htaccess"),
-            ("remove", f"{ROOT}/data/archive-data.json"),
-            ("put", f"{ROOT}/.htaccess.tmp"),
-            ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
-            ("put", f"{ROOT}/data/archive-details.json.gz.tmp"),
+        assert result["ok"] is False
+        assert "452" in result["error"]
+        # .htaccess's old copy is smaller than the new one, so nothing that
+        # is served goes; the live archive stays whole.
+        assert [e for e in remote.log if e[0] in ("put", "put-refused", "remove")] == [
+            ("put-refused", f"{ROOT}/.htaccess.tmp")
         ]
-        assert "No space for .htaccess; removing data/archive-data.json" in caplog.text
-        # Only the freed file was briefly unserved, until its .gz landed.
-        assert {path for _, path in remote.unserved} == {
-            f"{ROOT}/data/archive-data.json"
-        }
-        self._assert_final_state(repo, remote)
+        assert remote.files == before
 
     def test_a_gz_upload_frees_its_own_raw_copy_first(self, tmp_path, monkeypatch):
         repo, files, remote = self._setup(tmp_path)
@@ -355,9 +346,31 @@ class TestReplacementWriteOrder:
         assert remote.files[f"{ROOT}/frontend/app.js"] == b"a" * 2_000
         assert remote.files[f"{ROOT}/index.html"] == b"<html>new</html>"
 
-    def test_a_recall_pair_on_a_full_disk_frees_its_own_old_pair(
+    def test_a_changed_file_larger_than_its_old_copy_stops_the_deploy(
         self, tmp_path, monkeypatch
     ):
+        repo = tmp_path / "repo"
+        files = [
+            _write(repo, "frontend/app.js", b"a" * 2_500),
+            _write(repo, "index.html", b"<html>new</html>"),
+        ]
+        remote = TreeRemote(
+            files={
+                f"{ROOT}/frontend/app.js": b"b" * 2_000,
+                f"{ROOT}/index.html": b"<html>old</html>",
+            },
+            dirs={f"{ROOT}/frontend"},
+        )
+        remote.capacity = sum(len(v) for v in remote.files.values())
+        before = dict(remote.files)
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is False
+        assert not [e for e in remote.log if e[0] == "remove"]
+        assert remote.files == before
+
+    def test_a_recall_pair_on_a_full_disk_frees_nothing(self, tmp_path, monkeypatch):
         repo = tmp_path / "repo"
         files = [
             _write(repo, "data/archive-embeddings.bin", b"n" * 3_000),
@@ -371,37 +384,29 @@ class TestReplacementWriteOrder:
             dirs={f"{ROOT}/data"},
         )
         remote.capacity = sum(len(v) for v in remote.files.values())
+        before = dict(remote.files)
         cfg = {**_cfg(), "transaction_path": "/srv/.rosen-archive-transactions"}
         monkeypatch.setattr(deploy.remote_transfer, "connect_remote", lambda c: remote)
 
         result = deploy.push_files(files, repo, cfg, prune_remote=True)
 
-        assert result == {"ok": True, "files_pushed": 2, "error": None}
-        assert remote.files[f"{ROOT}/data/archive-embeddings.bin"] == b"n" * 3_000
-        assert (
-            remote.files[f"{ROOT}/data/archive-embeddings.json"]
-            == b'{"binarySha256":"new"}'
-        )
-        assert not [p for p in remote.files if p.endswith((".tmp", "-tmp"))]
+        assert result["ok"] is False
+        assert {k: v for k, v in remote.files.items() if k in before} == before
 
-    def test_no_space_even_after_freeing_stops_the_deploy(self, tmp_path, monkeypatch):
-        repo, files, remote = self._setup(tmp_path, capacity=1000)
+    def test_a_retry_that_still_meets_a_full_disk_stops_the_deploy(
+        self, tmp_path, monkeypatch
+    ):
+        repo, files, remote = self._setup(tmp_path)
+        files = files[1:]  # the first write is archive-data.json.gz
+        remote.capacity = 1_000
 
         result = _push(monkeypatch, remote, files, repo)
 
         assert result["ok"] is False
         assert "452" in result["error"]
-        # Only files the build replaces were freed, each once.
+        # Only the raw copy that the .gz replaces was freed.
         removed = [e[1] for e in remote.log if e[0] == "remove"]
-        assert sorted(removed) == sorted(
-            f"{ROOT}/{rel}"
-            for rel in (
-                ".htaccess",
-                "data/archive-data.json",
-                "data/archive-details.json",
-                "index.html",
-            )
-        )
+        assert removed == [f"{ROOT}/.htaccess", f"{ROOT}/data/archive-data.json"]
 
     def test_other_upload_errors_do_not_free_space(self, tmp_path, monkeypatch):
         repo, files, remote = self._setup(tmp_path)
