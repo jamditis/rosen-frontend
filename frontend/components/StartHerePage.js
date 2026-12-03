@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { html } from '../html.js?v=3.9.3';
+import { html } from '../html.js?v=3.9.4';
 import {
   AlertCircle,
   ArrowLeft,
@@ -15,8 +15,8 @@ import {
   Search,
   Sparkles
 } from 'lucide-react';
-import { resolveSitePath } from '../utils/pathResolver.js?v=3.9.3';
-import ArchiveRouteHeader from './ArchiveRouteHeader.js?v=3.9.3';
+import { resolveSitePath } from '../utils/pathResolver.js?v=3.9.4';
+import ArchiveRouteHeader from './ArchiveRouteHeader.js?v=3.9.4';
 
 const normalizeTitle = (title = '') => title
   .toLowerCase()

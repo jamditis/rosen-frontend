@@ -1,16 +1,16 @@
 
 import { Component, Suspense, lazy, useEffect, useState, useMemo, useRef, useCallback } from 'react';
-import { html } from './html.js?v=3.9.3';
+import { html } from './html.js?v=3.9.4';
 import { Newspaper, SlidersHorizontal, LayoutGrid, Folder, BookOpen, BookMarked, Compass, HelpCircle, MoreHorizontal, AlertCircle, ChevronUp, BarChart3, Users, Info, Bug, Github, Search, XCircle } from 'lucide-react';
-import { fetchCoreData, fetchRecordDetails, preloadDetails, loadSearchIndex } from './services/archiveService.js?v=3.9.3';
-import { perfMark, perfMeasure } from './utils/perfMark.js?v=3.9.3';
-import { withViewTransition } from './utils/viewTransition.js?v=3.9.3';
-import { CONTENT_TYPE_OPTIONS, ITEMS_PER_PAGE, REPORT_CONFIG } from './constants.js?v=3.9.3';
-import { ROUTES, getCurrentRoute, getDesktopAppIdFromUrl, getEntityIdFromUrl, navigateTo, navigateToDesktop, getRecordIdFromUrl, migrateLegacyUrl } from './services/router.js?v=3.9.3';
-import { defaultFilters, parseViewState, viewStateToUrl } from './services/viewState.js?v=3.9.3';
-import { filtersForHistoryEntry } from './services/historyFilters.js?v=3.9.3';
-import { ABOUT_PRIVACY_HASH, getPrivacyDetailsHref, resolvePrivacyRoute } from './services/privacyRoute.js?v=3.9.3';
-import { canonicalRecordUrl, setRecordParam } from './utils/recordDeepLink.js?v=3.9.3';
+import { fetchCoreData, fetchRecordDetails, preloadDetails, loadSearchIndex } from './services/archiveService.js?v=3.9.4';
+import { perfMark, perfMeasure } from './utils/perfMark.js?v=3.9.4';
+import { withViewTransition } from './utils/viewTransition.js?v=3.9.4';
+import { CONTENT_TYPE_OPTIONS, ITEMS_PER_PAGE, REPORT_CONFIG } from './constants.js?v=3.9.4';
+import { ROUTES, getCurrentRoute, getDesktopAppIdFromUrl, getEntityIdFromUrl, navigateTo, navigateToDesktop, getRecordIdFromUrl, migrateLegacyUrl } from './services/router.js?v=3.9.4';
+import { defaultFilters, parseViewState, viewStateToUrl } from './services/viewState.js?v=3.9.4';
+import { filtersForHistoryEntry } from './services/historyFilters.js?v=3.9.4';
+import { ABOUT_PRIVACY_HASH, getPrivacyDetailsHref, resolvePrivacyRoute } from './services/privacyRoute.js?v=3.9.4';
+import { canonicalRecordUrl, setRecordParam } from './utils/recordDeepLink.js?v=3.9.4';
 import {
   BROKEN_RECORD_SKIP_MS,
   DISSERTATION_YEAR_NOTE,
@@ -18,18 +18,18 @@ import {
   brokenRecordLine,
   isDissertationYearQuery,
   summarizeBrokenRecord,
-} from './utils/easterEggs.js?v=3.9.3';
-import { readReportDeepLink } from './utils/reportDeepLink.js?v=3.9.3';
-import { resolveSitePath } from './utils/pathResolver.js?v=3.9.3';
-import { recordNeedsReview } from './utils/needsReview.js?v=3.9.3';
+} from './utils/easterEggs.js?v=3.9.4';
+import { readReportDeepLink } from './utils/reportDeepLink.js?v=3.9.4';
+import { resolveSitePath } from './utils/pathResolver.js?v=3.9.4';
+import { recordNeedsReview } from './utils/needsReview.js?v=3.9.4';
 import {
   buildSearchText,
   matchesParsedSearchText,
   normalizeForSearch,
   parseSearchQuery,
   searchLoadedIndexes,
-} from './utils/searchNormalize.js?v=3.9.3';
-import { sortRecords } from './utils/recordSort.js?v=3.9.3';
+} from './utils/searchNormalize.js?v=3.9.4';
+import { sortRecords } from './utils/recordSort.js?v=3.9.4';
 import {
   DEFAULT_SORT,
   RELEVANCE_SORT,
@@ -37,34 +37,34 @@ import {
   orderByFusedRank,
   sortForQueryChange,
   sortForSemanticToggle,
-} from './utils/searchRanking.js?v=3.9.3';
+} from './utils/searchRanking.js?v=3.9.4';
 import {
   requestSemanticSearch,
   terminateSemanticSearch,
   warmupSemanticSearch,
-} from './services/semanticSearch.js?v=3.9.3';
-import { deriveFacetsForRecords, intersectByRecordIds } from './services/queryComposition.js?v=3.9.3';
-import { formatReleaseDate, loadReleaseMetadata } from './services/releaseMetadata.js?v=3.9.3';
-import Sidebar from './components/Sidebar.js?v=3.9.3';
-import WelcomeModal from './components/WelcomeModal.js?v=3.9.3';
-import RecordView from './components/RecordView.js?v=3.9.3';
-import FeaturedSection from './components/FeaturedSection.js?v=3.9.3';
-import DissertationPage from './components/DissertationPage.js?v=3.9.3';
-import ToolsModal from './components/ToolsModal.js?v=3.9.3';
-import BugReportModal from './components/BugReportModal.js?v=3.9.3';
-import WorkInProgressBanner from './components/WorkInProgressBanner.js?v=3.9.3';
-import AnalyticsDashboard from './components/AnalyticsDashboard.js?v=3.9.3';
-import EntityBrowser from './components/EntityBrowser.js?v=3.9.3';
-import Timeline from './components/Timeline.js?v=3.9.3';
-import AboutPage from './components/AboutPage.js?v=3.9.3';
-import WikiPage from './components/WikiPage.js?v=3.9.3';
-import StartHerePage from './components/StartHerePage.js?v=3.9.3';
-import ArchiveResults from './components/ArchiveResults.js?v=3.9.3';
-import EasterEggNote from './components/EasterEggNote.js?v=3.9.3';
-import NowherePage from './components/NowherePage.js?v=3.9.3';
-import SemanticSearchToggle, { semanticStatusMessage } from './components/SemanticSearchToggle.js?v=3.9.3';
+} from './services/semanticSearch.js?v=3.9.4';
+import { deriveFacetsForRecords, intersectByRecordIds } from './services/queryComposition.js?v=3.9.4';
+import { formatReleaseDate, loadReleaseMetadata } from './services/releaseMetadata.js?v=3.9.4';
+import Sidebar from './components/Sidebar.js?v=3.9.4';
+import WelcomeModal from './components/WelcomeModal.js?v=3.9.4';
+import RecordView from './components/RecordView.js?v=3.9.4';
+import FeaturedSection from './components/FeaturedSection.js?v=3.9.4';
+import DissertationPage from './components/DissertationPage.js?v=3.9.4';
+import ToolsModal from './components/ToolsModal.js?v=3.9.4';
+import BugReportModal from './components/BugReportModal.js?v=3.9.4';
+import WorkInProgressBanner from './components/WorkInProgressBanner.js?v=3.9.4';
+import AnalyticsDashboard from './components/AnalyticsDashboard.js?v=3.9.4';
+import EntityBrowser from './components/EntityBrowser.js?v=3.9.4';
+import Timeline from './components/Timeline.js?v=3.9.4';
+import AboutPage from './components/AboutPage.js?v=3.9.4';
+import WikiPage from './components/WikiPage.js?v=3.9.4';
+import StartHerePage from './components/StartHerePage.js?v=3.9.4';
+import ArchiveResults from './components/ArchiveResults.js?v=3.9.4';
+import EasterEggNote from './components/EasterEggNote.js?v=3.9.4';
+import NowherePage from './components/NowherePage.js?v=3.9.4';
+import SemanticSearchToggle, { semanticStatusMessage } from './components/SemanticSearchToggle.js?v=3.9.4';
 
-const DesktopShell = lazy(() => import('./desktop/DesktopShell.js?v=3.9.3'));
+const DesktopShell = lazy(() => import('./desktop/DesktopShell.js?v=3.9.4'));
 
 const NON_RECORD_ROUTES = new Set([
   ROUTES.analytics,
