@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { html } from '../html.js?v=3.9.4';
+import { html } from '../html.js?v=3.9.5';
 import { Archive, ArrowRight, X } from 'lucide-react';
 import {
   readTourState,
   recordTourOutcome,
   shouldShowTourEntry,
   TOUR_OUTCOMES,
-} from '../services/tourState.js?v=3.9.4';
-import { getPrivacyDetailsHref } from '../services/privacyRoute.js?v=3.9.4';
+} from '../services/tourState.js?v=3.9.5';
+import { getPrivacyDetailsHref } from '../services/privacyRoute.js?v=3.9.5';
 
 const getStorage = () => {
   try {

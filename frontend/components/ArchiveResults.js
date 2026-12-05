@@ -1,11 +1,11 @@
-import { html } from '../html.js?v=3.9.4';
+import { html } from '../html.js?v=3.9.5';
 import { ChevronLeft, ChevronRight, FolderOpen, SearchX } from 'lucide-react';
-import { COLORS } from '../constants.js?v=3.9.4';
-import { hashString } from '../services/archiveService.js?v=3.9.4';
-import { recordNeedsReview } from '../utils/needsReview.js?v=3.9.4';
-import { LEXICAL_SIGNAL, presentSearchSignal } from '../utils/searchRanking.js?v=3.9.4';
-import { canonicalRecordUrl } from '../utils/recordDeepLink.js?v=3.9.4';
-import LoadingQuotes from './LoadingQuotes.js?v=3.9.4';
+import { COLORS } from '../constants.js?v=3.9.5';
+import { hashString } from '../services/archiveService.js?v=3.9.5';
+import { recordNeedsReview } from '../utils/needsReview.js?v=3.9.5';
+import { LEXICAL_SIGNAL, presentSearchSignal } from '../utils/searchRanking.js?v=3.9.5';
+import { canonicalRecordUrl } from '../utils/recordDeepLink.js?v=3.9.5';
+import LoadingQuotes from './LoadingQuotes.js?v=3.9.5';
 
 const Highlight = ({ text, term }) => {
   if (!term || term.length < 2) return html`<span>${text}</span>`;
