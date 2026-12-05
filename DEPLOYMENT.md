@@ -246,18 +246,25 @@ each `.tmp` copy.
    Reading uses no host disk.
 4. After the last upload, it deletes those two kinds, removes directories left
    empty and writes a new
-   manifest. A manifest that fails to upload is logged and does not fail the
-   deploy; the next deploy reads remote files instead.
+   manifest. A manifest that fails to upload or rename is logged and does not
+   fail the deploy; the next deploy reads remote files instead.
 
-An upload in steps 2 and 3 that fails with 452 or ENOSPC removes its partial
-`.tmp`. When its own old copies (the file it overwrites, or the other stored
-form of the same asset: the raw file a `.gz` replaces, or the `.gz` of an
-asset now shipped raw) free at least its size, the deploy deletes them, logs
-each, and retries once. Otherwise, or when the retry also fails, the deploy
-stops; every other served file stays in place. A recall pair frees nothing
-and fails safely. The only URL a full disk can leave unserved is the one being
-replaced, and only if something outside the archive takes the freed space
-before the retry lands; the next deploy uploads it again.
+The deploy attempts to remove its `.tmp` after a failed transfer or rename,
+including manifest failures. An ordinary asset upload in steps 2 and 3 that
+fails with 452 or ENOSPC can then free its own old copies: the file it
+overwrites, or the other stored form of the same asset (the raw file a `.gz`
+replaces, or the `.gz` of an asset now shipped raw). When those copies free at
+least the new file's size, the deploy deletes them, logs each, and retries
+once. FTPS does not expose available disk space, so this check deliberately
+does not count any spare capacity the host might already have. If the copies
+cannot make enough room by themselves, the deploy stops and keeps them.
+
+The live `.htaccess` and recall pairs are excluded from this destructive
+retry. If a new `.htaccess` cannot fit beside the old one, the deploy stops
+with the old rewrite rules in place so gzip-only assets remain accessible.
+If an ordinary asset's retry fails, including a connection failure or another
+writer taking the freed space, that asset can remain unavailable until the
+next successful deploy. No other served asset is deleted to make room for it.
 Symlinks and other special entries are left alone. Every path is scoped to
 `j/rosen-archive`; nothing outside it is listed or changed.
 

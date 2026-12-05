@@ -315,6 +315,47 @@ class TestReplacementWriteOrder:
             ("put", f"{ROOT}/data/archive-data.json.gz.tmp"),
         ]
 
+    @pytest.mark.parametrize("old_padding", [0, 50], ids=["same-size", "larger-old"])
+    @pytest.mark.parametrize(
+        "no_space",
+        [
+            ftplib.error_temp("452 Transfer aborted. No space left on device"),
+            OSError(errno.ENOSPC, "No space left on device"),
+        ],
+        ids=["ftps", "sftp"],
+    )
+    def test_htaccess_is_preserved_when_its_upload_runs_out_of_space(
+        self, tmp_path, monkeypatch, old_padding, no_space
+    ):
+        repo, files, remote = self._setup(tmp_path)
+        htaccess = f"{ROOT}/.htaccess"
+        remote.files[htaccess] = b"# old rules\n".ljust(
+            (repo / ".htaccess").stat().st_size + old_padding, b" "
+        )
+        before = dict(remote.files)
+        attempts = []
+        put = remote.put
+
+        def no_room_then_disconnect(local, path):
+            if path == f"{htaccess}.tmp":
+                attempts.append(path)
+                if len(attempts) == 1:
+                    remote.files[path] = b"# partial config"
+                    raise no_space
+                raise ConnectionError("connection lost on retry")
+            put(local, path)
+
+        monkeypatch.setattr(remote, "put", no_room_then_disconnect)
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result["ok"] is False
+        assert remote.files.get(htaccess) == before[htaccess]
+        assert remote.files == before
+        assert str(no_space) in result["error"]
+        assert attempts == [f"{htaccess}.tmp"]
+        assert ("remove", htaccess) not in remote.log
+
     def test_a_changed_file_on_a_full_disk_frees_its_own_old_copy(
         self, tmp_path, monkeypatch
     ):
@@ -822,6 +863,36 @@ class TestChangedFilesOnly:
 
         assert result["ok"] is True
         assert manifest_tmp not in remote.files
+
+    @pytest.mark.parametrize(
+        "rename_error",
+        [
+            ftplib.error_perm("550 Cannot rename manifest"),
+            PermissionError(errno.EACCES, "Cannot rename manifest"),
+        ],
+        ids=["direct-rename-failure", "fallback-rename-failure"],
+    )
+    def test_a_manifest_tmp_is_removed_when_rename_fails(
+        self, tmp_path, monkeypatch, rename_error
+    ):
+        repo, files = self._build(tmp_path)
+        remote = TreeRemote()
+        manifest = f"{ROOT}/.deploy-manifest.json"
+        rename = remote.posix_rename
+
+        def reject_manifest_rename(source, target):
+            if target == manifest:
+                raise rename_error
+            rename(source, target)
+
+        monkeypatch.setattr(remote, "posix_rename", reject_manifest_rename)
+        monkeypatch.setattr(remote, "rename", reject_manifest_rename)
+
+        result = _push(monkeypatch, remote, files, repo)
+
+        assert result == {"ok": True, "files_pushed": len(files), "error": None}
+        assert ("put", f"{manifest}.tmp") in remote.log
+        assert f"{manifest}.tmp" not in remote.files.keys()
 
     def test_dry_run_reports_changed_count_and_bytes(
         self, tmp_path, monkeypatch, capsys

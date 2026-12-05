@@ -1048,13 +1048,14 @@ def _upload_or_free_space(
     unless a writer outside the archive takes the space first; that URL is
     then unserved until the next deploy. Otherwise the deploy stops and every
     served file stays in place (coordinator, Dec. 2, 2026).
+    .htaccess is excluded from this fallback: its rules serve other assets.
     """
     remote_final = remote_transfer.scoped_archive_child(site, rel)
     try:
         _upload_one(remote, local, remote_final, dir_cache)
         retry = False
     except Exception as exc:
-        if not _is_no_space(exc):
+        if rel == ".htaccess" or not _is_no_space(exc):
             raise
         other = rel[: -len(".gz")] if rel.endswith(".gz") else f"{rel}.gz"
         own = sorted(path for path in (rel, other) if path in old_copies)
@@ -1163,21 +1164,21 @@ def _upload_one(remote, local: Path, remote_final: str, dir_cache: Set[str]) -> 
     _ensure_remote_dir(remote, remote_final.rsplit("/", 1)[0], dir_cache)
     try:
         remote.put(str(local), remote_tmp)
+        try:
+            remote.posix_rename(remote_tmp, remote_final)
+        except (IOError, AttributeError):
+            try:
+                remote.remove(remote_final)
+            except IOError:
+                pass
+            remote.rename(remote_tmp, remote_final)
     except Exception:
-        # A partial .tmp holds disk space the retry or the next deploy needs.
+        # A failed upload or rename leaves a .tmp holding space the next try needs.
         try:
             _remove_remote_if_exists(remote, remote_tmp)
         except Exception as cleanup_exc:
             logger.warning(f"Partial upload not removed: {cleanup_exc}")
         raise
-    try:
-        remote.posix_rename(remote_tmp, remote_final)
-    except (IOError, AttributeError):
-        try:
-            remote.remove(remote_final)
-        except IOError:
-            pass
-        remote.rename(remote_tmp, remote_final)
 
 
 def push_files(
