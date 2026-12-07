@@ -1,7 +1,7 @@
-import { html } from '../html.js?v=3.9.5';
+import { html } from '../html.js?v=3.9.6';
 import { ExternalLink, MessageSquare } from 'lucide-react';
-import { sanitizeHref } from '../utils/sanitizeHref.js?v=3.9.5';
-import { splitUrlsForLinkify } from '../utils/linkify.js?v=3.9.5';
+import { sanitizeHref } from '../utils/sanitizeHref.js?v=3.9.6';
+import { splitUrlsForLinkify } from '../utils/linkify.js?v=3.9.6';
 
 const linkifyText = (text) => {
   const parts = splitUrlsForLinkify(text);

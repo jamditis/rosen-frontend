@@ -10,8 +10,8 @@
  */
 
 // Increment to invalidate all caches (e.g. after a breaking payload change).
-// v75: Archive payload changes require fresh client-side data caches.
-export const CACHE_VERSION = 'v75';
+// v76: Archive payload changes require fresh client-side data caches.
+export const CACHE_VERSION = 'v76';
 
 // Entity data is small (~1MB), so a short TTL keeps it current cheaply.
 export const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes
