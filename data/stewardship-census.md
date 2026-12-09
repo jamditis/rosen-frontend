@@ -2,22 +2,22 @@
 
 Schema: `stewardship-census/1.0.0`
 
-Input commit: `d77c7dee6d0288cc5bce649e73908a934b89f477` (input files clean)
+Input commit: `eaddee0667cdefca21258c31b170859aa3e94a2c` (input files clean)
 
 ## Record reconciliation
 
 | Group | Source | Published source rows | Filtered |
 | --- | --- | --- | --- |
 | Curated | 1,218 | 1,218 | 0 |
-| Social | 30,226 | 25,832 | 4,394 |
+| Social | 30,233 | 25,833 | 4,400 |
 
-Runtime total: 27,061 records, including 10 generated thread containers and 1 injected record.
+Runtime total: 27,062 records, including 10 generated thread containers and 1 injected record.
 
 ### Social source and runtime by platform
 
 | Platform | Source | Published source rows |
 | --- | --- | --- |
-| Bluesky | 3,596 | 2,844 |
+| Bluesky | 3,603 | 2,845 |
 | Mastodon | 516 | 481 |
 | Twitter/X | 26,114 | 22,507 |
 
@@ -30,21 +30,21 @@ Classification is `first_match`; every omitted source row appears in exactly one
 | social | 1 | Thread member | 153 |
 | social | 2 | Repost or quoted-post title | 1,715 |
 | social | 3 | Non-Rosen author | 55 |
-| social | 4 | Short generic reply | 2,222 |
-| social | 5 | Explicitly unverified | 245 |
+| social | 4 | Short generic reply | 2,223 |
+| social | 5 | Explicitly unverified | 250 |
 | social | 6 | Final invalid title | 4 |
 
 ## Missing field coverage
 
 | Field | Curated source | Social source | Runtime |
 | --- | --- | --- | --- |
-| url | 0 / 1,218 | 38 / 30,226 | 0 / 27,061 |
-| raw text | 20 / 1,218 | 5 / 30,226 | Not shipped by design |
-| summary | 0 / 1,218 | 30,166 / 30,226 | 0 / 27,061 |
-| tags | 501 / 1,218 | 10,009 / 30,226 | 8,876 / 27,061 |
-| concepts | 266 / 1,218 | 29,727 / 30,226 | 25,647 / 27,061 |
-| quote | 227 / 1,218 | 4,408 / 30,226 | 5 / 27,061 |
-| related ids | 505 / 1,218 | 22,154 / 30,226 | 25,880 / 27,061 |
+| url | 0 / 1,218 | 38 / 30,233 | 0 / 27,062 |
+| raw text | 20 / 1,218 | 5 / 30,233 | Not shipped by design |
+| summary | 0 / 1,218 | 30,172 / 30,233 | 0 / 27,062 |
+| tags | 501 / 1,218 | 10,016 / 30,233 | 8,877 / 27,062 |
+| concepts | 266 / 1,218 | 29,734 / 30,233 | 25,648 / 27,062 |
+| quote | 227 / 1,218 | 4,408 / 30,233 | 5 / 27,062 |
+| related ids | 505 / 1,218 | 22,161 / 30,233 | 25,881 / 27,062 |
 
 ## Graph coverage
 
@@ -53,7 +53,7 @@ Entities: 7,524 source, 7,524 runtime. Relationship assertions: 11,413.
 | Group | Source rows | Source rows with assertions | Assertions | Published rows | Published rows with assertions |
 | --- | --- | --- | --- | --- | --- |
 | Curated | 1,218 | 1,169 | 11,401 | 1,218 | 1,169 |
-| Social | 30,226 | 12 | 12 | 25,832 | 12 |
+| Social | 30,233 | 12 | 12 | 25,833 | 12 |
 
 ### Reference findings
 
@@ -70,9 +70,9 @@ Entities: 7,524 source, 7,524 runtime. Relationship assertions: 11,413.
 
 ## URL and preservation inventory
 
-Source: 31,396 unique external URLs across 123 hosts; 38 rows have no URL.
+Source: 31,403 unique external URLs across 123 hosts; 38 rows have no URL.
 
-Runtime: 27,060 unique external URLs across 123 hosts; 0 rows have no URL.
+Runtime: 27,061 unique external URLs across 123 hosts; 0 rows have no URL.
 
 Preservation link evidence appears in 6 source records. Another 89 records contain archive.org candidates only in prose fields.
 
@@ -83,12 +83,12 @@ Baseline data commit: `5d3d5351346a9712de4f54d95e69ba0f410c6efd`.
 | Metric | 2026-07-22 | Current | Delta |
 | --- | --- | --- | --- |
 | curated source | 1,029 | 1,218 | +189 |
-| social source | 29,747 | 30,226 | +479 |
+| social source | 29,747 | 30,233 | +486 |
 | published curated source | 950 | 1,218 | +268 |
-| published social source | 25,657 | 25,832 | +175 |
+| published social source | 25,657 | 25,833 | +176 |
 | generated thread containers | 8 | 10 | +2 |
 | injected records | 1 | 1 | 0 |
-| published total | 26,616 | 27,061 | +445 |
+| published total | 26,616 | 27,062 | +446 |
 | entities | 8,150 | 7,524 | -626 |
 | relationships | 12,556 | 11,413 | -1,143 |
 
