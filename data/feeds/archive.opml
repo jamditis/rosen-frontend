@@ -2,8 +2,8 @@
 <opml version="2.0">
   <head>
     <title>Jay Rosen&apos;s Internet Archive</title>
-    <dateCreated>Mon, 07 Dec 2026 00:44:23 GMT</dateCreated>
-    <dateModified>Mon, 07 Dec 2026 00:44:23 GMT</dateModified>
+    <dateCreated>Wed, 09 Dec 2026 03:58:56 GMT</dateCreated>
+    <dateModified>Wed, 09 Dec 2026 03:58:56 GMT</dateModified>
     <ownerName>Joe Amditis</ownerName>
     <docs>http://opml.org/spec2.opml</docs>
   </head>
@@ -356,6 +356,7 @@
         <outline text="The plan is to have no plan" type="link" url="https://www.adbusters.org/article/the-plan-is-to-have-no-plan" created="2020-05-04"/>
       </outline>
       <outline text="Platform Transition &amp; Future Models (2021-Present)" type="category">
+        <outline text="The New York Times Co..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n43uudqohk2v" created="2026-12-07"/>
         <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838" created="2026-11-27"/>
         <outline text="George Packer, Big Thinker for the Atlantic, has apologized to American democracy." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n35pv55hfs2m" created="2026-11-25"/>
         <outline text="Most important post I have read since the election..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n25q57jvz22y" created="2026-11-13"/>
@@ -405,7 +406,6 @@
         <outline text="60 Minutes and the Washington Post" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mv3ww4lalk24" created="2026-09-09"/>
         <outline text="The media frenzy around Hasan Piker" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3muva5c7jbk2b" created="2026-09-07"/>
         <outline text="Bangor Daily News states what its journalism stands for" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mumtbz2ayk23" created="2026-09-03"/>
-        <outline text="Truth Social mentions as unpaid promotion" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mumwnqgbcc2e" created="2026-09-03"/>
       </outline>
     </outline>
     <outline text="By Category">
@@ -517,7 +517,8 @@
         <outline text="Got an example you want to share?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3sfytnjh22v"/>
         <outline text="Thank you!" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3m3i6g4eopc2b"/>
       </outline>
-      <outline text="Technology &amp; Digital Media (2965)" type="category">
+      <outline text="Technology &amp; Digital Media (2966)" type="category">
+        <outline text="The New York Times Co..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n43uudqohk2v"/>
         <outline text="In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why" type="link" url="https://theconversation.com/in-the-digital-age-the-abc-is-more-important-than-ever-margaret-simons-new-book-reveals-why-296838"/>
         <outline text="One of my favorite journalists operating now..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3n2a2u2zyms2u"/>
         <outline text="Bluesky’s new CEO wants a big tent, not a bubble..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mzj224rfrc2v"/>
@@ -542,7 +543,6 @@
         <outline text="Jay Rosen’s Internet Archive: an Introduction." type="link" url="https://pressthink.org/2026/07/jay-rosens-internet-archive-an-introduction/"/>
         <outline text="It was a political hire, cont..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mohf75js3k2j"/>
         <outline text="One thing to keep your eye on as Paramount takes control:  what happen..." type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3modgj3bfys2l"/>
-        <outline text="How does the app know that a news article maybe need a correction?" type="link" url="https://bsky.app/profile/jayrosen.bsky.social/post/3mo53zqc3qk2j"/>
       </outline>
       <outline text="Objectivity &amp; the View from Nowhere (911)" type="category">
         <outline text="Review | ‘The Vivisectors’ by Missouri Williams: the violence of understanding others" type="link" url="https://www.thehindu.com/books/books-reviews/the-vivisectors-author-missouri-williams-booker-prize-longlisted/article71648830.ece"/>

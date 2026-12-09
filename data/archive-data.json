@@ -1,7 +1,28 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-07T00:44:21.446Z",
+  "generated": "2026-12-09T03:58:54.220Z",
   "records": [
+    {
+      "id": "BSKY-03694",
+      "title": "The New York Times Co...",
+      "author": "Jay Rosen",
+      "date": "2026-12-07",
+      "year": "2026",
+      "era": "Platform Transition & Future Models (2021-Present)",
+      "pub": "Bluesky",
+      "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n43uudqohk2v",
+      "summary": "Rosen writes on Bluesky: \"The New York Times Co. buys Letterboxd for $330 Million. \"The Times said the platform would remain free for the millions of movie lovers who use it to share film reviews and recommendations\"",
+      "quote": "The New York Times Co. buys Letterboxd for $330 Million. \n\n\"The Times said the platform would remain free for the millions of movie lovers who use it to share film reviews and recommendations.\" \n\nwww.nytimes.com/2026/12/07/b...",
+      "categories": [
+        "Technology & Digital Media"
+      ],
+      "concepts": [],
+      "tags": [],
+      "verified": true,
+      "needsReview": false,
+      "type": "social",
+      "relatedIds": []
+    },
     {
       "id": "RECORD-01109",
       "title": "In the digital age, the ABC is more important than ever. Margaret Simons’ new book reveals why",
@@ -839647,6 +839668,7 @@
     "The New York Observer",
     "The New York Review of Books",
     "The New York Times",
+    "The New York Times Co...",
     "The New York Times Magazine",
     "The New York Times Magazine has it on some",
     "The New York Times Unites vs",
