@@ -1,5 +1,5 @@
-import { html } from '../html.js?v=3.9.8';
-import { NOWHERE_LINE } from '../utils/easterEggs.js?v=3.9.8';
+import { html } from '../html.js?v=3.9.9';
+import { NOWHERE_LINE } from '../utils/easterEggs.js?v=3.9.9';
 
 /**
  * The hidden #nowhere route (#754): one line on an empty sheet of paper.
