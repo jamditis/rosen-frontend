@@ -17,7 +17,7 @@ import {
   TYPEWRITER_SEQUENCE,
   createSequenceMatcher,
   isTypingTarget,
-} from '../utils/easterEggs.js?v=3.9.9';
+} from '../utils/easterEggs.js?v=3.9.10';
 
 export const TYPEWRITER_CLASS = 'archive-typewriter-egg';
 

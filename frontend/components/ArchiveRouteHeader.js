@@ -1,4 +1,4 @@
-import { html } from '../html.js?v=3.9.9';
+import { html } from '../html.js?v=3.9.10';
 import { ArrowLeft, Newspaper } from 'lucide-react';
 
 const ArchiveRouteHeader = ({ onBack, sectionTitle }) => html`
