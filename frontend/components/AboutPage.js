@@ -1,9 +1,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { html } from '../html.js?v=3.9.10';
+import { html } from '../html.js?v=3.9.11';
 import { ArrowLeft, ArrowRight, Archive, BookOpen, Network, Search, Github, Mail } from 'lucide-react';
-import ArchiveRouteHeader from './ArchiveRouteHeader.js?v=3.9.10';
-import { IDLE_LINE, IDLE_REVEAL_MS } from '../utils/easterEggs.js?v=3.9.10';
+import ArchiveRouteHeader from './ArchiveRouteHeader.js?v=3.9.11';
+import { IDLE_LINE, IDLE_REVEAL_MS } from '../utils/easterEggs.js?v=3.9.11';
 
 const IDLE_RESET_EVENTS = ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart'];
 
