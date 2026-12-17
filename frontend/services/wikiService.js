@@ -1,4 +1,4 @@
-import { normalizeForSearch } from '../utils/searchNormalize.js?v=3.9.11';
+import { normalizeForSearch } from '../utils/searchNormalize.js?v=3.9.12';
 
 const WIKI_DATA_URL = './data/wiki-seed.json';
 

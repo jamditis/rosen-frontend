@@ -5,9 +5,17 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive of Jay Rosen&apos;s journalism scholarship, including articles, essays, social posts, and the 1986 dissertation &quot;The Impossible Press&quot;</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:52:38 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:39:50 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/rss.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
+  <item>
+    <title>Dan Froomkin asks: &quot;How can political reporters be persuaded to start covering T...</title>
+    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n4silsit622e</link>
+    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3n4silsit622e</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A 4-post Bluesky thread by Jay Rosen.</description>
+
+  </item>
   <item>
     <title>The New York Times Co...</title>
     <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n43uudqohk2v</link>
@@ -887,14 +895,6 @@
     <pubDate>Fri, 07 Aug 2026 00:00:00 GMT</pubDate>
     <description>A Bluesky post by Jay Rosen from 2026-08-07.</description>
 
-  </item>
-  <item>
-    <title>Does anyone know how to solve the problems of the public of square as revealed i...</title>
-    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3msiztd4bgc2a</link>
-    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3msiztd4bgc2a</guid>
-    <pubDate>Fri, 07 Aug 2026 00:00:00 GMT</pubDate>
-    <description>A Bluesky post by Jay Rosen from 2026-08-07. Topics: Technology &amp; Digital Media.</description>
-    <category>Technology &amp; Digital Media</category>
   </item>
   </channel>
 </rss>

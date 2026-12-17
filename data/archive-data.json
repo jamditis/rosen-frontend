@@ -1,7 +1,68 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-16T08:52:36.827Z",
+  "generated": "2026-12-17T00:39:49.027Z",
   "records": [
+    {
+      "id": "THREAD-00021",
+      "title": "Dan Froomkin asks: \"How can political reporters be persuaded to start covering T...",
+      "author": "Jay Rosen",
+      "date": "2026-12-16",
+      "year": "2026",
+      "era": "Platform Transition & Future Models (2021-Present)",
+      "pub": "Bluesky",
+      "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n4silsit622e",
+      "summary": "A 4-post Bluesky thread by Jay Rosen.",
+      "quote": "Dan Froomkin asks: \n\n\"How can political reporters be persuaded to start covering Trump like the demented buffoon he really is? Serious answers only.\" bsky.app/profile/froo...\n\nGood question. Go to his",
+      "categories": [],
+      "concepts": [],
+      "tags": [],
+      "verified": true,
+      "type": "social",
+      "relatedIds": [],
+      "thread_data": {
+        "thread_id": "BSKY-03709",
+        "total_posts": 4,
+        "max_depth": 3,
+        "posts": [
+          {
+            "number": 1,
+            "id": "BSKY-03709",
+            "content": "Dan Froomkin asks: \n\n\"How can political reporters be persuaded to start covering Trump like the demented buffoon he really is? Serious answers only.\" bsky.app/profile/froo...\n\nGood question. Go to his place to see replies. \n\nSlightly to the side is my mini-thread.",
+            "date": "2026-12-16 17:31:01",
+            "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n4silsit622e",
+            "depth": 0,
+            "parent_id": null
+          },
+          {
+            "number": 2,
+            "id": "BSKY-03710",
+            "content": "There was an experiment. In 2015 Huffington Post said: \"We will cover his campaign as part of our Entertainment section.\"\n\nI wrote about it. And I supported them. pressthink.org/2015/07/huff...\n\nToday Huff Post's pledge is typically treated as a bad joke, and obviously wrong-headed. But was it? \n\n1/",
+            "date": "2026-12-16 17:31:01",
+            "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n4silsjmkk2e",
+            "depth": 1,
+            "parent_id": "BSKY-03709"
+          },
+          {
+            "number": 3,
+            "id": "BSKY-03711",
+            "content": "In that it couldn't imagine a Trump victory, Huff Post was, yes, wrong-headed. (So was everyone else.) But in another way, they were dead on.\n\nSo extreme was Trump that he broke existing tools, newsroom routines, and the assumption that democracy would always be \"out there,\" waiting to be informed.",
+            "date": "2026-12-16 17:31:01",
+            "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n4silu37hs2e",
+            "depth": 2,
+            "parent_id": "BSKY-03710"
+          },
+          {
+            "number": 4,
+            "id": "BSKY-03712",
+            "content": "No one really knew what political journalism would look like as a more active defender of our democracy, woven into newsroom routine, and willing to treat Trump as the dangerous buffoon he actually was. \n\nBut this is what the moment required— and didn't get. Massive rethink under threat conditions.",
+            "date": "2026-12-16 17:31:01",
+            "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n4silu3ah22e",
+            "depth": 3,
+            "parent_id": "BSKY-03711"
+          }
+        ]
+      }
+    },
     {
       "id": "BSKY-03694",
       "title": "The New York Times Co...",
@@ -823157,6 +823218,7 @@
     "In teaching the repetition doesn't bother me",
     "In tech they have a phrase, \"vaporware.\" It means software that is announced...",
     "In that case you are well served and I expect quite satisfied with our current...",
+    "In that it couldn't imagine a Trump victory, Huff Post was, yes, wrong-headed...",
     "In that kind of conflict with their employers they cannot do their work without...",
     "In that light, it was of interest to me that the Texas A&amp;M president did...",
     "In that spirit, see my post, \"You may not like it, but it's smart politics.\"",
@@ -829542,6 +829604,7 @@
     "No one like Not among local news anchors that I have seen on view in this...",
     "No one makes it past that \"what?\" and even if they did, they could not survive...",
     "No one needs a recommendation from me one way or the other",
+    "No one really knew what political journalism would look like as a more active de...",
     "No one said it isn't theater",
     "No one said it started in 2015",
     "No one said it was new",
