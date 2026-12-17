@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated": "2026-12-17T00:39:50.604Z",
+  "generated": "2026-12-17T22:34:46.814Z",
   "baseUrl": "https://pressthink.org/j/rosen-archive",
   "feeds": [
     {
@@ -12,6 +12,11 @@
       "name": "articles",
       "url": "https://pressthink.org/j/rosen-archive/data/feeds/articles.xml",
       "path": "./data/feeds/articles.xml"
+    },
+    {
+      "name": "categories - politics-democracy",
+      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml",
+      "path": "./data/feeds/categories/politics-democracy.xml"
     },
     {
       "name": "categories - technology-digital-media",
@@ -27,11 +32,6 @@
       "name": "categories - press-media-criticism",
       "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/press-media-criticism.xml",
       "path": "./data/feeds/categories/press-media-criticism.xml"
-    },
-    {
-      "name": "categories - politics-democracy",
-      "url": "https://pressthink.org/j/rosen-archive/data/feeds/categories/politics-democracy.xml",
-      "path": "./data/feeds/categories/politics-democracy.xml"
     },
     {
       "name": "categories - journalism-theory-practice",
