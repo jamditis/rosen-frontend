@@ -358,8 +358,9 @@ Read the [release procedure](DEPLOYMENT.md#release-procedure) before a release
 or deployment diagnosis. Merges to `main` deploy GitHub Pages automatically.
 `deploy.yml` writes pressthink.org on its Friday 09:17 UTC schedule or by
 manual dispatch; stewardship captures pushed to `main` reach pressthink.org at
-the next `deploy.yml` run. The manual record intake workflows
-(`submit-record.yml`, `submit-prototype.yml`) transfer their own files.
+the next `deploy.yml` run. The manual record intake workflow
+`submit-record.yml` transfers its own files. `submit-prototype.yml` makes no
+transfer, so its changes on `main` also wait for the next `deploy.yml` run.
 
 The site is hosted at `pressthink.org/j/rosen-archive/`. Deploy through the
 certificate-verified FTPS workflow, which is pinned to `j/rosen-archive/`.
