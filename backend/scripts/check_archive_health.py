@@ -15,7 +15,9 @@ import argparse
 import datetime
 import http.client
 import json
+import os
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -126,8 +128,10 @@ def run_check(
 ) -> list[str]:
     """Run both checks, persist state and return the messages for this run.
 
-    A check that cannot be read leaves its state unchanged and makes the run
-    exit nonzero after the other check is saved, so systemd shows the error.
+    A condition's state advances to a sent page or recovery only after the
+    message is delivered, so a dry run or a failed send leaves it pending. A
+    check that cannot be read, or a send that fails, leaves that condition's
+    state unchanged and makes the run exit nonzero after the rest is saved.
     """
     now = now or datetime.datetime.now(datetime.timezone.utc)
     try:
@@ -135,7 +139,7 @@ def run_check(
     except FileNotFoundError:
         state = {}
     messages = []
-    unreadable = []
+    errors = []
     for label, check in (
         ("the public archive URL", lambda: archive_problem(get)),
         ("Bluesky stewardship", lambda: bluesky_problem(now, get)),
@@ -145,20 +149,38 @@ def run_check(
         except (
             Exception
         ) as error:  # noqa: BLE001 - any read failure is reported the same way
-            unreadable.append(f"{label}: {type(error).__name__}: {error}")
+            errors.append(f"{label}: {type(error).__name__}: {error}")
             continue
-        message = update(state.setdefault(label, {}), problem, label)
+        entry = dict(state.get(label, {}))
+        message = update(entry, problem, label)
         if message:
+            print(message)
             messages.append(message)
-    for message in messages:
-        if notify:
-            send(message)
-        print(message)
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    if unreadable:
-        raise SystemExit("check could not be read: " + "; ".join(unreadable))
+            if not notify:
+                continue
+            try:
+                send(message)
+            except Exception as error:  # noqa: BLE001 - keep the message pending
+                errors.append(f"{label}: send failed: {type(error).__name__}")
+                continue
+        state[label] = entry
+    _write_state(state_path, state)
+    if errors:
+        raise SystemExit("check incomplete: " + "; ".join(errors))
     return messages
+
+
+def _write_state(state_path: Path, state: dict) -> None:
+    """Replace the state file atomically so a failed write keeps the old state."""
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(dir=state_path.parent, prefix=".state-")
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(state, indent=2) + "\n")
+        os.replace(temporary, state_path)
+    except BaseException:
+        os.unlink(temporary)
+        raise
 
 
 def main() -> None:

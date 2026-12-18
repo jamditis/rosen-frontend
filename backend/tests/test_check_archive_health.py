@@ -101,3 +101,45 @@ def test_without_notify_only_prints(tmp_path, capsys):
             send=lambda _message: pytest.fail("must not send"),
         )
     assert "Rosen archive alert" in capsys.readouterr().out
+
+
+def test_dry_run_does_not_mark_an_alert_as_sent(tmp_path):
+    get = responder(archive_status=500)
+    for _ in range(3):
+        health.run_check(tmp_path / "state.json", notify=False, now=NOW, get=get)
+    [alert] = run(tmp_path, get)
+    assert alert.startswith("Rosen archive alert:")
+
+
+def test_failed_send_stays_pending_without_resending_delivered_alerts(tmp_path):
+    get = responder(archive_status=500, last_success="2026-12-01T00:00:00Z")
+    assert run(tmp_path, get) == []
+    sent = []
+
+    def flaky(message):
+        if "Bluesky" in message:
+            raise RuntimeError("telegram down")
+        sent.append(message)
+
+    with pytest.raises(SystemExit, match="Bluesky stewardship: send failed"):
+        health.run_check(
+            tmp_path / "state.json", notify=True, now=NOW, get=get, send=flaky
+        )
+    assert len(sent) == 1 and health.ARCHIVE_URL in sent[0]
+    [retried] = run(tmp_path, get)
+    assert "Bluesky stewardship last succeeded" in retried
+
+
+def test_failed_state_write_keeps_the_previous_state(tmp_path, monkeypatch):
+    get = responder(archive_status=500)
+    run(tmp_path, get)
+    before = (tmp_path / "state.json").read_text()
+
+    def broken_replace(*_args):
+        raise OSError("no space left on device")
+
+    monkeypatch.setattr(health.os, "replace", broken_replace)
+    with pytest.raises(OSError):
+        run(tmp_path, get)
+    assert (tmp_path / "state.json").read_text() == before
+    assert [p.name for p in tmp_path.iterdir()] == ["state.json"]
