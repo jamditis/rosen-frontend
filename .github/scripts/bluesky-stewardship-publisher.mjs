@@ -7,23 +7,16 @@ import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { applyVersion } from '../../scripts/bump-version.mjs';
-import { ARTICLE_SOURCE_IDS, isArticleSourceUrl } from '../../workers/source-discovery/src/source-manifest.js';
 
-const RECEIPT_STATUSES = new Set(['published', 'no_change', 'failed']);
-const ERROR_CLASS = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const SHA = /^[0-9a-f]{40}$/;
 const SEMVER = /^\d+\.\d+\.\d+$/;
-const RUN_ID = /^[A-Za-z0-9_-]{1,64}$/;
-const RECORD_ID = /^BSKY-\d{5,}$/;
-const JAY_POST_URI = /^at:\/\/did:plc:3t37x6vfigdzzp2gjcfnzlz4\/app\.bsky\.feed\.post\/[A-Za-z0-9._~:-]+$/;
 const MAX_REPORT_RECORDS = 1_000;
-const RECEIPT_ENDPOINT = 'https://rosen-source-discovery.jamditis.workers.dev/ingestion-receipt';
 const BLUESKY_SOURCE = 'jay-rosen-bluesky';
 const PRESSTHINK_SOURCE = 'pressthink-wordpress-posts';
 
 function configuredSource() {
   const source = process.env.STEWARDSHIP_SOURCE || BLUESKY_SOURCE;
-  if (![BLUESKY_SOURCE, ...ARTICLE_SOURCE_IDS].includes(source)) {
+  if (![BLUESKY_SOURCE, PRESSTHINK_SOURCE].includes(source)) {
     throw new Error('Unrecognized stewardship source');
   }
   return source;
@@ -53,7 +46,6 @@ const RELEASE_DATA_PATHS = new Set([
   'data/social-search-index.json',
   'data/social_posts.csv',
   'preservation/pressthink/versions.jsonl',
-  'preservation/publisher-feeds/versions.jsonl',
 ]);
 
 function text(value) {
@@ -61,13 +53,10 @@ function text(value) {
 }
 
 export function run(root, command, args, options = {}) {
-  const childEnvironment = { ...process.env };
-  delete childEnvironment.ROSEN_INGESTION_RECEIPT_TOKEN;
   return execFileSync(command, args, {
     cwd: root,
     encoding: options.encoding ?? 'utf8',
     stdio: options.stdio ?? 'inherit',
-    env: options.env ?? childEnvironment,
     maxBuffer: 64 * 1024 * 1024,
   });
 }
@@ -93,12 +82,12 @@ function safeIso(value, fallback) {
   const candidate = text(value) || fallback;
   const timestamp = Date.parse(candidate);
   if (Number.isNaN(timestamp)) {
-    throw new Error(`invalid receipt timestamp: ${candidate || '(empty)'}`);
+    throw new Error(`invalid capture timestamp: ${candidate || '(empty)'}`);
   }
   return new Date(timestamp).toISOString();
 }
 
-function articleReport(report) { return report?.pressthink || report?.article; }
+function articleReport(report) { return report?.pressthink; }
 
 function validateReport(report) {
   if (!report || report.schema_version !== 1 || !report.counts || !report.canonical) {
@@ -140,132 +129,6 @@ function validateReport(report) {
     }
   }
   return report;
-}
-
-export function buildIngestionReceipt({
-  runId,
-  status,
-  checkedAt,
-  canonicalCommit,
-  releaseVersion,
-  report,
-  errorClass,
-}) {
-  validateReport(report);
-  if (!RUN_ID.test(text(runId))) throw new Error('receipt runId is invalid');
-  if (!RECEIPT_STATUSES.has(status)) throw new Error(`invalid receipt status: ${status}`);
-  if (!SHA.test(canonicalCommit)) throw new Error('receipt canonicalCommit must be a 40-character SHA');
-  if (!SEMVER.test(releaseVersion)) throw new Error('receipt releaseVersion must be semver');
-  if (errorClass && !ERROR_CLASS.test(errorClass)) throw new Error('receipt errorClass must be a safe slug');
-
-  const decisions = status === 'failed' ? [] : report.decisions;
-  const records = decisions.map((decision) => ({
-    uri: text(decision.uri),
-    decision: decision.decision === 'admit' ? 'accepted' : 'rejected',
-    recordId: text(decision.record_id),
-  }));
-  const recordUris = new Set();
-  const recordIds = new Set();
-  for (const record of records) {
-    if (!JAY_POST_URI.test(record.uri) || !RECORD_ID.test(record.recordId)) {
-      throw new Error('receipt record has an invalid Jay Bluesky URI or record ID');
-    }
-    if (recordUris.has(record.uri) || recordIds.has(record.recordId)) {
-      throw new Error('receipt records must have unique URIs and record IDs');
-    }
-    recordUris.add(record.uri);
-    recordIds.add(record.recordId);
-  }
-
-  const receipt = {
-    version: 1,
-    runId: text(runId),
-    status,
-    checkedAt: safeIso(checkedAt),
-    canonicalCommit,
-    releaseVersion,
-    captured: report.counts.captured,
-    admitted: report.counts.admitted,
-    contextOnly: report.counts.context_only,
-    sourceLatestAt: report.newest_source_time ? safeIso(report.newest_source_time) : null,
-    records,
-  };
-  if (errorClass) receipt.errorClass = errorClass;
-  return receipt;
-}
-
-export function buildSourceIngestionReceipt(options) {
-  // Reuse the established envelope validation without changing legacy output.
-  const receipt = buildIngestionReceipt({ ...options, report: emptyReport(options.checkedAt) });
-  const sourceId = options.sourceId || PRESSTHINK_SOURCE;
-  if (!ARTICLE_SOURCE_IDS.includes(sourceId)) throw new Error('Unrecognized article source');
-  const report = articleReport(options.report);
-  if (report?.source_id && report.source_id !== sourceId) throw new Error('Article report source mismatch');
-  const failed = options.status === 'failed';
-  if (!report && !failed) throw new Error('PressThink capture report is missing');
-  for (const name of ['captured', 'added', 'updated', 'versions_added']) {
-    if (report && (!Number.isSafeInteger(report[name]) || report[name] < 0 || report[name] > 2000)) {
-      throw new Error('PressThink report count is invalid');
-    }
-  }
-  const associations = report?.associations || [];
-  if (!Array.isArray(associations) || associations.length > 2000) throw new Error('PressThink associations are invalid');
-  const published = new Set(options.publishedRecordIds || []);
-  const records = failed ? [] : associations.filter(item => published.has(item.record_id))
-    .map(item => ({ uri: item.uri, recordId: item.record_id, decision: 'accepted' }));
-  const uris = new Set();
-  for (const record of records) {
-    if (!isArticleSourceUrl(sourceId, record.uri)
-      || !/^RECORD-\d{5,}$/.test(record.recordId || '') || uris.has(record.uri)) {
-      throw new Error('PressThink receipt association is invalid');
-    }
-    uris.add(record.uri);
-  }
-  const captured = report?.captured || 0;
-  if (records.length > captured) throw new Error('PressThink receipt counts are inconsistent');
-  return { ...receipt, sourceId, captured, admitted: records.length,
-    contextOnly: captured - records.length, added: report?.added || 0,
-    updated: report?.updated || 0, versions: report?.versions_added || 0,
-    sourceLatestAt: report?.newest_source_time ? safeIso(report.newest_source_time) : null,
-    records };
-}
-
-export async function postFailedReceipt(payload, token, {
-  fetchFn = globalThis.fetch,
-  sleepFn = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
-} = {}) {
-  if (payload?.status !== 'failed' || !Array.isArray(payload.records) || payload.records.length) {
-    throw new Error('failure reporting requires a failed receipt with no record decisions');
-  }
-  if (!text(token)) throw new Error('ROSEN_INGESTION_RECEIPT_TOKEN is required');
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    let response;
-    try {
-      response = await fetchFn(RECEIPT_ENDPOINT, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        redirect: 'manual',
-        signal: AbortSignal.timeout(30_000),
-      });
-    } catch {
-      if (attempt === 2) throw new Error('failed receipt delivery exhausted network retries');
-      await sleepFn(1_000 * (2 ** attempt));
-      continue;
-    }
-    await response.body?.cancel();
-    if (response.ok) return;
-    if (response.status !== 429 && response.status < 500) {
-      throw new Error(`failed receipt delivery refused HTTP ${response.status}`);
-    }
-    if (attempt === 2) throw new Error(`failed receipt delivery exhausted retries: HTTP ${response.status}`);
-    const retryAfter = response.headers.get('Retry-After');
-    let seconds = retryAfter ? Number(retryAfter) : Number.NaN;
-    if (retryAfter && !Number.isFinite(seconds)) seconds = (Date.parse(retryAfter) - Date.now()) / 1_000;
-    await sleepFn(Number.isFinite(seconds)
-      ? Math.min(Math.max(seconds, 0), 30) * 1_000
-      : 1_000 * (2 ** attempt));
-  }
 }
 
 function incrementPatch(version) {
@@ -374,8 +237,6 @@ function statePaths() {
     pressThinkReportPath: path.join(temporaryRoot, 'pressthink-batch-report.json'),
     snapshotDir: path.join(temporaryRoot, 'bluesky-source-snapshot'),
     baselinePath: path.join(temporaryRoot, 'archive-data-baseline.json'),
-    statePath: path.join(temporaryRoot, 'bluesky-stewardship-state.json'),
-    receiptPath: path.join(temporaryRoot, 'ingestion-receipt.json'),
   };
 }
 
@@ -396,25 +257,20 @@ function emptyReport(now) {
 }
 
 function initialState(root) {
-  const now = new Date().toISOString();
   return {
-    version: 1,
-    sourceId: configuredSource(),
     phase: 'initialized',
     startCommit: git(root, ['rev-parse', 'HEAD']),
     canonicalCommit: git(root, ['rev-parse', 'HEAD']),
     releaseVersion: readJson(path.join(root, 'version.json')).version,
-    report: emptyReport(now),
+    report: emptyReport(new Date().toISOString()),
     errorClass: null,
-    liveVerified: false,
   };
 }
 
 function emitPreparationOutputs(state, emit) {
-  emit('has_changes', state.phase === 'pushed' ? 'true' : 'false');
-  emit('needs_deploy', ['pushed', 'recovery_ready'].includes(state.phase) ? 'true' : 'false');
   emit('mode', state.phase);
   emit('canonical_commit', state.canonicalCommit);
+  emit('error_class', state.errorClass || '');
 }
 
 /** The preparation state machine used directly by the CLI and its regression tests. */
@@ -422,20 +278,14 @@ export function runPreparation({
   dryRun,
   state,
   capture,
-  verifyLive,
   publishChangedRelease,
-  validateRecoveryRelease,
-  persist,
   emit = () => {},
   rebaseOntoRemoteHead,
 }) {
-  state.dryRun = dryRun;
   let retried = false;
   while (true) {
     try {
-      return prepareOnce({
-        dryRun, state, capture, verifyLive, publishChangedRelease, validateRecoveryRelease, persist, emit,
-      });
+      return prepareOnce({ dryRun, state, capture, publishChangedRelease, emit });
     } catch (error) {
       // When main moves under a tested candidate, nothing has been pushed. Rebuild
       // the candidate from a fresh capture on the new head and run every gate
@@ -443,7 +293,6 @@ export function runPreparation({
       if (dryRun || retried || error.errorClass !== 'stale_remote_head' || !rebaseOntoRemoteHead) {
         state.phase = dryRun ? 'dry_run_failed' : 'failed';
         state.errorClass = text(error.errorClass) || (dryRun ? 'dry_run_failed' : 'prepare_failed');
-        persist(state);
         emitPreparationOutputs(state, emit);
         throw error;
       }
@@ -453,7 +302,6 @@ export function runPreparation({
       } catch (rebaseError) {
         state.phase = 'failed';
         state.errorClass = text(rebaseError.errorClass) || 'prepare_failed';
-        persist(state);
         emitPreparationOutputs(state, emit);
         throw rebaseError;
       }
@@ -461,43 +309,23 @@ export function runPreparation({
   }
 }
 
-function prepareOnce({
-  dryRun,
-  state,
-  capture,
-  verifyLive,
-  publishChangedRelease,
-  validateRecoveryRelease,
-  persist,
-  emit,
-}) {
+// Capture commits to main only. pressthink.org is written by deploy.yml alone.
+function prepareOnce({ dryRun, state, capture, publishChangedRelease, emit }) {
   const report = validateReport(capture());
   state.report = report;
 
   if (dryRun) {
-    verifyLive();
     state.phase = 'dry_run';
-    state.liveVerified = true;
   } else if (report.canonical.rows_appended === 0 && !articleReport(report)?.changed) {
-    try {
-      verifyLive();
-      state.phase = 'no_change';
-      state.liveVerified = true;
-    } catch (liveError) {
-      validateRecoveryRelease(liveError);
-      state.phase = 'recovery_ready';
-      state.liveVerified = false;
-    }
+    state.phase = 'no_change';
   } else {
     const release = publishChangedRelease(report);
     state.phase = 'pushed';
     state.canonicalCommit = release.canonicalCommit;
     state.releaseVersion = release.releaseVersion;
-    state.liveVerified = false;
   }
 
   state.errorClass = null;
-  persist(state);
   emitPreparationOutputs(state, emit);
   return state;
 }
@@ -505,18 +333,14 @@ function prepareOnce({
 function captureBatch(root, paths, dryRun) {
   if (git(root, ['status', '--porcelain'])) throw new Error('starting checkout is not clean');
   fs.copyFileSync(path.join(root, 'data/archive-data.json'), paths.baselinePath);
-  const sourceId = configuredSource();
-  if (ARTICLE_SOURCE_IDS.includes(sourceId)) {
-    const args = sourceId === PRESSTHINK_SOURCE
-      ? ['backend/scripts/pressthink_batch_update.py', '--report', paths.pressThinkReportPath]
-      : ['backend/scripts/publisher_feed_batch_update.py', '--source', sourceId, '--report', paths.pressThinkReportPath];
+  if (configuredSource() === PRESSTHINK_SOURCE) {
+    const args = ['backend/scripts/pressthink_batch_update.py', '--report', paths.pressThinkReportPath];
     if (dryRun) args.push('--dry-run');
     run(root, 'python', args);
-    if (!dryRun && sourceId === PRESSTHINK_SOURCE) {
+    if (!dryRun) {
       run(root, 'python', ['backend/scripts/pressthink_authorship.py', paths.pressThinkReportPath]);
     }
-    const key = sourceId === PRESSTHINK_SOURCE ? 'pressthink' : 'article';
-    const report = { ...emptyReport(new Date().toISOString()), [key]: readJson(paths.pressThinkReportPath) };
+    const report = { ...emptyReport(new Date().toISOString()), pressthink: readJson(paths.pressThinkReportPath) };
     writeJson(paths.reportPath, report);
     return report;
   }
@@ -525,11 +349,9 @@ function captureBatch(root, paths, dryRun) {
     '--report', paths.reportPath,
     '--snapshot-dir', paths.snapshotDir,
     '--overlap-hours', '2160',
-    '--pending-ledger',
   ];
   if (dryRun) adapterArgs.push('--dry-run');
-  // Only the authenticated candidate reader receives the receipt token.
-  run(root, 'python', adapterArgs, { env: process.env });
+  run(root, 'python', adapterArgs);
   return readJson(paths.reportPath);
 }
 
@@ -546,7 +368,7 @@ function assertRemoteHeadUnchanged(root, startCommit, gitCommand = git) {
 // installed dependencies against the new head. If main changed any of them, the
 // retry would test something other than what a fresh run would, so it is
 // refused. Keep the module paths in step with this file's local imports.
-export const RETRY_UNSAFE_PATH = /^(?:package(?:-lock)?\.json$|backend\/(?:poetry\.lock|pyproject\.toml)$|\.gitattributes$|\.lfsconfig$|\.github\/|scripts\/bump-version\.mjs$|workers\/source-discovery\/src\/)/;
+export const RETRY_UNSAFE_PATH = /^(?:package(?:-lock)?\.json$|backend\/(?:poetry\.lock|pyproject\.toml)$|\.gitattributes$|\.lfsconfig$|\.github\/|scripts\/bump-version\.mjs$)/;
 
 function moveAside(file) {
   if (!fs.existsSync(file)) return;
@@ -600,20 +422,6 @@ export function rebaseOntoRemoteHead(root, paths, state, {
   state.report = emptyReport(new Date().toISOString());
 }
 
-export function validateRecoveryRelease(root, state, {
-  execute = run,
-  gitCommand = git,
-} = {}) {
-  if (gitCommand(root, ['status', '--porcelain'])) {
-    throw new Error('zero-row recovery checkout contains uncommitted changes');
-  }
-  execute(root, 'npm', ['test']);
-  if (gitCommand(root, ['status', '--porcelain'])) {
-    throw new Error('recovery tests changed the checkout');
-  }
-  assertRemoteHeadUnchanged(root, state.startCommit, gitCommand);
-}
-
 export function prepareChangedRelease(root, paths, report, { rebuildArticles = false } = {}) {
   const asOf = safeIso(report.captured_at).slice(0, 10);
   run(root, 'npm', [
@@ -659,94 +467,16 @@ export function publishChangedRelease(root, paths, state, report) {
 
 function prepare(root) {
   const paths = statePaths();
-  const state = fs.existsSync(paths.statePath) ? readJson(paths.statePath) : initialState(root);
+  const state = initialState(root);
   const dryRun = process.env.DRY_RUN === 'true';
-  const result = runPreparation({
+  return runPreparation({
     dryRun,
     state,
     capture: () => captureBatch(root, paths, dryRun),
-    verifyLive: () => run(root, process.execPath, ['.github/scripts/verify-live-deploy.mjs']),
     publishChangedRelease: (report) => publishChangedRelease(root, paths, state, report),
-    validateRecoveryRelease: () => validateRecoveryRelease(root, state),
-    persist: (nextState) => writeJson(paths.statePath, nextState),
     emit: output,
     rebaseOntoRemoteHead: () => rebaseOntoRemoteHead(root, paths, state),
   });
-  if (ARTICLE_SOURCE_IDS.includes(state.sourceId) && !dryRun) {
-    const published = new Set(readJson(path.join(root, 'data/archive-data.json')).records.map(record => record.id));
-    state.publishedRecordIds = (articleReport(state.report)?.associations || [])
-      .map(item => item.record_id).filter(id => published.has(id));
-    writeJson(paths.statePath, state);
-  }
-  return result;
-}
-
-export function finalizePublication(state, {
-  deployOutcome,
-  verifyOutcome,
-  runId,
-  checkedAt,
-}) {
-  if (state.phase === 'dry_run' || state.phase === 'dry_run_failed') {
-    return {
-      status: state.phase,
-      errorClass: state.errorClass || null,
-      receipt: null,
-    };
-  }
-
-  let status = 'failed';
-  let errorClass = state.errorClass || 'workflow_failed';
-
-  if (state.phase === 'no_change' && state.liveVerified) {
-    status = 'no_change';
-    errorClass = null;
-  } else if (
-    ['pushed', 'recovery_ready'].includes(state.phase)
-    && deployOutcome === 'success'
-    && verifyOutcome === 'success'
-  ) {
-    status = 'published';
-    errorClass = null;
-  } else if (['pushed', 'recovery_ready'].includes(state.phase)) {
-    errorClass = deployOutcome === 'success' ? 'live_verification_failed' : 'deploy_failed';
-  }
-
-  const builder = ARTICLE_SOURCE_IDS.includes(state.sourceId) ? buildSourceIngestionReceipt : buildIngestionReceipt;
-  const receipt = builder({
-    sourceId: state.sourceId,
-    runId,
-    status,
-    checkedAt,
-    canonicalCommit: state.canonicalCommit,
-    releaseVersion: state.releaseVersion,
-    report: state.report,
-    publishedRecordIds: state.publishedRecordIds,
-    errorClass: errorClass || undefined,
-  });
-  return { status, errorClass, receipt };
-}
-
-function finalize(root) {
-  const paths = statePaths();
-  const state = fs.existsSync(paths.statePath) ? readJson(paths.statePath) : initialState(root);
-  const result = finalizePublication(state, {
-    deployOutcome: text(process.env.DEPLOY_OUTCOME),
-    verifyOutcome: text(process.env.VERIFY_OUTCOME),
-    runId: `${process.env.GITHUB_RUN_ID || 'local'}_${process.env.GITHUB_RUN_ATTEMPT || '1'}`,
-    checkedAt: new Date().toISOString(),
-  });
-  if (result.receipt) {
-    writeJson(paths.receiptPath, result.receipt);
-  } else if (fs.existsSync(paths.receiptPath)) {
-    fs.rmSync(paths.receiptPath);
-  }
-  output('status', result.status);
-  output('error_class', result.errorClass || '');
-  output('receipt_path', result.receipt ? paths.receiptPath : '');
-  console.log(result.receipt
-    ? `Stewardship receipt ready: ${result.status} at ${result.receipt.canonicalCommit}.`
-    : `Stewardship ${result.status}; no ingestion receipt will be sent.`);
 }
 
 async function main() {
@@ -765,19 +495,8 @@ async function main() {
     writeJson(reportPath, { paths: releasePaths(root, browserPaths) });
     return;
   }
-  if (command === 'init') {
-    const { statePath } = statePaths();
-    writeJson(statePath, initialState(root));
-    return;
-  }
   if (command === 'prepare') return prepare(root);
-  if (command === 'finalize') return finalize(root);
-  if (command === 'send-failed-receipt') {
-    await postFailedReceipt(readJson(process.argv[3]), process.env.ROSEN_INGESTION_RECEIPT_TOKEN);
-    console.log('Failed ingestion receipt accepted.');
-    return;
-  }
-  throw new Error('usage: bluesky-stewardship-publisher.mjs init|prepare|prepare-record-release REPORT|finalize|send-failed-receipt');
+  throw new Error('usage: bluesky-stewardship-publisher.mjs prepare|prepare-record-release REPORT');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -1,6 +1,6 @@
 name: Pillar 3a — sweep stuck submission rows
 
-# Cron job that reads the Pillar 3a queue sheet, classifies every row by
+# Manual job that reads the Pillar 3a queue sheet, classifies every row by
 # status + age, and re-fires submit-record.yml for rows stuck past their
 # threshold (submitted >30min, processing >1hr, archived >24hr).
 #
@@ -19,10 +19,6 @@ name: Pillar 3a — sweep stuck submission rows
 #         section "Stuck-row sweeper".
 
 on:
-  schedule:
-    # Every 30 minutes. UTC. GitHub Actions cron drift can be 5-15 min
-    # under load — sweep thresholds are tolerant of that.
-    - cron: '0,30 * * * *'
   workflow_dispatch: {}
 
 # A long-running sweep getting overtaken by the next tick is fine — the

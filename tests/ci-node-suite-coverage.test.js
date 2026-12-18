@@ -20,7 +20,7 @@ const workflow = fs.readFileSync(
 );
 
 function activeNodeTests() {
-  return execFileSync('git', ['ls-files', '--', 'tests', 'workers'], {
+  return execFileSync('git', ['ls-files', '--', 'tests'], {
     cwd: repoRoot,
     encoding: 'utf8',
   })
@@ -31,9 +31,6 @@ function activeNodeTests() {
 function isCoveredByCanonicalGlobs(file) {
   if (/^tests\/[^/]+\.test\.js$/.test(file)) {
     return packageJson.scripts.test.includes('tests/*.test.js');
-  }
-  if (/^workers\/source-discovery\/test\/[^/]+\.test\.js$/.test(file)) {
-    return packageJson.scripts.test.includes('workers/source-discovery/test/*.test.js');
   }
   return false;
 }

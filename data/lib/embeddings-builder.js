@@ -238,6 +238,21 @@ export async function buildEmbeddings(articles, rawTextMap, embed) {
   return { index, binBuffer, count: ids.length };
 }
 
+const VENDORED_MODELS = fileURLToPath(new URL('../../frontend/vendor/semantic/v1/models/', import.meta.url));
+
+/**
+ * Load the q8 model from the copy the browser also uses (frontend/vendor/semantic/v1),
+ * never from the Hugging Face Hub, so builds are not rate limited and stay in the
+ * browser's embedding space. Transformers.js v4 otherwise selects the
+ * full-precision model on Node.
+ */
+export async function loadVendoredPipeline() {
+  const { env, pipeline } = await import('@huggingface/transformers');
+  env.localModelPath = VENDORED_MODELS;
+  env.allowRemoteModels = false;
+  return pipeline('feature-extraction', MODEL_ID, { dtype: 'q8' });
+}
+
 /**
  * The model seam. Dynamically imports @huggingface/transformers so requiring this
  * module (e.g. in unit tests) never loads onnxruntime. Returns an async
@@ -245,11 +260,7 @@ export async function buildEmbeddings(articles, rawTextMap, embed) {
  * pipeline.
  */
 export async function createExtractor() {
-  const { pipeline } = await import('@huggingface/transformers');
-  // Transformers.js v2 loaded model_quantized.onnx by default. V4 otherwise
-  // selects the full-precision model on Node, which needlessly changes the
-  // established embedding space and makes this build substantially slower.
-  const extractor = await pipeline('feature-extraction', MODEL_ID, { dtype: 'q8' });
+  const extractor = await loadVendoredPipeline();
   return async (text) => {
     const out = await extractor(text, { pooling: 'mean', normalize: true });
     return Float32Array.from(out.data);
