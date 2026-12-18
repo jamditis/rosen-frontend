@@ -1,11 +1,11 @@
 [Unit]
-Description=Check Rosen source-discovery health hourly
+Description=Check the Rosen archive alert rule hourly
 
 [Timer]
 OnCalendar=hourly
 Persistent=true
 RandomizedDelaySec=5m
-Unit=rosen-source-discovery-health.service
+Unit=rosen-archive-health.service
 
 [Install]
 WantedBy=timers.target
