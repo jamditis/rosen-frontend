@@ -169,6 +169,7 @@ jobs:
         uses: actions/github-script@v8
         env:
           ERROR_CLASS: ${{ steps.receipt.outputs.error_class || 'workflow_failed' }}
+          RECEIPT_DELIVERY: ${{ steps.send_receipt.outcome || 'skipped' }}
         with:
           github-token: ${{ github.token }}
           script: |
@@ -183,6 +184,7 @@ jobs:
               `Run: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
               `Attempt: ${process.env.GITHUB_RUN_ATTEMPT}`,
               `Error class: ${process.env.ERROR_CLASS}`,
+              `Receipt delivery: ${process.env.RECEIPT_DELIVERY}`,
             ].join('\n');
             if (existing) {
               await github.rest.issues.update({
@@ -195,9 +197,9 @@ jobs:
                 owner, repo, issue_number: existing.number, per_page: 100,
               });
               const latest = comments.length ? comments[comments.length - 1].body : existing.body;
-              const errorLine = `Error class: ${process.env.ERROR_CLASS}`;
-              if ((latest || '').split('\n').includes(errorLine)) {
-                core.info(`${errorLine} is already the latest entry on #${existing.number}`);
+              const latestLines = (latest || '').split('\n');
+              if (body.split('\n').slice(2).every((line) => latestLines.includes(line))) {
+                core.info(`The same failure is already the latest entry on #${existing.number}`);
               } else {
                 await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
               }

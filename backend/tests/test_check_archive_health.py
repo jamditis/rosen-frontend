@@ -623,6 +623,17 @@ def test_known_source_block_pages_once_and_a_new_failure_class_pages_again(tmp_p
     ]
     assert len(messages) == 2
 
+    # An unreadable health endpoint does not clear the sources' alert history.
+    _run(
+        state_path,
+        _http_error(status=502, body=b"bad gateway"),
+        notify=True,
+        sender=messages.append,
+    )
+    for _ in range(2):
+        check(*blocked, ("common-dreams-jay-rosen-author", "prepare_failed"))
+    assert len(messages) == 2
+
     # A new error class on an already-alerted source is also a new failure.
     check(("cjr-jay-rosen-author", "deploy_failed"))
     changed = check(("cjr-jay-rosen-author", "deploy_failed"))

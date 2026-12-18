@@ -557,10 +557,12 @@ def run_check(
 
     current = _current_failures(probe)
     new = _unalerted_failures(current, state)
-    # A failure that cleared can page again if it returns.
-    state["alerted_failures"] = [
-        key for key in state["alerted_failures"] if key in current
-    ]
+    # A failure that cleared can page again if it returns. An unreadable health
+    # endpoint says nothing about the sources, so it keeps their alert history.
+    if probe.health == "healthy" or probe.failures:
+        state["alerted_failures"] = [
+            key for key in state["alerted_failures"] if key in current
+        ]
     state["seen_failures"] = current
     event = _notification_event(probe, state, new)
     if event is None:
