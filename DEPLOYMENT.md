@@ -162,8 +162,9 @@ Identify the destination before deciding whether a release is complete:
 The current `deploy.yml` does not have a push trigger. It is the only workflow
 that writes stewardship captures to pressthink.org; the stewardship workflows
 only capture, test, commit and push to `main`. The manual record intake
-workflows (`submit-record.yml`, `submit-prototype.yml`) transfer their own
-files. Check the live workflow definitions and repository settings when diagnosing
+workflow `submit-record.yml` transfers its own files. `submit-prototype.yml`
+makes no transfer, so its changes on `main` also wait for the next `deploy.yml`
+run. Check the live workflow definitions and repository settings when diagnosing
 automation. A successful automatic Pages release establishes that destination's
 status; check PressThink separately.
 
