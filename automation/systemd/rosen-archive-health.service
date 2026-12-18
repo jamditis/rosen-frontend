@@ -1,0 +1,7 @@
+[Unit]
+Description=Page Joe if the Rosen archive is down or Bluesky capture stopped
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -S %h/.local/lib/rosen-archive/check_archive_health.py --notify --state %h/.local/state/rosen-archive/archive-health.json
