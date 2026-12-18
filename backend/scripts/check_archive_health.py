@@ -39,6 +39,8 @@ DEFAULT_STATE_PATH = (
 )
 USER_AGENT = "RosenArchive-HealthWatcher/1.0"
 SAFE_VALUE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:+-]{0,127}$")
+FAILURE_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:+-]{0,256}$")
+MAX_TRACKED_FAILURES = 24
 COMMIT_RE = re.compile(r"^[0-9a-f]{7,64}$")
 
 EXIT_HEALTHY = 0
@@ -65,6 +67,8 @@ class ProbeResult:
     affected_components: tuple[str, ...] = ()
     affected_sources: tuple[str, ...] = ()
     error: str | None = None
+    # One "<source or component>:<error class>" key per current failure.
+    failures: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -75,6 +79,7 @@ class OperationalHealth:
     error_class: str | None
     affected_components: tuple[str, ...]
     affected_sources: tuple[str, ...]
+    failures: tuple[str, ...]
 
 
 def _utc_iso(value: datetime.datetime) -> str:
@@ -230,6 +235,14 @@ def _parse_operational_health(payload: object) -> OperationalHealth | None:
             _source_id, ingestion_status, error_class = failed_articles[0]
     if not healthy and not affected_components:
         affected_components.extend(("archive discovery", "archive publication"))
+    failures = [f"{source_id}:discovery" for source_id in failed_discovery]
+    if not ingestion_healthy:
+        failures.append(f"archive-publication:{error_class or ingestion_status}")
+    failures.extend(
+        f"{source_id}:{error or status}" for source_id, status, error in failed_articles
+    )
+    if not healthy and not failures:
+        failures.append("health:reported_unhealthy")
     return OperationalHealth(
         healthy=healthy,
         discovery_count=len(discovery),
@@ -237,6 +250,7 @@ def _parse_operational_health(payload: object) -> OperationalHealth | None:
         error_class=error_class,
         affected_components=tuple(affected_components),
         affected_sources=affected_sources,
+        failures=tuple(dict.fromkeys(failures)),
     )
 
 
@@ -332,6 +346,7 @@ def probe_health(
         affected_components=operational.affected_components,
         affected_sources=operational.affected_sources,
         error=error,
+        failures=operational.failures,
     )
 
 
@@ -340,7 +355,23 @@ def _default_state() -> dict:
         "schema_version": 1,
         "consecutive_failures": 0,
         "alert_active": False,
+        "seen_failures": [],
+        "alerted_failures": [],
     }
+
+
+def _failure_list(value: object) -> list[str]:
+    if value is None:
+        return []
+    if (
+        not isinstance(value, list)
+        or len(value) > MAX_TRACKED_FAILURES
+        or not all(
+            isinstance(key, str) and FAILURE_KEY_RE.fullmatch(key) for key in value
+        )
+    ):
+        raise ValueError("invalid_state")
+    return value
 
 
 def _load_state(path: Path) -> dict:
@@ -367,6 +398,8 @@ def _load_state(path: Path) -> dict:
         "schema_version": 1,
         "consecutive_failures": failures,
         "alert_active": alert_active,
+        "seen_failures": _failure_list(value.get("seen_failures")),
+        "alerted_failures": _failure_list(value.get("alerted_failures")),
     }
 
 
@@ -404,7 +437,9 @@ def send_telegram(message: str) -> None:
     )
 
 
-def _notification_message(event: str, probe: ProbeResult, failures: int) -> str:
+def _notification_message(
+    event: str, probe: ProbeResult, failures: int, new: list[str] = ()
+) -> str:
     if event == "recovery":
         return (
             "Rosen archive discovery and publication health recovered. "
@@ -443,22 +478,48 @@ def _notification_message(event: str, probe: ProbeResult, failures: int) -> str:
             runbook = ARTICLE_RUNBOOK_PATH + " and " + RUNBOOK_PATH
         else:
             runbook = ARTICLE_RUNBOOK_PATH
+    new_failures = f" New failures: {', '.join(new)}." if new else ""
+    blocked = (
+        " source_blocked means the publisher refused access; this alert is sent "
+        "once and the source stays degraded until it answers again."
+        if any(key.endswith(":source_blocked") for key in new)
+        else ""
+    )
     return (
         f"Rosen archive health alert. Affected: {affected}.{sources}"
-        f"{ingestion_status}{error_class} Consecutive failures: {failures}. "
+        f"{ingestion_status}{error_class}{new_failures}{blocked} "
+        f"Consecutive failures: {failures}. "
         f"Action: Inspect {', '.join(action_urls)} and follow {runbook}."
     )
 
 
-def _notification_event(probe: ProbeResult, state: dict) -> str | None:
+def _current_failures(probe: ProbeResult) -> list[str]:
+    if probe.health == "healthy":
+        return []
+    keys = list(probe.failures) or [f"health:{probe.error or probe.health}"]
+    return keys[:MAX_TRACKED_FAILURES]
+
+
+def _unalerted_failures(current: list[str], state: dict) -> list[str]:
+    """Failures to page about: the first confirmed outage, then only new keys.
+
+    A persistent known failure (for example a publisher that refuses access)
+    pages once. A different source or error class seen on two checks in a row
+    pages again, even while the earlier alert is still open.
+    """
+    alerted = set(state["alerted_failures"])
+    if not state["alert_active"]:
+        if state["consecutive_failures"] >= FAILURES_BEFORE_ALERT:
+            return current
+        return []
+    seen = set(state["seen_failures"])
+    return [key for key in current if key in seen and key not in alerted]
+
+
+def _notification_event(probe: ProbeResult, state: dict, new: list[str]) -> str | None:
     if probe.health == "healthy":
         return "recovery" if state["alert_active"] else None
-    if (
-        state["consecutive_failures"] >= FAILURES_BEFORE_ALERT
-        and not state["alert_active"]
-    ):
-        return "outage"
-    return None
+    return "outage" if new else None
 
 
 def run_check(
@@ -494,7 +555,14 @@ def run_check(
     else:
         state["consecutive_failures"] += 1
 
-    event = _notification_event(probe, state)
+    current = _current_failures(probe)
+    new = _unalerted_failures(current, state)
+    # A failure that cleared can page again if it returns.
+    state["alerted_failures"] = [
+        key for key in state["alerted_failures"] if key in current
+    ]
+    state["seen_failures"] = current
+    event = _notification_event(probe, state, new)
     if event is None:
         if state["alert_active"] and probe.health != "healthy":
             notification_status = "deduplicated"
@@ -513,6 +581,7 @@ def run_check(
                     event,
                     probe,
                     state["consecutive_failures"],
+                    new,
                 )
             )
         except (OSError, subprocess.SubprocessError):
@@ -520,6 +589,10 @@ def run_check(
         else:
             notification_status = "sent"
             state["alert_active"] = event == "outage"
+            if event == "outage":
+                state["alerted_failures"] = list(
+                    dict.fromkeys(state["alerted_failures"] + new)
+                )
 
     state.update(
         {
@@ -558,6 +631,8 @@ def run_check(
         or ("notification_failed" if notification_status == "failed" else probe.error),
         "consecutive_failures": state["consecutive_failures"],
         "alert_active": state["alert_active"],
+        "failures": current,
+        "new_failures": new,
         "notification": {"event": event, "status": notification_status},
         "exit_code": exit_code,
     }

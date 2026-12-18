@@ -502,6 +502,16 @@ function prepareOnce({
   return state;
 }
 
+// publisher_feed_batch_update.py exits with this status when the publisher
+// refuses the client (HTTP 401, 403 or 451). Keep in step with EXIT_SOURCE_BLOCKED.
+const SOURCE_BLOCKED_EXIT = 77;
+
+/** Name a known external refusal so health and alerts can tell it apart. */
+export function withCaptureErrorClass(error) {
+  if (error?.status === SOURCE_BLOCKED_EXIT && !error.errorClass) error.errorClass = 'source_blocked';
+  return error;
+}
+
 function captureBatch(root, paths, dryRun) {
   if (git(root, ['status', '--porcelain'])) throw new Error('starting checkout is not clean');
   fs.copyFileSync(path.join(root, 'data/archive-data.json'), paths.baselinePath);
@@ -511,7 +521,11 @@ function captureBatch(root, paths, dryRun) {
       ? ['backend/scripts/pressthink_batch_update.py', '--report', paths.pressThinkReportPath]
       : ['backend/scripts/publisher_feed_batch_update.py', '--source', sourceId, '--report', paths.pressThinkReportPath];
     if (dryRun) args.push('--dry-run');
-    run(root, 'python', args);
+    try {
+      run(root, 'python', args);
+    } catch (error) {
+      throw withCaptureErrorClass(error);
+    }
     if (!dryRun && sourceId === PRESSTHINK_SOURCE) {
       run(root, 'python', ['backend/scripts/pressthink_authorship.py', paths.pressThinkReportPath]);
     }

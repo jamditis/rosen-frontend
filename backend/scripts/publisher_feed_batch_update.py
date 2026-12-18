@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import sys
 import urllib.robotparser
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -23,6 +24,11 @@ USER_AGENT = "RosenArchive-PublisherMetadata/1.0"
 MANAGED_NOTE = "Reviewed publisher feed metadata; item: "
 MAX_BYTES = 256 * 1024
 MAX_ITEMS = 100
+# A publisher that answers with one of these statuses has refused this client
+# (for example a Cloudflare bot challenge on the whole site). The run reports
+# source_blocked instead of a generic failure; it never retries another way.
+REFUSAL_STATUSES = frozenset({401, 403, 451})
+EXIT_SOURCE_BLOCKED = 77
 FEEDS = {
     "cjr-jay-rosen-search": {
         "url": "https://www.cjr.org/search/Jay+Rosen/feed/rss2/",
@@ -42,6 +48,10 @@ FEEDS = {
 }
 
 
+class SourceBlocked(Exception):
+    """The publisher refused this client; no fallback route is attempted."""
+
+
 def get_public(url):
     """Use a bounded reader with an exact feed/robots boundary."""
     allowed = {feed["url"] for feed in FEEDS.values()} | {
@@ -57,6 +67,10 @@ def get_public(url):
         allow_redirects=False,
         stream=True,
     ) as response:
+        if response.status_code in REFUSAL_STATUSES:
+            raise SourceBlocked(
+                f"Publisher refused access: HTTP {response.status_code} for {url}"
+            )
         response.raise_for_status()
         if response.status_code != 200:
             raise ValueError("Publisher feed did not return HTTP 200")
@@ -324,7 +338,11 @@ def main(argv=None):
     if args.report.resolve().is_relative_to(ROOT):
         parser.error("Operational reports must stay outside the repository")
     archive.prepare_report(args.report)
-    report = run_batch(args.source, dry_run=args.dry_run)
+    try:
+        report = run_batch(args.source, dry_run=args.dry_run)
+    except SourceBlocked as exc:
+        print(f"source_blocked: {exc}", file=sys.stderr)
+        raise SystemExit(EXIT_SOURCE_BLOCKED) from exc
     archive.transaction.atomic_bytes(
         args.report, (json.dumps(report, indent=2) + "\n").encode()
     )

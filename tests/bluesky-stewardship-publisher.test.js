@@ -18,6 +18,7 @@ import {
   stageCensusCommit,
   stageReleaseCommit,
   validateRecoveryRelease,
+  withCaptureErrorClass,
 } from '../.github/scripts/bluesky-stewardship-publisher.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -136,6 +137,16 @@ describe('Bluesky stewardship preparation used by the CLI', () => {
     assert.equal(ops.outputs.get('needs_deploy'), 'true');
     assert.equal(result.report.counts.captured, 0);
     assert.equal(result.report.pressthink.captured, 227);
+  });
+
+  it('records a publisher refusal as source_blocked, not a generic failure', () => {
+    const refused = Object.assign(new Error('Command failed'), { status: 77 });
+    const ops = preparation({ capture: () => { throw withCaptureErrorClass(refused); } });
+    assert.throws(() => runPreparation(ops), /Command failed/);
+    assert.equal(ops.state.phase, 'failed');
+    assert.equal(ops.state.errorClass, 'source_blocked');
+    const other = withCaptureErrorClass(Object.assign(new Error('boom'), { status: 1 }));
+    assert.equal(other.errorClass, undefined);
   });
 
   it('refuses an inconsistent article change report before publication', () => {

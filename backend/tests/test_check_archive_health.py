@@ -565,3 +565,94 @@ def test_mixed_alert_preserves_each_workflow_and_runbook():
         "docs/operations/bluesky-stewardship.md",
     ):
         assert expected in message
+
+
+def _article_failure_payload(*failures):
+    payload = _health_payload(healthy=False)
+    payload["sourceIngestion"] = [
+        {
+            "sourceId": source_id,
+            "healthy": False,
+            "status": "failed",
+            "errorClass": error_class,
+            "checkedAt": "2026-12-17T21:00:00Z",
+            "canonicalCommit": "a" * 40,
+            "releaseVersion": "3.8.57",
+        }
+        for source_id, error_class in failures
+    ]
+    return payload
+
+
+def test_known_source_block_pages_once_and_a_new_failure_class_pages_again(tmp_path):
+    state_path = tmp_path / "state.json"
+    messages = []
+    blocked = [
+        ("cjr-jay-rosen-search", "source_blocked"),
+        ("cjr-jay-rosen-author", "source_blocked"),
+    ]
+
+    def check(*failures):
+        return _run(
+            state_path,
+            _Response(payload=_article_failure_payload(*failures)),
+            notify=True,
+            sender=messages.append,
+        )[0]
+
+    reports = [check(*blocked) for _ in range(4)]
+    assert [r["notification"]["status"] for r in reports] == [
+        "below_threshold",
+        "sent",
+        "deduplicated",
+        "deduplicated",
+    ]
+    assert len(messages) == 1
+    assert "cjr-jay-rosen-author:source_blocked" in messages[0]
+    assert "publisher refused access" in messages[0]
+
+    # A different source failing while the block persists is not hidden.
+    first_new = check(*blocked, ("common-dreams-jay-rosen-author", "prepare_failed"))
+    confirmed_new = check(
+        *blocked, ("common-dreams-jay-rosen-author", "prepare_failed")
+    )
+    assert first_new["notification"]["status"] == "deduplicated"
+    assert confirmed_new["notification"] == {"event": "outage", "status": "sent"}
+    assert confirmed_new["new_failures"] == [
+        "common-dreams-jay-rosen-author:prepare_failed"
+    ]
+    assert len(messages) == 2
+
+    # A new error class on an already-alerted source is also a new failure.
+    check(("cjr-jay-rosen-author", "deploy_failed"))
+    changed = check(("cjr-jay-rosen-author", "deploy_failed"))
+    assert changed["new_failures"] == ["cjr-jay-rosen-author:deploy_failed"]
+    assert len(messages) == 3
+
+    recovered = _run(
+        state_path,
+        _Response(payload=_health_payload()),
+        notify=True,
+        sender=messages.append,
+    )[0]
+    assert recovered["notification"] == {"event": "recovery", "status": "sent"}
+    assert json.loads(state_path.read_text())["alerted_failures"] == []
+
+
+def test_state_from_before_failure_tracking_loads_and_bad_keys_fail_closed(tmp_path):
+    state_path = tmp_path / "state.json"
+    state_path.write_text(
+        '{"schema_version": 1, "consecutive_failures": 5, "alert_active": true}'
+    )
+    report, _exit = _run(
+        state_path,
+        _Response(payload=_article_failure_payload(("cjr-jay-rosen-author", "x"))),
+    )
+    assert report["notification"]["status"] == "deduplicated"
+    state_path.write_text(
+        '{"schema_version": 1, "consecutive_failures": 0, "alert_active": false,'
+        ' "seen_failures": ["bad key"]}'
+    )
+    report, exit_code = _run(state_path, _Response(payload=_health_payload()))
+    assert exit_code == watcher.EXIT_WATCHER_ERROR
+    assert report["error"] == "invalid_state"

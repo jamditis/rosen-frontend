@@ -135,6 +135,34 @@ request deadlines. Response body reads remain limited to 10 seconds. Transient
 failures back off the whole origin, so a failed CJR search can defer the CJR
 author check until the origin is due again.
 
+### When a publisher blocks the feed
+
+A publisher can refuse this client for the whole site. Since December 17, 2026,
+CJR answers every request, robots.txt included, with HTTP 403 and
+`cf-mitigated: challenge`: a Cloudflare bot challenge. The same 403 came from a
+GitHub-hosted runner, landofjawn's home network and shitbox, and
+`firecrawl-local` was refused too (exit 3). Without a readable robots.txt the
+adapter has no permission to read the feed, so it stops there.
+
+The adapter treats HTTP 401, 403 and 451 from robots.txt or the feed as a refusal.
+It exits with status 77, and the receipt carries the error class
+`source_blocked` instead of `prepare_failed`. Health shows the source as
+degraded; nothing is hidden or marked as captured. The daily job still makes
+its one robots.txt request, so the first successful run after the publisher
+lifts the block restores health without a code change. HTTP 429 and server
+errors stay ordinary failures.
+
+Never work around a refusal: no browser identity, challenge solving, proxy or
+cached copy. To get CJR coverage while the block lasts, use a source CJR sends
+on its own terms, such as a CJR newsletter delivered to the agent inbox, and
+record any article found there through the normal submission workflow.
+
+A `source_blocked` alert arrives once per source. The failure issue for the
+source gets a comment only when its error class changes, and the watcher pages
+again only for a new source or error class, so a new problem still surfaces
+during a long block. To confirm a block, read the error class in the run summary
+and check the response headers with one plain request from a fleet node.
+
 The version journal `preservation/publisher-feeds/versions.jsonl` contains only
 bibliographic metadata. Descriptions and article bodies are neither captured nor
 republished. Public records explicitly label metadata-only coverage, leave body
@@ -182,7 +210,11 @@ operator intervention. The existing robots and access boundaries apply.
 
 The hourly notification-only watcher reads source-specific article health and
 names the affected source and receipt error. It does not repair, publish, dispatch
-or back up automatically. The separate PressThink root monitor remains every two
+or back up automatically. It tracks each failure as a source and error class
+pair. The first outage pages after two failed checks. While that alert is open,
+a pair seen for the first time pages once it appears on two checks in a row;
+pairs that were already reported do not page again. A pair that clears and later
+returns pages again, and full recovery sends one recovery message. The separate PressThink root monitor remains every two
 hours and notification-only.
 
 The receipt token reaches only the authenticated Python candidate reader and the

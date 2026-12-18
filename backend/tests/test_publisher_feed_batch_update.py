@@ -58,6 +58,38 @@ def test_capture_requires_robots_and_never_reads_article_bodies():
         feed.capture_feed(CJR, lambda _: b"User-agent: *\nDisallow: /")
 
 
+@pytest.mark.parametrize("status", [401, 403, 451])
+def test_publisher_refusal_is_source_blocked_with_its_own_exit(
+    monkeypatch, tmp_path, status
+):
+    class Refused:
+        status_code = status
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def raise_for_status(self):
+            raise AssertionError("refusal must be classified before raise_for_status")
+
+    urls = []
+
+    def fake_get(url, **_kwargs):
+        urls.append(url)
+        return Refused()
+
+    monkeypatch.setattr(feed.archive.requests, "get", fake_get)
+    with pytest.raises(feed.SourceBlocked, match=str(status)):
+        feed.get_public("https://www.cjr.org/robots.txt")
+    monkeypatch.setattr(feed, "run_batch", lambda *_a, **_k: feed.capture_feed(CJR))
+    with pytest.raises(SystemExit) as exited:
+        feed.main(["--source", CJR, "--report", str(tmp_path / "report.json")])
+    assert exited.value.code == feed.EXIT_SOURCE_BLOCKED
+    assert urls[-1] == "https://www.cjr.org/robots.txt"
+
+
 @pytest.mark.parametrize(
     "body",
     [
