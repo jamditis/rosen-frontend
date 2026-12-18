@@ -27,6 +27,7 @@ import {
   EMBED_DIM,
   EMBED_INDEX_VERSION,
   MODEL_ID,
+  loadVendoredPipeline,
   buildEmbeddingIndex,
   meanPoolNormalize,
   quantizeInt8,
@@ -311,8 +312,7 @@ export async function buildIncrementalSocialEmbeddings(
 
 /** Create the batched build-time encoder. */
 export async function createBatchExtractor() {
-  const { pipeline } = await import('@huggingface/transformers');
-  const extractor = await pipeline('feature-extraction', MODEL_ID, { dtype: 'q8' });
+  const extractor = await loadVendoredPipeline();
   return async (texts) => {
     const output = await extractor(texts, { pooling: 'mean', normalize: true });
     if (output.dims?.[0] !== texts.length || output.dims?.[1] !== EMBED_DIM) {
@@ -378,7 +378,9 @@ async function main(argv = process.argv.slice(2)) {
       previousBuildMetadata,
       previousRecords,
     });
-    const embedMany = await createBatchExtractor();
+    // Load the model only if a record's text changed.
+    let extractor = null;
+    const embedMany = async (texts) => (extractor ??= await createBatchExtractor())(texts);
     result = await buildIncrementalSocialEmbeddings(records, embedMany, {
       previousIndex,
       previousBinary,

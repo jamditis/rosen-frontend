@@ -248,21 +248,18 @@ Verified against repo state on 2026-05-25. Component, test, and workflow lists a
 │   ├── screenshots/                 # PNGs referenced from other docs
 │   └── (top-level audits: DATA_QUALITY_AUDIT_*, ENTITY_EXTRACTION_PIPELINE, HANDOFF, JAY_ADDING_RECORDS, JAY_ROSEN_HANDOFF_GOAL_PROGRESS, LAUNCH_VALIDATION_REPORT, QUESTIONS_FOR_ROSEN_CALL, issue-210-duplicate-findings)
 │
-├── .github/workflows/               # CI/CD (18 workflows)
+├── .github/workflows/               # CI/CD (15 workflows)
 │   ├── frontend-validation.yml      # HTML/JS syntax, CDN link checks
 │   ├── backend-tests.yml            # pytest
 │   ├── backend-linting.yml          # ruff, black, mypy
 │   ├── codeql.yml                   # CodeQL security scan
 │   ├── layout-shift-budget.yml      # Layout-shift budget gate, one job per viewport
-│   ├── post-merge.yml               # Post-merge dashboard sync
 │   ├── submit-record.yml            # Pillar 3a — submit record
-│   ├── bluesky-stewardship.yml      # Daily Bluesky data stewardship publisher
-│   ├── pressthink-stewardship.yml   # Daily PressThink article stewardship publisher
-│   ├── publisher-feeds-stewardship.yml # Serial, independent reviewed publisher metadata intake
-│   ├── sweep-stuck-rows.yml         # Pillar 3a — sweep stuck submission rows
+│   ├── bluesky-stewardship.yml      # Daily Bluesky capture, pushed to main
+│   ├── pressthink-stewardship.yml   # Manual PressThink article capture, pushed to main
+│   ├── sweep-stuck-rows.yml         # Pillar 3a — manual sweep of stuck submission rows
 │   ├── submit-prototype.yml         # Pillar 3b — submit prototype record
-│   ├── deploy.yml                   # Pillar 3c — full-site deploy to pressthink.org
-│   ├── source-discovery-deploy.yml  # Source-discovery Worker deploy on merge, daily drift check
+│   ├── deploy.yml                   # Pillar 3c — full-site deploy to pressthink.org (Fridays, manual)
 │   ├── maintenance.yml              # Manual-dispatch batch maintenance jobs
 │   ├── verify-external-links.yml    # Weekly external link check
 │   ├── claude-code-review.yml       # Claude code review
@@ -358,8 +355,11 @@ npm run test:frontend      # Version consistency + frontend structure
 ## Deployment
 
 Read the [release procedure](DEPLOYMENT.md#release-procedure) before a release
-or deployment diagnosis. Merges to `main` deploy GitHub Pages automatically;
-the established PressThink workflow has its own trigger and live verification.
+or deployment diagnosis. Merges to `main` deploy GitHub Pages automatically.
+`deploy.yml` writes pressthink.org on its Friday 09:17 UTC schedule or by
+manual dispatch; stewardship captures pushed to `main` reach pressthink.org at
+the next `deploy.yml` run. The manual record intake workflows
+(`submit-record.yml`, `submit-prototype.yml`) transfer their own files.
 
 The site is hosted at `pressthink.org/j/rosen-archive/`. Deploy through the
 certificate-verified FTPS workflow, which is pinned to `j/rosen-archive/`.
