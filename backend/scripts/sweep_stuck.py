@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Pillar 3a stuck-row sweeper.
 
-Invoked by ``sweep-stuck-rows.yml`` on a 30-minute cron. Reads the queue
+Invoked by ``sweep-stuck-rows.yml`` on manual dispatch. Reads the queue
 sheet, classifies every row by status + age, and re-fires
 ``submit-record.yml`` for any row stuck past its threshold.
 
@@ -22,7 +22,7 @@ configured on this runner -- retrying it would never make it live (#414).
 A row whose ``submit-record.yml`` run is still queued or running is skipped,
 because the release FIFO can hold a run for hours. The row number comes from
 the run title (``run-name`` in that workflow). If the run listing fails, or an
-active run's title names no row, nothing is dispatched on that tick.
+active run's title names no row, nothing is dispatched on that run.
 
 The dedup check in ``submit-record.yml`` step 2 guarantees the sweep is
 idempotent: An existing canonical record is published again without scraping,
@@ -85,7 +85,7 @@ SENTINEL_URL_PREFIX = "https://example.com/sweep-noop-"
 # Sentinel retries allowed for one ``archived`` row. A failed sentinel run
 # writes ``[sweep attempt N]`` at the start of the row's error cell (column H);
 # the sweeper reads it back and stops once N reaches this limit. Clearing the
-# error cell re-arms the row. Five retries span about 2.5 hours of ticks.
+# error cell re-arms the row. Each sweep run makes at most one retry per row.
 MAX_ARCHIVED_RETRIES = 5
 _ATTEMPT_MARKER = re.compile(r"^\[sweep attempt (\d+)\]")
 
@@ -333,8 +333,8 @@ def sweep() -> Dict[str, int]:
     }
     # Look up active runs once, before the first dispatch, so the answer is
     # not muddied by runs this sweep starts. A failed lookup blocks every
-    # dispatch: a duplicate run costs a full-site push, a skipped tick costs
-    # 30 minutes.
+    # dispatch: a duplicate run costs a full-site push, a skipped sweep costs
+    # only another manual dispatch.
     active_rows: Set[int] = set()
     active_error = None
     unattributed = 0

@@ -244,7 +244,7 @@ Use a URL on the RFC 6761 `.invalid` TLD — DNS resolution always fails, so `is
 7. Confirm `ROSEN_TRANSFER_PROTOCOL=ftps`, the existing credential, port 21, and the data path. The FTPS client verifies the TLS certificate. SSH host keys are required only for a separately selected SFTP endpoint; they are not an FTPS prerequisite.
 8. Pick a real PressThink URL NOT in the archive (`pressthink.org/[year]/...` from a recent post).
 9. Same dispatch flow.
-10. **Expected**: full pipeline runs, a new `RECORD-NNNNN` commit appears on `main` from `rosen-archive-bot[bot]`, and the complete release deploys via FTPS with public byte verification. Verify the live artifacts against the committed release. The separately gated `post-merge.yml` notification is not deployment proof.
+10. **Expected**: full pipeline runs, a new `RECORD-NNNNN` commit appears on `main` from `rosen-archive-bot[bot]`, and the complete release deploys via FTPS with public byte verification. Verify the live artifacts against the committed release.
 
 After Smoke 3 passes, the system is live. The Apps Script piece (Pillar 3a piece 1, separate PR) is what then makes this fire from Jay's sheet edit instead of from a manual Actions UI dispatch.
 
@@ -254,9 +254,8 @@ After Smoke 3 passes, the system is live. The Apps Script piece (Pillar 3a piece
 
 ### What runs automatically
 
-- `sweep-stuck-rows.yml` runs every 30 minutes (cron `*/30 * * * *`). Until Block 0–2 are done it will fail visibly. Either complete setup or temporarily disable the workflow in Actions UI to suppress noise.
+- `sweep-stuck-rows.yml` runs only on `workflow_dispatch`. Until Block 0–2 are done a dispatched sweep fails visibly.
 - `submit-record.yml` only runs on `workflow_dispatch` — never auto-fires.
-- `post-merge.yml` runs on every push to `main` and notifies the dashboard. Independent of Pillar 3a; works fine without it.
 
 ### Cost
 

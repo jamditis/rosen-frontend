@@ -1141,8 +1141,8 @@ class TestSubmissionRegressions:
 
     def test_sentinel_writes_live_on_sftp_success(self, monkeypatch, csv_with_headers):
         """An archived row recovered via sweep retry must be writeback'd to
-        'live' so the cron sweeper's 'archived > 24h' query stops re-firing
-        it. Without this, every sweep tick re-dispatches the same row.
+        'live' so the sweeper's 'archived > 24h' query stops re-firing
+        it. Without this, every sweep run re-dispatches the same row.
         """
         _stub_schema(monkeypatch)
         monkeypatch.setattr(process_submission, "dispatch_url", MagicMock())
@@ -1196,7 +1196,7 @@ class TestSubmissionRegressions:
         self, monkeypatch, csv_with_headers
     ):
         """When the sentinel SFTP retry itself fails, the row must stay at
-        'archived' so the next sweep tick retries again — must NOT writeback
+        'archived' so the next sweep run retries again — must NOT writeback
         'live' (which would prematurely declare success).
         """
         _stub_schema(monkeypatch)
@@ -2281,8 +2281,8 @@ class TestReviewGate:
     ):
         """verified and needs_review are written as TRUE/FALSE only.
 
-        Readers disagree on other spellings: the quality evaluator and the
-        ingestion receipt accept only TRUE/FALSE. A non-clipping processor's
+        Readers disagree on other spellings: the quality evaluator accepts
+        only TRUE/FALSE. A non-clipping processor's
         explicit verdict stays authoritative but is written canonically.
         """
         _stub_schema(monkeypatch)

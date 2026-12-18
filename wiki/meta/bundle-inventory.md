@@ -31,7 +31,7 @@ The default navigation view should be a per-concept local graph, not a global fo
 | Markdown files | 44 |
 | Concepts | 34 |
 | Concept directories | 9 |
-| Internal links | 114 |
+| Internal links | 115 |
 | External links | 2 |
 | Orphaned concepts | 13 |
 

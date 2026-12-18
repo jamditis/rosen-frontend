@@ -14,12 +14,11 @@ Tests use Node's built-in test runner for frontend/data paths and pytest for bac
 
 ## Local commands
 
-- `npm test` — the complete active Node suite: every `tests/*.test.js` file plus the source-discovery Worker tests.
+- `npm test` — the complete active Node suite: every `tests/*.test.js` file.
 - `npm run test:data` — a focused local subset for data integrity, CSV quality, feed titles, CSV unescape, PressThink dedup, graph validation, stewardship census, preservation manifests, and relationship adjacency.
 - `npm run test:data:extraction-coverage` — focused extraction-gap coverage.
 - `npm run test:pipeline` — focused data pipeline, thread detection, process-record, and thread algorithm tests.
 - `npm run test:frontend` — a focused frontend subset for fast iteration.
-- `npm run test:workers` — the source-discovery Worker subset.
 - `npm run test:okf` — the OKF bundle, flight-recorder, and blindfold subset.
 - `npm run preview` — local static preview at `http://127.0.0.1:8000/` by default.
 - `npm run preview:audit` — starts preview, walks key routes at mobile and desktop sizes, runs axe, measures layout shift, and writes `preview-audit-results/`.
@@ -90,8 +89,8 @@ Ruff gates backend CI. Black and MyPy currently report without gating in `backen
 - `submit-record.yml` and `sweep-stuck-rows.yml` — Pillar 3a submission path and stuck-row recovery; see [submission-automation.md](submission-automation.md).
 - `submit-prototype.yml` — prototype submission workflow without production SFTP credentials.
 - `maintenance.yml` — out-of-band enrichment and sync jobs; see [maintenance-automation.md](maintenance-automation.md).
-- `deploy.yml` — manual full-site SFTP push; see [deploy-and-hosting.md](deploy-and-hosting.md).
-- `post-merge.yml` — dashboard notification hook, inert unless `DASHBOARD_WEBHOOK_URL` is set.
+- `bluesky-stewardship.yml` (daily) and `pressthink-stewardship.yml` (manual dispatch) — capture, test, commit and push to `main`; see [Bluesky stewardship](../../docs/operations/bluesky-stewardship.md).
+- `deploy.yml` — full-site FTPS push to pressthink.org, Fridays at 09:17 UTC or by manual dispatch; see [deploy-and-hosting.md](deploy-and-hosting.md).
 - `claude.yml` and `claude-code-review.yml` — trusted-author agent hooks and review automation.
 
 ## Current test coverage notes

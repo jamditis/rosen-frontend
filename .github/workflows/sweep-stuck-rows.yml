@@ -21,7 +21,7 @@ name: Pillar 3a — sweep stuck submission rows
 on:
   workflow_dispatch: {}
 
-# A long-running sweep getting overtaken by the next tick is fine — the
+# A long-running sweep getting overtaken by a newer dispatch is fine — the
 # newer pass sees the same sheet state plus any rows the older pass had
 # already moved. Cancelling the older one avoids piling up.
 concurrency:

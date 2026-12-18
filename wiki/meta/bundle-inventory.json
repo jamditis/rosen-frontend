@@ -34,7 +34,7 @@
       "fresh": 6,
       "watch": 28
     },
-    "totalInternalLinks": 114,
+    "totalInternalLinks": 115,
     "totalExternalLinks": 2,
     "orphanedConcepts": 13
   },
@@ -1710,6 +1710,12 @@
           "concept": true
         },
         {
+          "kind": "repo",
+          "href": "../../docs/operations/bluesky-stewardship.md",
+          "path": "docs/operations/bluesky-stewardship.md",
+          "concept": false
+        },
+        {
           "kind": "wiki",
           "href": "deploy-and-hosting.md",
           "path": "wiki/systems/deploy-and-hosting.md",
@@ -2038,7 +2044,6 @@
       "source": [
         ".github/workflows/maintenance.yml",
         ".github/workflows/deploy.yml",
-        ".github/workflows/post-merge.yml",
         "docs/setup/maintenance-runbook.md",
         "docs/setup/pillar-3a-runbook.md"
       ],
@@ -2049,7 +2054,7 @@
         "badge": "fresh",
         "label": "Fresh",
         "reason": "Verified 10 days before inventory",
-        "sourceCount": 5
+        "sourceCount": 4
       },
       "driftRisk": "high",
       "driftReasons": [
