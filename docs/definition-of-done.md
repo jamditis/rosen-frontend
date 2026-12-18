@@ -73,10 +73,7 @@ Design doc only: `docs/plans/2026-05-24-pillar3-authoring-workflow-design.md`. Z
 
 ### 7. CI workflows — Complete
 
-`.github/workflows/` has frontend-validation (HTML/JS syntax + CDN checks + TODO/FIXME scan), backend-tests (pytest), backend-linting (ruff + black + mypy), claude-code-review, claude.yml, post-merge.yml, submit-record.yml (Pillar 3a end-to-end), sweep-stuck-rows.yml (queue maintenance), CodeQL. Frontend Validation was re-enabled by the May 21 era (PR #147); issue #186 closed once it ran green.
-
-**One repo-hygiene call (low-priority):**
-- #154: `post-merge.yml` no longer ships a placeholder URL — the whole job is now gated on the `DASHBOARD_WEBHOOK_URL` repository variable, so it spends no Actions minutes until that variable is set. #154 stays open only to track wiring the real sync endpoint.
+`.github/workflows/` has frontend-validation (HTML/JS syntax + CDN checks + TODO/FIXME scan), backend-tests (pytest), backend-linting (ruff + black + mypy), claude-code-review, claude.yml, submit-record.yml (Pillar 3a end-to-end), sweep-stuck-rows.yml (manual queue maintenance), CodeQL. Frontend Validation was re-enabled by the May 21 era (PR #147); issue #186 closed once it ran green.
 
 ---
 

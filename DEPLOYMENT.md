@@ -156,15 +156,14 @@ Identify the destination before deciding whether a release is complete:
 | [GitHub Pages](https://jamditis.github.io/rosen-frontend/) | Automatic Pages deployment after a push or merge to `main` | Successful Pages deployment and the expected public `version.json` |
 | [PressThink archive](https://pressthink.org/j/rosen-archive/) | `deploy.yml`: Weekly Friday at 09:17 UTC, or manual dispatch against reviewed `main` | Successful FTPS transfer, successful live verification, and the expected public `version.json` |
 | PressThink record submission | `submit-record.yml` (also re-dispatched by `sweep-stuck-rows.yml`) | Successful workflow, published record live on `pressthink.org/j/rosen-archive/`, and sheet writeback complete |
-| PressThink Bluesky publication | Bluesky stewardship publisher workflow | Successful publication, accepted receipt, and healthy ingestion status |
-| PressThink article intake | `pressthink-stewardship.yml`, daily 19:47 UTC | Full publication, public byte verification and a healthy WordPress source receipt |
-| Reviewed publisher feeds | `publisher-feeds-stewardship.yml`, daily 20:47 UTC | All three serial jobs succeed, with each source receipt and discovery status verified |
-| Source-discovery Worker (`rosen-source-discovery.jamditis.workers.dev`) | `source-discovery-deploy.yml`: push to `main` that changes `workers/source-discovery/**`, or manual dispatch; a daily drift check compares live `manifestVersion` with `main` | Successful D1 migrations and `wrangler deploy`, and `/health` `manifestVersion` equal to the merged `SOURCE_MANIFEST_VERSION` |
+| Bluesky capture | `bluesky-stewardship.yml`, daily 18:47 UTC | Successful run with its capture commit on `main`; the records reach pressthink.org at the next `deploy.yml` run |
+| PressThink article capture | `pressthink-stewardship.yml`, manual dispatch with `dry_run=false` after a new PressThink essay | Successful run with its capture commit on `main`; the records reach pressthink.org at the next `deploy.yml` run |
 
-The current `deploy.yml` does not have a push trigger. The
-`post-merge.yml` dashboard notification runs only when
-`DASHBOARD_WEBHOOK_URL` is configured; it is not the full-site FTPS deploy.
-Check the live workflow definitions and repository settings when diagnosing
+The current `deploy.yml` does not have a push trigger. It is the only workflow
+that writes stewardship captures to pressthink.org; the stewardship workflows
+only capture, test, commit and push to `main`. The manual record intake
+workflows (`submit-record.yml`, `submit-prototype.yml`) transfer their own
+files. Check the live workflow definitions and repository settings when diagnosing
 automation. A successful automatic Pages release establishes that destination's
 status; check PressThink separately.
 
@@ -187,8 +186,6 @@ For an authorized full-site PressThink release:
 3. Read back `https://pressthink.org/j/rosen-archive/version.json` and compare
    both release markers with the workflow's checked-out release. A dispatch
    acknowledgement or a merged PR alone does not establish completion.
-4. For a source-discovery incident, also check the stewardship receipt and
-   ingestion health. Close the incident only after that path has recovered.
 
 ### Transfer failures
 
@@ -204,8 +201,7 @@ whether the cause is an account quota, filesystem capacity, or another hosting
 constraint. The deploy writes a temporary file before renaming it. Check the
 completed-file count and public version before claiming that files changed.
 Do not repeat the same failing transfer without changed evidence, delete
-hosting data, or change quotas as an incidental deployment step. Preserve
-failed publisher receipts; a healthy receipt requires a successful release.
+hosting data, or change quotas as an incidental deployment step.
 
 ## Stored gzip assets and remote cleanup
 
@@ -400,39 +396,20 @@ approved.
 Production uses the repository's encrypted Actions secrets. Never commit or
 paste credentials into workflow files, logs, issues, or pull requests.
 
-## Article-source activation and recovery
+## Stewardship captures
 
-After merge, require successful checks for the current main revision. Preserve
-D1 and repository/LFS/source journals first, then apply required migrations and
-deploy the reviewed native Worker with `wrangler deploy --no-bundle`. No local or
-fleet repository CI is part of this procedure.
+`bluesky-stewardship.yml` runs daily at 18:47 UTC and is the only scheduled
+ingestion. Dispatch `pressthink-stewardship.yml` against `main` with
+`dry_run=false` after a new PressThink essay is published. Both workflows wait
+for the release queue, capture, run the pre-push tests, commit and push to
+`main`. They do not transfer files to pressthink.org. A capture or test failure
+leaves `main` and both sites unchanged; fix the cause and dispatch again.
 
-Dispatch `pressthink-stewardship.yml` and `publisher-feeds-stewardship.yml` against
-main with `dry_run=false`. The shared queue refreshes main before each writer.
-Wait for full transfer, public-byte verification and receipt delivery. For the
-serial feed matrix, inspect all three jobs; success of one job proves only that
-source. A dry run is source evidence and does not prove publication.
+GitHub Pages updates on the push. The changes reach pressthink.org at the next
+`deploy.yml` run, either the Friday schedule or a manual dispatch. See
+[Bluesky stewardship](docs/operations/bluesky-stewardship.md) and
+[PressThink ingestion](docs/operations/pressthink-ingestion.md).
 
-Use the authenticated fixed-source `POST /discovery-run` operator for the initial
-discovery check. Use the existing receipt credential pointer through an in-memory
-client; never put a token in command arguments or logs. Inspect each returned
-source status. `candidates_found`, `no_candidates`, `not_modified` and a valid
-weekly `skipped_interval` are successful outcomes. A refused or invalid source
-stays degraded; do not bypass robots or access controls.
-
-Read `https://rosen-source-discovery.jamditis.workers.dev/health`. Require healthy
-legacy Bluesky ingestion plus four healthy article-source receipts: WordPress,
-CJR search, CJR author and Common Dreams author. Each source also needs current
-successful discovery. Compare receipt commits/versions with verified publication,
-not merely a green schedule or a recent fetch. Run the installed hourly health
-check after real recovery, then refresh the Legion repository/journal and public
-archive preservation copies.
-
-On failure, keep the prior backup and source histories. Inspect the failed job
-and its source-scoped receipt. A capture or pre-push gate failure leaves remote
-canonical data and the website unchanged. A transfer or receipt failure can follow
-a successful canonical push: Dispatch the same source again. A no-change run
-verifies live bytes and uses the existing full-release recovery path when needed;
-only verified publication can settle candidates. Never manufacture a receipt or
-clear a hold to make health green. See [article intake](docs/operations/pressthink-ingestion.md)
-for transaction recovery and finite feed coverage limits.
+The [archive health watcher](docs/setup/archive-health-watcher.md) pages Joe
+when the PressThink archive does not answer 200 or Bluesky capture has had no
+successful run on `main` for seven days.

@@ -4,7 +4,7 @@
  *
  * Writers used TRUE, true, Yes, false and Python booleans, and readers each
  * accepted a different subset: the exporter takes TRUE/true/Yes, the quality
- * evaluator and the ingestion receipt take only TRUE/FALSE. This validator
+ * evaluator takes only TRUE/FALSE. This validator
  * holds the canonical CSVs and the Python CSV writers to TRUE, FALSE, or an
  * empty cell (not yet decided).
  */

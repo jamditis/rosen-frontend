@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tests for scripts/sweep_stuck.py — the Pillar 3a stuck-row sweeper.
 
-The sweeper runs on a 30-minute cron. It reads the queue sheet and, for any
+The sweeper runs on manual dispatch. It reads the queue sheet and, for any
 row that's been stuck longer than its threshold, fires a fresh workflow
 dispatch via the GitHub API to recover it.
 

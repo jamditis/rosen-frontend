@@ -67,13 +67,29 @@ journal. Retain the original journal and targets as recovery evidence. A hash
 mismatch alone never proves that no replacement occurred. Never replace an
 unexpected edit or discard a pending transaction automatically.
 
-The PressThink publisher has its own daily job, retry outcome and source receipt.
-It shares the tested release builder, FIFO queue, version/cache update, Git push,
-certificate-verified FTPS transfer and public byte verification with Bluesky.
-New or updated article records rebuild article semantic vectors too. A no-change
-run still verifies the public release. Failure to capture or publish PressThink
-prevents a successful PressThink receipt. The Bluesky job can still run on its
-own schedule.
+## Running PressThink intake
+
+PressThink publishes a few essays a year, so `pressthink-stewardship.yml` has
+no schedule. Dispatch it against `main` after Jay publishes a new PressThink
+essay:
+
+```sh
+gh workflow run pressthink-stewardship.yml --repo jamditis/rosen-frontend --ref main -f dry_run=false
+gh run list --repo jamditis/rosen-frontend --workflow pressthink-stewardship.yml --limit 5
+```
+
+The dispatch defaults to a dry run, which captures and tests without changing
+main. With `dry_run=false`, the workflow shares the tested release builder,
+FIFO queue, version and cache update, and Git push with Bluesky. New or updated
+article records rebuild article semantic vectors too. A no-change run pushes
+nothing. A capture or test failure leaves main unchanged; fix the recorded cause
+and dispatch again.
+
+The workflow does not transfer files to pressthink.org. GitHub Pages updates on
+the push to `main`. The new records reach pressthink.org at the next `deploy.yml`
+run, on its Friday 09:17 UTC schedule or by manual dispatch; see the
+[release procedure](../../DEPLOYMENT.md#release-procedure). To publish sooner,
+dispatch `deploy.yml` after the stewardship run succeeds.
 
 Newly admitted articles receive a Work entity and an `Authored By` link to Jay's
 existing Person entity, supported by the public author metadata. This is the
@@ -89,105 +105,11 @@ website asset. The website content backup and the repository serve different
 purposes: The monthly website mirror does not include this repository-only
 journal. Its presence in Git does not prove a fresh Legion copy.
 
-The public Worker stores PressThink outcomes in a separate source-scoped table.
-A successful receipt settles only source associations present in the generated,
-verified public export. Review holds and retired rows remain unsettled. A no-change
-capture retains associations so receipt recovery does not require another edit.
-
-Apply migration 0006 before deploying the Worker. Legacy Bluesky receipts and its
-table remain unchanged. PressThink health uses the daily receipt time with a
-36-hour allowance, separately from the weekly discovery backstop and the date of
-the most recent blog edit. A missing, failed or stale PressThink receipt degrades
-aggregate health. Run the first real publisher immediately after Worker activation.
-Never manufacture a receipt to clear health.
-
-An enabled workflow and a successful manual dispatch do not prove that its
-schedule is running. Read recent Actions runs with `event=schedule`, then verify
-the run, receipt and public bytes for the source. If scheduled runs stop while
-manual runs succeed, check the default branch, workflow state and cron syntax.
-A reviewed cron change re-registers the schedule. Keep its next automatic run
-as a separate acceptance check. See the
-[GitHub scheduler troubleshooting guide](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflow-stopped-running).
-
 All repository tests, builds, lint, and validation run on GitHub-hosted CI.
 
-## Reviewed publisher feeds
+## Alerts
 
-The separate `publisher-feeds-stewardship.yml` job checks the verified CJR search,
-CJR Jay Rosen author and Common Dreams Jay Rosen author RSS feeds daily at
-20:47 UTC. Its serial matrix has `max-parallel: 1` and `fail-fast: false`: One
-failed feed does not suppress the next attempt, and sibling jobs cannot race
-inside the same release-queue run. Each feed has its own receipt and health.
-
-The adapter checks robots, refuses redirects and bounds reads to 256 KiB and
-100 items. These are finite current feed views, with no proven pagination or
-exhaustive historical coverage. Only an exact Jay Rosen creator in author feeds,
-or a clear Jay Rosen title in the CJR search feed, can create metadata records.
-Other search hits remain review evidence. The publisher item link is identity;
-GUID is provenance. Source dates retain their written calendar day and offset.
-Fetch success time is separate from article publication time.
-
-CJR search discovery allows 30 seconds for response headers. A direct fetch on
-November 17, 2026 took 11.86 seconds, exceeding the default 10-second deadline;
-30 seconds gives that source headroom while retaining a finite limit. Robots
-requests, the CJR author feed and other discovery sources retain their 10-second
-request deadlines. Response body reads remain limited to 10 seconds. Transient
-failures back off the whole origin, so a failed CJR search can defer the CJR
-author check until the origin is due again.
-
-The version journal `preservation/publisher-feeds/versions.jsonl` contains only
-bibliographic metadata. Descriptions and article bodies are neither captured nor
-republished. Public records explicitly label metadata-only coverage, leave body
-and word count absent, and retain review flags. They do not claim full-text
-preservation or completed entity extraction. Existing author credits and curator
-edits survive. In particular, about-Jay articles retain their real authors.
-
-Both article adapters use the same native CSV, durable transaction and shared ID
-reservation helpers. Cross-feed URL matches retain one canonical record; title
-and year matches with a different URL remain syndication-review holds. Removed
-IDs and prior feed associations are retained. Other writers stop while either
-journal has an incomplete transaction. Disappearing feed items are reported,
-never deleted from the archive or its history.
-
-The Worker exposes `POST /discovery-run` only with the existing ingestion receipt
-bearer authorization and live mode. It accepts no source URL or configuration.
-This bounded operator permits supervised activation checks without waiting for
-the next daily discovery tick. Its public health endpoint still triggers no
-fetch. Use only the documented credential pointer, never a token in arguments.
-
-Older captured feed metadata is reconsidered from verified journal heads even
-when it is absent from the current finite RSS view. The report separates current
-feed items, historical reconsideration and missing current identities. Replayed
-versions retain `source_observed_at` and use `historical_reconciliation`; they do
-not claim a new source observation. At most 2,000 current plus historical items
-per feed are reconsidered. Retirements and unresolved syndication holds stay in
-place. This recovers earlier captured associations, not unknown historical works.
-
-For these metadata feeds, receipt and health `captured` counts all current and
-historical items reconsidered. `held` includes unresolved historical items.
-These counts are not the number of new RSS observations. The run report's
-`current_feed_items` and `historical_reconsidered` give the split. Receipt
-`sourceLatestAt` uses only the current RSS observations, or null for an empty
-feed. Historical associations can settle a pending candidate without claiming
-that the source was observed again.
-
-The Bluesky publisher also reads the authenticated pending Jay URI ledger before
-publication. It fetches at most 200 missing older posts with the fixed public
-`getPosts` endpoint, independent of the normal moving cutoff. Those posts use the
-same deterministic admission/context rules and source-provenance checks as recent
-posts. Already canonical identities are not duplicated. Missing/deleted sources
-remain explicitly unavailable and pending; they are never fabricated or treated
-as an accepted record. A larger backlog fails before writes and requires reviewed
-operator intervention. The existing robots and access boundaries apply.
-
-The hourly notification-only watcher reads source-specific article health and
-names the affected source and receipt error. It does not repair, publish, dispatch
-or back up automatically. The separate PressThink root monitor remains every two
-hours and notification-only.
-
-The receipt token reaches only the authenticated Python candidate reader and the
-receipt sender. Other preparation children, including tests, vector builds,
-census generation and Git, receive a sanitized environment. Source URI aliases
-can settle the same canonical record without changing its identity. Replayed
-metadata groups normalized URL spellings, preserves the original managed identity,
-and reports superseded historical aliases without deleting their evidence.
+The [archive health watcher](../setup/archive-health-watcher.md) pages Joe only
+when https://pressthink.org/j/rosen-archive/ does not answer 200, or when
+`bluesky-stewardship.yml` has had no successful run on main for seven days.
+PressThink intake has no separate alert. Check the run list after each dispatch.

@@ -2,7 +2,7 @@
 type: system
 title: Maintenance automation
 description: The manual-dispatch jobs for enriching, syncing, deploying, and monitoring the archive outside the normal PR path.
-source: [.github/workflows/maintenance.yml, .github/workflows/deploy.yml, .github/workflows/post-merge.yml, docs/setup/maintenance-runbook.md, docs/setup/pillar-3a-runbook.md]
+source: [.github/workflows/maintenance.yml, .github/workflows/deploy.yml, docs/setup/maintenance-runbook.md, docs/setup/pillar-3a-runbook.md]
 verified: 2026-08-10
 tags: [automation, maintenance, github-actions, deploy]
 timestamp: 2026-06-23
@@ -39,13 +39,9 @@ Runbook: [docs/setup/maintenance-runbook.md](../../docs/setup/maintenance-runboo
 
 ## Full-site deploy
 
-`.github/workflows/deploy.yml` is a manual full-site SFTP push. It calls `backend/scripts/deploy_full_site.py` and uses a site-root secret that is distinct from the per-record data-subdir secret used by Pillar 3a. The workflow has a `dry_run` boolean input.
+`.github/workflows/deploy.yml` is the full-site FTPS push to pressthink.org. It runs Fridays at 09:17 UTC and by manual dispatch, and it is how stewardship captures pushed to `main` reach pressthink.org. It calls `backend/scripts/deploy_full_site.py` and uses a site-root secret that is distinct from the per-record data-subdir secret used by Pillar 3a. The workflow has a `dry_run` boolean input.
 
 This does not replace the need to keep the deploy manifest correct. See [deploy-and-hosting.md](deploy-and-hosting.md) and [DEPLOYMENT.md](../../DEPLOYMENT.md).
-
-## Post-merge dashboard sync
-
-`.github/workflows/post-merge.yml` is inert unless the `DASHBOARD_WEBHOOK_URL` repository variable is set. The job-level gate means an unconfigured repo starts no runner and spends no Actions minutes.
 
 ## Safety notes
 

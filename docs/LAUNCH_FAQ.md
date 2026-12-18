@@ -60,7 +60,9 @@ survival.
 
 ## How records get added
 
-Records are curated, not scraped on a timer. A record is a row in a source CSV
+Article records are curated, not scraped on a timer. Jay's Bluesky posts are
+captured daily by `bluesky-stewardship.yml`, and an operator runs
+`pressthink-stewardship.yml` after a new PressThink essay. A record is a row in a source CSV
 (`data/archive_records-public.csv` and the social-post CSVs); `node
 data/export-archive-data.js` regenerates the split JSON files the site reads, and
 those are deployed to the PressThink host over FTP. `ADDING-RECORDS.md` is

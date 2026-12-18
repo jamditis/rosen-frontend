@@ -287,7 +287,7 @@ def _csv_flag(value) -> str:
     """Write verified/needs_review as TRUE or FALSE, the one canonical spelling.
 
     Readers disagree on anything else: the exporter accepts TRUE/true/Yes, but
-    the quality evaluator and the ingestion receipt accept only TRUE/FALSE.
+    the quality evaluator accepts only TRUE/FALSE.
     """
     if isinstance(value, bool):
         return "TRUE" if value else "FALSE"

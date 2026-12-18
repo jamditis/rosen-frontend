@@ -37,7 +37,7 @@ file-explorer plugin (manual upload), not a server account. So:
 
 ### `archived` is not a resting state — the sweeper auto-promotes it to `live`
 
-`archived` is **not** terminal. `sweep-stuck-rows.yml` runs every 30 minutes and
+`archived` is **not** terminal. When `sweep-stuck-rows.yml` is dispatched,
 `backend/scripts/sweep_stuck.py` re-dispatches any `archived` row older than 24 h
 with a sentinel URL (`https://example.com/sweep-noop-<ts>-attempt-<n>`) to force
 an SFTP retry (`_THRESHOLDS['archived'] = 24 * 60 * 60`); anything outside that
@@ -57,17 +57,17 @@ At most one extra Action run, then the row reads `live`.
 Note the asymmetry: a normal no-SFTP submission ends at `archived` (honest —
 committed, not uploaded; `process_submission.py` ~line 954), but the sweeper's
 sentinel retry of that same row marks it `live` (dishonest — still not uploaded).
-Setting `ROSEN_QUEUE_SHEET_ID` + `ROSEN_QUEUE_SHEET_TAB` makes the sweep cron
+Setting `ROSEN_QUEUE_SHEET_ID` + `ROSEN_QUEUE_SHEET_TAB` makes a dispatched sweep
 functional, so pick a mitigation for the no-SFTP setup:
 
-- **Recommended while there is no SFTP: leave the sweep cron disabled.** That keeps
+- **Recommended while there is no SFTP: do not dispatch the sweep.** That keeps
   `archived` meaning "committed, not yet uploaded." Its only other job is re-firing
-  genuinely stuck `submitted` (>30 min) / `processing` (>1 h) rows, so disabling it
+  genuinely stuck `submitted` (>30 min) / `processing` (>1 h) rows, so skipping it
   is safe while submissions are low-volume and watched.
-- **Or, if the cron stays on, upload and set column F to `live` yourself within
-  24 h** of each commit. Setting `live` only after a real upload keeps the status
-  honest and pre-empts the sweeper; miss the window and the sweeper writes a false
-  `live` for you.
+- **Or, before dispatching a sweep, upload and set column F to `live` yourself**
+  for each committed row. Setting `live` only after a real upload keeps the status
+  honest and pre-empts the sweeper; otherwise a sweep run more than 24 h after
+  the commit writes a false `live` for you.
 
 A cleaner long-term fix (a code change, out of scope here) is to drop `archived`
 from `sweep_stuck.py`'s thresholds, or make the sentinel path treat a `skipped`
@@ -145,7 +145,7 @@ Extensions → Apps Script. Install the Pillar 3a Apps Script from `automation/a
       record to `main` (only the `sweep-noop-` sentinel prefix is special-cased,
       not bare `example.com`).
 - [ ] Upload the regenerated `data/*.json` via the WP file-explorer plugin to go live.
-- [ ] Set the row's column F to `live` after uploading so the 30-min sweeper does
+- [ ] Set the row's column F to `live` after uploading so a dispatched sweep does
       not auto-promote it to a false `live` first (see "`archived` is not a
       resting state").
-- [ ] Decide whether to keep the `sweep-stuck-rows.yml` cron enabled before SFTP exists.
+- [ ] Decide when to dispatch `sweep-stuck-rows.yml` before SFTP exists.
