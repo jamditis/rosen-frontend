@@ -10,7 +10,7 @@
  * that never uses semantic search costs nothing.
  */
 const DEFAULT_WORKER_URL = new URL(
-  './semantic-search-worker.js?v=3.9.13',
+  './semantic-search-worker.js?v=3.9.14',
   import.meta.url,
 );
 

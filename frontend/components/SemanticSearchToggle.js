@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { html } from '../html.js?v=3.9.13';
+import { html } from '../html.js?v=3.9.14';
 import { Sparkles } from 'lucide-react';
-import SemanticSearchHelpDialog from './SemanticSearchHelpDialog.js?v=3.9.13';
+import SemanticSearchHelpDialog from './SemanticSearchHelpDialog.js?v=3.9.14';
 
 /**
  * Short line for the archive's live region, announced when the semantic state

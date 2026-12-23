@@ -64380,3 +64380,26 @@ I also said that I supported them in their experiment. Is that blaming Huff Post
 I also said that I supported them in their experiment. Is that blaming Huff Post for the 2016 election?","I specifically said if Huffington Post couldn't imagine a Trump victory, neither could anyone else. And that, you suggest, is me blaming Huff Post for the 2016 election? 
 
 I also said that I supported them in their experiment. Is that blaming Huff Post for the 2016 election?",TRUE,Bluesky autonomous batch 2026-12-17 22:34:15; decision: admit. Public source evidence from the public API endpoint https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed: uri=at://did:plc:3t37x6vfigdzzp2gjcfnzlz4/app.bsky.feed.post/3n4vji6fses2p; cid=bafyreiaijt3irtn5ydijfzakzpgiortlpsde5b5q6oflijmcvj5xu4gxja; record_sha256=d584ea0daa21e98ac80221eb8816b1caaa5358a93b0beaeb9003bbcb31d46c1b. Context references: at://did:plc:s4rg6ipyjdmaln22syp2z6p4/app.bsky.feed.post/3n4ve272wd22v; at://did:plc:3t37x6vfigdzzp2gjcfnzlz4/app.bsky.feed.post/3n4silsit622e. Deterministic source text and the archive taxonomy support standalone admission.
+BSKY-03724,I think it has a good chance...,https://bsky.app/profile/jayrosen.bsky.social/post/3n5ca4lv7uc2p,Jay Rosen,2026-12-22 23:41:57,Bluesky,Bluesky,Bluesky,Social Media Post,Tweet/Thread,18,,I think it has a good chance. Might be submmited with others from ProPublica on the same topic.,,,,,Platform Transition & Future Models (2021-Present),Commentary/Critique,,24,0,1,,at://did:plc:6arqeda2f5piwu7zien3b2hq/app.bsky.feed.post/3n5c5zxiau22r,Jay Rosen,,,Public Post,2026-12-23 23:34:17,,,,I think it has a good chance. Might be submmited with others from ProPublica on the same topic.,I think it has a good chance. Might be submmited with others from ProPublica on the same topic.,FALSE,"Bluesky autonomous batch 2026-12-23 23:34:17; decision: context_only; reason=taxonomy_unresolved. Public source evidence from the public API endpoint https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed: uri=at://did:plc:3t37x6vfigdzzp2gjcfnzlz4/app.bsky.feed.post/3n5ca4lv7uc2p; cid=bafyreihwzrozbe277jvo4tqfdpqne3giwlyf2u7qck6etyogjisqk453gm; record_sha256=b9b70229f03c3242f3f3ab29c8dcc6869a75e07e54b842274ed792c57bfb5c17. Context references: at://did:plc:6arqeda2f5piwu7zien3b2hq/app.bsky.feed.post/3n5c5zxiau22r. Standalone archive admission not verified; source identity and text were confirmed, but this item remains context only."
+BSKY-03725,"Sometimes the truth takes time, but it always finds a way...",https://bsky.app/profile/jayrosen.bsky.social/post/3n5eej7drjk2d,Jay Rosen,2026-12-23 20:05:55,Bluesky,Bluesky,Bluesky,Social Media Post,Tweet/Thread,49,,"""Sometimes the truth takes time, but it always finds a way.""
+
+This year CNN, Reporters Without Borders, and PolitiFact are all celebrating how ""truth finds a way.""
+
+Brian Stelter calls it the top media story of 2026:
+www.cnn.com/newsletters/...
+
+I'm with him on that. Not sure I would say ""always.""",,,,,Platform Transition & Future Models (2021-Present),Commentary/Critique,,62,12,6,,,Jay Rosen,,,Public Post,2026-12-23 23:34:17,,,,"""Sometimes the truth takes time, but it always finds a way.""
+
+This year CNN, Reporters Without Borders, and PolitiFact are all celebrating how ""truth finds a way.""
+
+Brian Stelter calls it the top media story of 2026:
+www.cnn.com/newsletters/...
+
+I'm with him on that. Not sure I would say ""always.""","""Sometimes the truth takes time, but it always finds a way.""
+
+This year CNN, Reporters Without Borders, and PolitiFact are all celebrating how ""truth finds a way.""
+
+Brian Stelter calls it the top media story of 2026:
+www.cnn.com/newsletters/...
+
+I'm with him on that. Not sure I would say ""always.""",FALSE,"Bluesky autonomous batch 2026-12-23 23:34:17; decision: context_only; reason=taxonomy_unresolved. Public source evidence from the public API endpoint https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed: uri=at://did:plc:3t37x6vfigdzzp2gjcfnzlz4/app.bsky.feed.post/3n5eej7drjk2d; cid=bafyreify37udsudtd6n77qud5i3stvi4xqdztkbi3sf6bgj6exh7ssxkxm; record_sha256=ed3e0ce88b2ed0120a27a1b02eb15894714bd1270cb9bfa95e3874f7c35ab6f8. Standalone archive admission not verified; source identity and text were confirmed, but this item remains context only."

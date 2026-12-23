@@ -1,14 +1,14 @@
 
 import { useState, useEffect, useRef } from 'react';
-import { html } from '../html.js?v=3.9.13';
+import { html } from '../html.js?v=3.9.14';
 import { X, Search, XCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   findSearchSuggestions,
   normalizeForSearch,
-} from '../utils/searchNormalize.js?v=3.9.13';
-import { CONTENT_TYPE_OPTIONS } from '../constants.js?v=3.9.13';
-import { createRapidRepeatCounter } from '../utils/easterEggs.js?v=3.9.13';
-import SemanticSearchToggle from './SemanticSearchToggle.js?v=3.9.13';
+} from '../utils/searchNormalize.js?v=3.9.14';
+import { CONTENT_TYPE_OPTIONS } from '../constants.js?v=3.9.14';
+import { createRapidRepeatCounter } from '../utils/easterEggs.js?v=3.9.14';
+import SemanticSearchToggle from './SemanticSearchToggle.js?v=3.9.14';
 
 const Sidebar = ({
   facets,
