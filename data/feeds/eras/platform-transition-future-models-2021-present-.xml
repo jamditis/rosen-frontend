@@ -5,9 +5,17 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records from the Platform Transition &amp; Future Models (2021-Present) era</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:34:57 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:19:16 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/eras/platform-transition-future-models-2021-present-.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
+  <item>
+    <title>From what I have seen, this is a true statement: &quot;If anyone can find out whether...</title>
+    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n5gh5l6sfs2w</link>
+    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3n5gh5l6sfs2w</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Rosen writes on Bluesky: &quot;From what I have seen, this is a true statement: &quot;If anyone can find out whether the local TV news format can thrive independently on a platform like Substack, YouTube, or something else in a large American city, it’s Denver news anchor Kyle Clark of KUSA 9NEWS&quot;</description>
+    <category>Technology &amp; Digital Media</category>
+  </item>
   <item>
     <title>I specifically said if Huffington Post couldn&apos;t imagine a Trump victory, neither...</title>
     <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n4vji6fses2p</link>
@@ -466,14 +474,6 @@
     <description>Rosen recommends KCRW&apos;s The Journalist and the Firefighter and its follow-up, praising the staff of Question Everything and Barton Gellman.</description>
     <category>Press &amp; Media Criticism</category>
     <category>Journalism Theory &amp; Practice</category>
-  </item>
-  <item>
-    <title>60 Minutes and the Washington Post</title>
-    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3mv3ww4lalk24</link>
-    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3mv3ww4lalk24</guid>
-    <pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate>
-    <description>Rosen shares the Guardian&apos;s report on a former 60 Minutes editor&apos;s account of the program&apos;s destruction. He compares it with the Washington Post while distinguishing their prior business conditions.</description>
-    <category>Press &amp; Media Criticism</category>
   </item>
   </channel>
 </rss>

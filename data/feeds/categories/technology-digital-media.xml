@@ -5,9 +5,17 @@
     <link>https://pressthink.org/j/rosen-archive</link>
     <description>Archive records in the &quot;Technology &amp; Digital Media&quot; category</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:34:57 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:19:16 GMT</lastBuildDate>
     <atom:link href="https://pressthink.org/j/rosen-archive/data/feeds/categories/technology-digital-media.xml" rel="self" type="application/rss+xml"/>
     <generator>Jay Rosen's Internet Archive RSS Generator</generator>
+  <item>
+    <title>From what I have seen, this is a true statement: &quot;If anyone can find out whether...</title>
+    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n5gh5l6sfs2w</link>
+    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3n5gh5l6sfs2w</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Rosen writes on Bluesky: &quot;From what I have seen, this is a true statement: &quot;If anyone can find out whether the local TV news format can thrive independently on a platform like Substack, YouTube, or something else in a large American city, it’s Denver news anchor Kyle Clark of KUSA 9NEWS&quot;</description>
+    <category>Technology &amp; Digital Media</category>
+  </item>
   <item>
     <title>The New York Times Co...</title>
     <link>https://bsky.app/profile/jayrosen.bsky.social/post/3n43uudqohk2v</link>
@@ -452,15 +460,6 @@
     <pubDate>Mon, 13 Oct 2025 00:00:00 GMT</pubDate>
     <description>A Bluesky post by Jay Rosen from 2025-10-13. Topics: Press &amp; Media Criticism, Technology &amp; Digital Media.</description>
     <category>Press &amp; Media Criticism</category>
-    <category>Technology &amp; Digital Media</category>
-  </item>
-  <item>
-    <title>Did you miss it this week?</title>
-    <link>https://bsky.app/profile/jayrosen.bsky.social/post/3m2wso76r7k2i</link>
-    <guid isPermaLink="true">https://bsky.app/profile/jayrosen.bsky.social/post/3m2wso76r7k2i</guid>
-    <pubDate>Sat, 11 Oct 2025 00:00:00 GMT</pubDate>
-    <description>A Bluesky post by Jay Rosen from 2025-10-11. Topics: Audience &amp; Public Engagement, Technology &amp; Digital Media.</description>
-    <category>Audience &amp; Public Engagement</category>
     <category>Technology &amp; Digital Media</category>
   </item>
   </channel>

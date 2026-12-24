@@ -1,7 +1,28 @@
 {
   "version": "1.1.0",
-  "generated": "2026-12-23T23:34:55.371Z",
+  "generated": "2026-12-24T23:19:14.323Z",
   "records": [
+    {
+      "id": "BSKY-03726",
+      "title": "From what I have seen, this is a true statement: \"If anyone can find out whether...",
+      "author": "Jay Rosen",
+      "date": "2026-12-24",
+      "year": "2026",
+      "era": "Platform Transition & Future Models (2021-Present)",
+      "pub": "Bluesky",
+      "url": "https://bsky.app/profile/jayrosen.bsky.social/post/3n5gh5l6sfs2w",
+      "summary": "Rosen writes on Bluesky: \"From what I have seen, this is a true statement: \"If anyone can find out whether the local TV news format can thrive independently on a platform like Substack, YouTube, or something else in a large American city, it’s Denver news anchor Kyle Clark of KUSA 9NEWS\"",
+      "quote": "From what I have seen, this is a true statement:\n\n\"If anyone can find out whether the local TV news format can thrive independently on a platform like Substack, YouTube, or something else in a large American city, it’s Denver news anchor Kyle Clark of KUSA 9NEWS.\"\n\nwww.niemanlab.org/2026/12/well...",
+      "categories": [
+        "Technology & Digital Media"
+      ],
+      "concepts": [],
+      "tags": [],
+      "verified": true,
+      "needsReview": false,
+      "type": "social",
+      "relatedIds": []
+    },
     {
       "id": "BSKY-03723",
       "title": "I specifically said if Huffington Post couldn't imagine a Trump victory, neither...",
@@ -817258,6 +817279,7 @@
     "From what I have been told, he has strong support in the Times newsroom",
     "From what I have read: 1",
     "From what I have seen, no",
+    "From what I have seen, this is a true statement: \"If anyone can find out whether...",
     "From what I know of that company, that sounds correct",
     "From what has been reported, it was the calls to local stations from viewers...",
     "From what we know, she has not filed suit yet",
