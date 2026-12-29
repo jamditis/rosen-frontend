@@ -1,6 +1,6 @@
 // LoadingQuotes.js - Rotating dissertation quotes during loading
 import { useState, useEffect } from 'react';
-import { html } from '../html.js?v=3.9.18';
+import { html } from '../html.js?v=3.9.19';
 import { BookOpen } from 'lucide-react';
 
 // Curated quotes from the dissertation for the loading screen
