@@ -22,11 +22,10 @@ When a session produces several independent changes, open them as stacked
 pull requests (each branch based on the previous one) so CI does not rerun
 from scratch after every merge.
 
-## A fresh cloud clone is shallow and has LFS pointers
+## A fresh cloud clone is shallow
 
-Before trusting `npm test` in a cloud session, run `git fetch --unshallow`
-and `git lfs pull`. Without them eight provenance, census, and model-asset
-tests fail for reasons that have nothing to do with the change. Node's
+Before trusting `npm test` in a cloud session, run `git fetch --unshallow`.
+Without it provenance and census tests fail for reasons that have nothing to do with the change. Node's
 built-in fetch also ignores HTTPS_PROXY; run model downloads such as
 `npm run build-embeddings` with `NODE_USE_ENV_PROXY=1`.
 
@@ -74,11 +73,6 @@ before merging, because no second automated pass will look at it.
 `record_id_sequence.reserve` advances the high-water mark at once. Build and
 check the whole row (all 38 columns) first, then reserve. If a run stops after
 the reservation, reuse that reserved ID instead of reserving again.
-
-## Never use `git commit -a` in a cloud clone
-
-After `git lfs pull`, the unattributed dissertation PDF shows as modified.
-`commit -a` sweeps it in. Stage paths by name and leave `archived/` out.
 
 ## Try the old PressThink host before Wayback
 

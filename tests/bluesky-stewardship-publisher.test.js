@@ -250,7 +250,6 @@ describe('stewardship workflow boundary', () => {
           < workflow.indexOf('- name: Cache Poetry dependencies'),
         'the token checkout must finish before the in-project Poetry environment is restored',
       );
-      assert.equal((workflow.match(/git lfs pull/g) || []).length, 2);
       // deploy.yml is the only workflow that writes pressthink.org.
       assert.doesNotMatch(workflow, /deploy_full_site|ROSEN_SFTP|verify-live-deploy/);
       assert.doesNotMatch(workflow, /issues: write|continue-on-error/);
@@ -370,14 +369,10 @@ describe('rebasing a stale stewardship checkout', () => {
   it('resets to the new main, clears the first attempt and moves its reports aside', (t) => {
     const fixture = remoteFixture(t);
     const newHead = moveMain(fixture.origin, 'docs/note.md', 'merged\n');
-    const executed = [];
-    rebaseOntoRemoteHead(fixture.work, fixture.paths, fixture.state, {
-      execute: (_root, command, args) => executed.push([command, ...args].join(' ')),
-    });
+    rebaseOntoRemoteHead(fixture.work, fixture.paths, fixture.state);
     assert.equal(gitCommand(fixture.work, ['rev-parse', 'HEAD']), newHead);
     assert.equal(gitCommand(fixture.work, ['status', '--porcelain']), '');
     assert.equal(fs.readFileSync(path.join(fixture.work, 'data/social_posts.csv'), 'utf8'), 'id\nBSKY-00001\n');
-    assert.deepEqual(executed, ['git lfs pull']);
     assert.equal(fixture.state.startCommit, newHead);
     assert.equal(fixture.state.canonicalCommit, newHead);
     assert.equal(fixture.state.releaseVersion, '3.8.37');
@@ -398,9 +393,7 @@ describe('rebasing a stale stewardship checkout', () => {
       const before = gitCommand(fixture.work, ['rev-parse', 'HEAD']);
       moveMain(fixture.origin, file, 'changed\n');
       assert.throws(
-        () => rebaseOntoRemoteHead(fixture.work, fixture.paths, fixture.state, {
-              execute: () => {},
-        }),
+        () => rebaseOntoRemoteHead(fixture.work, fixture.paths, fixture.state),
         (error) => error.errorClass === 'stale_remote_head' && /release tooling/.test(error.message),
       );
       assert.equal(gitCommand(fixture.work, ['rev-parse', 'HEAD']), before);

@@ -121,7 +121,7 @@ test, copy the tracked `data/urls_to_scrape.csv` and
 - Regenerate JSON with `node data/export-archive-data.js` after data changes.
 - If CSV structure changes, update `data/export-archive-data.js` in the same change.
 - Dissertation quotes and attributions in `frontend/components/dissertationData.js` are verified content. Do not modify, paraphrase, or fabricate them.
-- Large dissertation PDFs are managed with Git LFS.
+- Large binaries (dissertation PDFs, semantic search model and runtime) are plain git files. Do not use Git LFS.
 - Treat unusually low yearly record counts as recovery leads. Compare years and
   source coverage, then search source archives and captures before concluding
   that Jay Rosen published less.

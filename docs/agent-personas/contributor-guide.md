@@ -74,7 +74,7 @@ These apply to all contributors regardless of role:
 
 6. **Backend uses Poetry.** Run commands with `poetry run python ...`, not `pip` directly.
 
-7. **Git LFS for PDFs.** Large PDF files in `dissertation/` are managed via Git LFS.
+7. **No Git LFS.** Large binaries, including the PDFs in `dissertation/`, are plain git files.
 
 8. **Don't modify archived code.** The `/archived/` directory is reference only.
 

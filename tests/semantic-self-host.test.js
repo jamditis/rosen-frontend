@@ -1,10 +1,10 @@
 /**
  * Self-hosted semantic encoder asset contract (#860).
  *
- * The large binary files are stored with Git LFS. These tests deliberately
- * read and hash their materialized bytes so CI cannot pass with pointer files.
+ * These tests read and hash the real bytes of the large binary files.
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,16 +56,12 @@ test('semantic asset manifest pins the model and runtime sources', () => {
   assert.equal(manifest.runtime.onnxRuntime.license, 'MIT');
 });
 
-test('every declared asset is materialized and matches its size and SHA-256', () => {
+test('every declared asset matches its size and SHA-256', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.deepEqual(Object.keys(manifest.files).sort(), EXPECTED_FILES);
 
   for (const [relativePath, expected] of Object.entries(manifest.files)) {
     const bytes = fs.readFileSync(path.join(assetRoot, relativePath));
-    assert.ok(
-      !bytes.subarray(0, 64).toString().startsWith('version https://git-lfs.github.com/spec/v1'),
-      `${relativePath} is an LFS pointer instead of materialized bytes`,
-    );
     assert.equal(bytes.length, expected.bytes, `${relativePath} size`);
     assert.equal(
       crypto.createHash('sha256').update(bytes).digest('hex'),
@@ -75,72 +71,14 @@ test('every declared asset is materialized and matches its size and SHA-256', ()
   }
 });
 
-test('large model and WASM assets are tracked through Git LFS and materialized in validation CI', () => {
-  const attributes = fs.readFileSync(path.join(root, '.gitattributes'), 'utf8');
-  assert.match(attributes, /frontend\/vendor\/semantic\/\*\*\/\*\.onnx filter=lfs diff=lfs merge=lfs -text/);
-  assert.match(attributes, /frontend\/vendor\/semantic\/\*\*\/\*\.wasm filter=lfs diff=lfs merge=lfs -text/);
-
-  const workflow = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'frontend-validation.yml'),
-    'utf8',
-  );
-  assert.match(
-    workflow,
-    /git lfs pull --include="frontend\/vendor\/semantic\/v1\/\*\*"/,
-    'validation must materialize the current semantic binaries before hashing them',
-  );
-  assert.ok(
-    workflow.indexOf('git lfs pull --include=') < workflow.indexOf('Run complete Node test suite'),
-    'LFS materialization must precede the checksum tests',
-  );
+test('no tracked file uses Git LFS', () => {
+  const git = (args, input) => execFileSync('git', args, { cwd: root, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
+  const filters = git(['check-attr', '-z', '--stdin', 'filter'], git(['ls-files', '-z'])).split('\0');
+  const lfsFiles = filters.filter((_, index) => filters[index + 2] === 'lfs' && filters[index + 1] === 'filter');
+  assert.deepEqual(lfsFiles, [], 'every clone and CI run would use the LFS download quota');
 });
 
-test('data-writing workflows materialize semantic binaries after their final checkout', () => {
-  const pipelines = [
-    {
-      filename: 'submit-record.yml',
-      checkout: '- name: Checkout current main with write token',
-      consumer: '- name: Process submission',
-    },
-    {
-      filename: 'submit-prototype.yml',
-      checkout: '- name: Checkout current main with write token',
-      consumer: '- name: Process submission',
-    },
-    {
-      filename: 'maintenance.yml',
-      checkout: '- name: Checkout main',
-      consumer: '- name: Run maintenance job',
-      condition: "if: ${{ inputs.job == 'sync_to_archive' }}",
-    },
-  ];
-
-  for (const { filename, checkout, consumer, condition } of pipelines) {
-    const workflow = workflowSource(filename);
-    const checkoutIndex = workflow.indexOf(checkout);
-    const materializeIndex = workflow.indexOf('- name: Materialize semantic search binaries');
-    const consumerIndex = workflow.indexOf(consumer);
-
-    assert.notEqual(checkoutIndex, -1, `${filename} must keep its final checkout`);
-    assert.notEqual(materializeIndex, -1, `${filename} must materialize semantic binaries`);
-    assert.notEqual(consumerIndex, -1, `${filename} must keep its data writer`);
-    assert.ok(
-      checkoutIndex < materializeIndex && materializeIndex < consumerIndex,
-      `${filename} must materialize LFS binaries after checkout and before its test-running writer`,
-    );
-    assert.match(
-      workflow.slice(materializeIndex, consumerIndex),
-      /run: git lfs pull --include="frontend\/vendor\/semantic\/v1\/\*\*"/,
-      `${filename} must materialize the scoped current semantic assets`,
-    );
-    if (condition) {
-      assert.ok(
-        workflow.slice(materializeIndex, consumerIndex).includes(condition),
-        `${filename} must limit LFS materialization to sync_to_archive`,
-      );
-    }
-  }
-
+test('data-writing scripts run the complete test suite', () => {
   const submissionWriter = fs.readFileSync(
     path.join(root, 'backend', 'scripts', 'process_submission.py'),
     'utf8',

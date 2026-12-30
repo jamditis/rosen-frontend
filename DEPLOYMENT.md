@@ -100,7 +100,7 @@ data/                               # Published archive data and shared taxonomy
 dissertation/                       # Dissertation tools
   index.html                        # Landing page
   reader/                           # Full text reader
-    THE_IMPOSSIBLE_PRESS_NYU_ROSEN-JAY-1986.pdf  # Original dissertation PDF (Git LFS; checkout must materialize it)
+    THE_IMPOSSIBLE_PRESS_NYU_ROSEN-JAY-1986.pdf  # Original dissertation PDF
   foreword/                         # Foreword page
   network-effect/                   # Network film analysis
 
@@ -121,12 +121,10 @@ tools/                              # Deployed standalone tools
 ADDING-RECORDS.md                   # Instructions for adding new records
 ```
 
-The dissertation PDF and semantic `.onnx` and `.wasm` binaries are stored
-through Git LFS. The Actions deploy checkout materializes the current tree
-before upload. Before a manual FTP deploy, run
-`git lfs pull --include="dissertation/reader/*.pdf,frontend/vendor/semantic/v1/**"`.
-Confirm the reader PDF is 18,500,765 bytes and run
-`node --test tests/semantic-self-host.test.js`; never upload LFS pointer files.
+The dissertation PDF and semantic `.onnx` and `.wasm` binaries are plain git
+files, so every checkout contains them. Before a manual FTP deploy, run
+`node --test tests/dissertation-pdf-deploy.test.js tests/semantic-self-host.test.js`
+to check their bytes.
 
 The full-site deploy uploads every standalone `index.html` under its deployed
 directories only after all walked assets and the shared data manifest. This
@@ -175,8 +173,7 @@ For an authorized full-site PressThink release:
    repository: Run CI on GitHub-hosted runners and reserve fleet CI for private
    repositories.
 2. Dispatch the existing workflow. It joins the release queue, refreshes
-   `main`, materializes current Git LFS files, runs checks, uploads through
-   FTPS, and verifies the public site:
+   `main`, runs checks, uploads through FTPS, and verifies the public site:
 
    ```sh
    gh workflow run deploy.yml --repo jamditis/rosen-frontend --ref main -f dry_run=false

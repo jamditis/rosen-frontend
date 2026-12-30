@@ -290,8 +290,7 @@ commits inputs, generates and commits the census, then runs the full suite befor
 any push. A failed check leaves remote main and production unchanged.
 
 Submission and publication retries use the existing full-site deployer, including
-its embedding-pair rollback. The runner materializes current-tree LFS binaries
-and PDFs before transfer. Final sheet `live` status requires public byte
+its embedding-pair rollback. Final sheet `live` status requires public byte
 verification. Prototype mode skips transfer. Sheet maintenance still opens a
 review PR; deploy it through `deploy.yml` only after its approved merge.
 
