@@ -19,7 +19,7 @@ for (const probe of probes) {
 const receipt = JSON.parse(await readFile(path.join(recovery, 'media-receipt.json')));
 const mediaPath = path.join(recovery, receipt.path);
 const bytes = await readFile(mediaPath);
-if (bytes.length !== receipt.bytes || sha256(bytes) !== receipt.sha256) throw new Error('Audio fixity mismatch (use git lfs pull if this is a pointer)');
+if (bytes.length !== receipt.bytes || sha256(bytes) !== receipt.sha256) throw new Error('Audio fixity mismatch');
 const archivedPage = await readFile(path.join(recovery, receipt.episodeMetadataSource), 'utf8');
 const marker = 'window.__PRELOADED_STATE__ =';
 const jsonStart = archivedPage.indexOf(marker) + marker.length;

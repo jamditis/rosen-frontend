@@ -66,7 +66,7 @@ Production currently uses certificate-verified explicit FTPS on port 21. The pro
 
 Deployments that change existing semantic-recall artifact pairs require the approved rollback directory, configured by `ROSEN_SFTP_TRANSACTION_PATH`, outside the public archive root and inaccessible over HTTP. The current FTPS arrangement uses `.rosen-archive-transactions`. This provides targeted recovery for those paired artifacts; it does not make publication of the entire website atomic. First publication and byte-identical redeploys do not require that pair rollback storage. Confirm the server’s protection before relying on it.
 
-Use the explicit deployment allowlist in [DEPLOYMENT.md](../DEPLOYMENT.md). Materialize the current Git LFS assets, including the dissertation PDF and semantic model/runtime files. Publish dependencies before the entry pages, service worker, and version markers. Never upload the whole checkout: working CSVs, private captures, credentials, backups, and operational files do not belong on the public server.
+Use the explicit deployment allowlist in [DEPLOYMENT.md](../DEPLOYMENT.md). Include the dissertation PDF and semantic model/runtime files. Publish dependencies before the entry pages, service worker, and version markers. Never upload the whole checkout: working CSVs, private captures, credentials, backups, and operational files do not belong on the public server.
 
 GitHub Pages and PressThink are separate destinations. Publishing one does not prove the other is current. If the interface shows an older count or version while live data files match the tested release, investigate browser and service-worker freshness before declaring the transfer broken.
 
@@ -95,12 +95,12 @@ Keep the entire resulting bag together, including its payload, manifests, and me
 
 That bag covers an explicit set of archive data files. A full handoff also needs:
 
-- Repository history and the required Git LFS objects, plus the code and documentation needed to interpret and regenerate the catalog.
+- Repository history and the Git LFS objects that older commits need, plus the code and documentation needed to interpret and regenerate the catalog.
 - Original source files and approved captures, preservation manifests, journals, checksums, and copy-location records.
 - The master Sheet, queue state, Apps Script source and configuration, installed-trigger inventory, and account recovery arrangements.
 - Hosting configuration, redirects, approved directory layout, and a secure credential inventory with owners and recovery instructions.
 
-A downloaded repository ZIP is not proof that LFS content, Git history, or any of those external services has been retained. Do not place secrets inside a public backup bundle.
+A downloaded repository ZIP is not proof that Git history, the LFS objects of older commits, or any of those external services has been retained. Do not place secrets inside a public backup bundle.
 
 ## 8. Recover in an isolated copy first
 
@@ -112,7 +112,7 @@ For a baseline restoration, keep the original bag untouched, verify a working co
 npm run baseline:verify -- /path/to/bag --restore-root /path/to/checkout
 ```
 
-The restore root is the checkout, not its data directory. Materialize the required LFS files, install dependencies from the lockfile, and run the documented tests. Open the isolated site and check search, records, stable links, the dissertation, and relevant browsing tools. Reconcile external Sheet state separately; restoring catalog files does not rewind those services.
+The restore root is the checkout, not its data directory. Install dependencies from the lockfile, and run the documented tests. Open the isolated site and check search, records, stable links, the dissertation, and relevant browsing tools. Reconcile external Sheet state separately; restoring catalog files does not rewind those services.
 
 If a deployment transfer failed, the new records are still on main. After fixing the cause, dispatch `deploy.yml` again to test and transfer that head and verify live files. Do not append the same batch manually.
 
@@ -131,7 +131,7 @@ For a new host, prepare and test a separate copy before changing DNS or the publ
 Complete the handoff only when the receiving team can independently:
 
 1. Access every required account and identify its primary owner, backup, recovery route, renewal obligations, and alert recipient.
-2. Find and verify independent backups, including LFS and separately held source evidence.
+2. Find and verify independent backups, including the LFS objects of older commits and separately held source evidence.
 3. Restore an isolated copy, pass its integrity checks, and demonstrate the main reader tasks.
 4. Run an appropriate dry run, explain held or rejected records, and recognize which actions publish automatically.
 5. Complete an authorized tested release and verify the public result.

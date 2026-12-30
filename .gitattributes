@@ -1,7 +1,7 @@
-# Git LFS tracking for large dissertation PDF files, including reader assets.
-dissertation/**/*.pdf filter=lfs diff=lfs merge=lfs -text
-frontend/vendor/semantic/**/*.onnx filter=lfs diff=lfs merge=lfs -text
-frontend/vendor/semantic/**/*.wasm filter=lfs diff=lfs merge=lfs -text
+# Large binaries are plain git files. Never change their bytes.
+*.pdf binary
+*.onnx binary
+*.wasm binary
 
 # Force LF line endings for the OKF/wiki knowledge bundle and its generated
 # artifacts. The OKF tooling parses frontmatter with `lines[0] === '---'` and

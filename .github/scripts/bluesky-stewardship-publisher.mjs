@@ -368,7 +368,7 @@ function assertRemoteHeadUnchanged(root, startCommit, gitCommand = git) {
 // installed dependencies against the new head. If main changed any of them, the
 // retry would test something other than what a fresh run would, so it is
 // refused. Keep the module paths in step with this file's local imports.
-export const RETRY_UNSAFE_PATH = /^(?:package(?:-lock)?\.json$|backend\/(?:poetry\.lock|pyproject\.toml)$|\.gitattributes$|\.lfsconfig$|\.github\/|scripts\/bump-version\.mjs$)/;
+export const RETRY_UNSAFE_PATH = /^(?:package(?:-lock)?\.json$|backend\/(?:poetry\.lock|pyproject\.toml)$|\.gitattributes$|\.github\/|scripts\/bump-version\.mjs$)/;
 
 function moveAside(file) {
   if (!fs.existsSync(file)) return;
@@ -382,7 +382,6 @@ function moveAside(file) {
  * whole candidate can be captured, built and tested again from that head.
  */
 export function rebaseOntoRemoteHead(root, paths, state, {
-  execute = run,
   gitCommand = git,
 } = {}) {
   const refuse = (message) => {
@@ -408,7 +407,6 @@ export function rebaseOntoRemoteHead(root, paths, state, {
   console.log(`origin/main moved to ${newHead}; rebuilding the candidate there once.`);
   gitCommand(root, ['reset', '--hard', newHead]);
   gitCommand(root, ['clean', '-fd']);
-  execute(root, 'git', ['lfs', 'pull']);
   if (gitCommand(root, ['status', '--porcelain'])) {
     throw refuse('the checkout is not clean after moving to the new origin/main');
   }

@@ -1,10 +1,9 @@
 /**
  * Dissertation PDF deployment guard (issue #609).
  *
- * The reader linked to a PDF that existed only as an archived Git LFS object.
- * A clean full-site checkout therefore shipped the reader without its download,
+ * The reader linked to a PDF that a clean full-site checkout did not contain,
  * leaving both "Download PDF" links as production 404s. Keep the reader links,
- * materialized asset, LFS tracking, and deploy checkout aligned.
+ * the PDF, and the deploy inventory aligned.
  */
 
 import { describe, it } from 'node:test';
@@ -55,44 +54,9 @@ describe('dissertation reader PDF deployment (issue #609)', () => {
     const pdf = path.join(rootDir, PDF_REL);
     assert.ok(fs.existsSync(pdf), `${PDF_REL} must exist in a clean checkout`);
     const bytes = fs.readFileSync(pdf);
-    if (bytes.subarray(0, 5).toString('ascii') === '%PDF-') {
-      assert.equal(bytes.length, PDF_SIZE);
-      assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), PDF_SHA256,
-        `${PDF_REL} must match the curated dissertation source PDF`);
-    } else {
-      assert.equal(
-        bytes.toString('utf8'),
-        'version https://git-lfs.github.com/spec/v1\n' +
-          `oid sha256:${PDF_SHA256}\n` +
-          `size ${PDF_SIZE}\n`,
-        `${PDF_REL} must be either the curated PDF or its exact Git LFS pointer`,
-      );
-    }
-  });
-
-  it('tracks the reader PDF through Git LFS', () => {
-    const attr = execFileSync(
-      'git', ['check-attr', 'filter', '--', PDF_REL],
-      { cwd: rootDir, encoding: 'utf8' },
-    );
-    assert.match(attr, /:\s*filter:\s*lfs\s*$/,
-      `${PDF_REL} must use the lfs filter so the 18.5 MB binary does not enter Git history`);
-  });
-
-  it('materializes LFS assets in the full-site deploy checkout', () => {
-    const workflow = fs.readFileSync(
-      path.join(rootDir, '.github/workflows/deploy.yml'), 'utf8');
-    const checkout = workflow.match(
-      /- name: Checkout main[\s\S]*?(?=\n\s+- name:|$)/,
-    )?.[0];
-    assert.ok(checkout, 'deploy workflow must have a named main checkout step');
-    const deployIndex = workflow.indexOf('- name: Deploy');
-    const lfsPullIndex = workflow.search(/^\s+git lfs pull\s*$/m);
-    assert.ok(lfsPullIndex !== -1, 'deploy must materialize current-tree LFS objects');
-    assert.ok(
-      deployIndex !== -1 && lfsPullIndex < deployIndex,
-      'current-tree LFS objects must exist before collect_local_files runs',
-    );
+    assert.equal(bytes.length, PDF_SIZE);
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), PDF_SHA256,
+      `${PDF_REL} must match the curated dissertation source PDF`);
   });
 
   it('includes the reader PDF in the full-site upload inventory', () => {

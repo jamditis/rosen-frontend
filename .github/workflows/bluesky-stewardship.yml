@@ -29,7 +29,6 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          lfs: false
 
       - name: Set up Node 22
         uses: actions/setup-node@v6
@@ -47,7 +46,6 @@ jobs:
         run: |
           git fetch origin main
           git checkout --detach origin/main
-          git lfs pull
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3.13
@@ -81,10 +79,6 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           ref: ${{ steps.refresh.outputs.sha }}
           fetch-depth: 0
-          lfs: false
-
-      - name: Materialize tested LFS objects
-        run: git lfs pull
 
       - name: Cache Poetry dependencies
         uses: actions/cache@v5

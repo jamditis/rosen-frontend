@@ -423,7 +423,7 @@ Supports: Articles, Videos, Twitter/X, Tumblr, Newspaper Clippings (PDF OCR).
 6. **Standalone pages go in `/dissertation/` or `/features/`.** Each gets its own subdirectory with an `index.html`.
 7. **Keep data regeneration working.** If you modify CSV structure, update `data/export-archive-data.js` to match.
 8. **Backend uses Poetry.** Not pip directly. Run commands with `poetry run python ...`.
-9. **Git LFS for PDFs.** Large PDF files in `dissertation/` are managed via Git LFS.
+9. **No Git LFS.** Large binaries, including the PDFs in `dissertation/`, are plain git files.
 10. **Don't modify archived code.** `/archived/` is reference only.
 11. **Sentence case everywhere.** Never use Title Case in UI text, comments, or documentation.
 12. **Skip `do-not-automate` issues.** Issues labeled `do-not-automate` are tracked for human visibility only. Enumerate candidate work with `gh issue list --search 'is:open -label:"do-not-automate"'` so they never enter selection. Never select, work on, or open a pull request against one, and never change its state; stop if you have already opened one (each also carries a "DO NOT AUTOMATE" banner).

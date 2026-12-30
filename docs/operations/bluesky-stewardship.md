@@ -66,7 +66,7 @@ a moved main branch. When main moves before the push, it fetches the new head,
 resets the checkout to it, captures the sources again, and reruns every build and
 test gate once before pushing. It skips that retry, and the run fails as
 `stale_remote_head`, when main moves a second time or the new commits change the
-package manifests or lockfiles, the LFS settings, anything under `.github/`, or
+package manifests or lockfiles, `.gitattributes`, anything under `.github/`, or
 `scripts/bump-version.mjs`.
 
 The workflow does not transfer files to pressthink.org. GitHub Pages updates on

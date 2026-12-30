@@ -1,6 +1,6 @@
 # Salon offline preservation
 
-**Recovery update:** The original eight-item package below is now supplemented by [three more verified interviews and the recovered Berkeleyside recording](recovery/README.md): 11 article PDFs and 11 self-contained HTML copies total. Run `node preservation/salon/verify-recovery.mjs` to check both batches and the audio. The 53 MB MP3 uses Git LFS; run `git lfs pull` when cloning.
+**Recovery update:** The original eight-item package below is now supplemented by [three more verified interviews and the recovered Berkeleyside recording](recovery/README.md): 11 article PDFs and 11 self-contained HTML copies total. Run `node preservation/salon/verify-recovery.mjs` to check both batches and the audio. The 53 MB MP3 is a plain git file.
 
 Captured and verified on November 7, 2026 (UTC), after Salon's [November 5 farewell](https://www.salon.com/2026/11/05/goodbye-from-salon/).
 

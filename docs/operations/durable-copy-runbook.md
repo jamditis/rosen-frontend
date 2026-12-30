@@ -243,4 +243,3 @@ Fixity outcomes are `match` or `mismatch` (`preservation/preservation-manifest.s
 | veraPDF fails on the whole batch | Treat it as a template or renderer bug. Fix it once, re-render the batch, and keep the failed outputs in `quarantine/`. |
 | Media blocked (403 or login) | Record a `capture-attempt` with the exact request. Keep the transcript. Try again only through #714 Wayback or the publisher's enclosure. Never use cookies. |
 | Rights complaint about a stored copy | Keep the copy private. Record a `rights-decision` with `hold`. Never delete without Joe. Deletion is a curator decision recorded in the manifest. |
-| LFS pointer instead of bytes | Run `git lfs pull`. The checksum rejects pointers, as Salon's verifier does (`preservation/salon/recovery/README.md:25`). |

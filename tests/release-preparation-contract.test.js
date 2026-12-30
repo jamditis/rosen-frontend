@@ -18,7 +18,7 @@ test('real preparation CLI and publisher preserve reports, versions and final Gi
   const bin = path.join(temporary, 'bin');
   fs.mkdirSync(runtime);
   fs.mkdirSync(bin);
-  const env = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', RUNNER_TEMP: runtime,
+  const env = { ...process.env, RUNNER_TEMP: runtime,
     PATH: bin + path.delimiter + process.env.PATH,
     ROSEN_RELEASE_CONTRACT_LOG: path.join(temporary, 'commands.jsonl') };
   // Descendant test runners must start outside the parent Node test context.
