@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import { html } from '../html.js?v=3.9.20';
-import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.9.20';
+import { html } from '../html.js?v=3.9.21';
+import { acquireBodyScrollLock } from '../services/bodyScrollLock.js?v=3.9.21';
 
 const SemanticSearchHelpDialog = ({
   isOpen,

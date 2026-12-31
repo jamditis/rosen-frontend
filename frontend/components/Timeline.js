@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { html } from '../html.js?v=3.9.20';
-import { buildTimelineModel } from '../utils/timelineData.js?v=3.9.20';
+import { html } from '../html.js?v=3.9.21';
+import { buildTimelineModel } from '../utils/timelineData.js?v=3.9.21';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const Timeline = ({ records, selectedYear, onSelectYear }) => {

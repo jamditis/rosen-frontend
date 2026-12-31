@@ -1,5 +1,5 @@
 const DEFAULT_WORKER_URL = new URL(
-  './embeddings-worker.js?v=3.9.20',
+  './embeddings-worker.js?v=3.9.21',
   import.meta.url,
 );
 
