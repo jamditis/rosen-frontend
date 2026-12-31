@@ -4,7 +4,7 @@
     "compatibility": "additive changes within version 1; semantic changes require a new major version"
   },
   "input": {
-    "commit": "0c5618c4f0e9c369f7168c2a24bd20f63fbc26d4",
+    "commit": "a9724a5cbebab16c1b8af57873e27f32f9c226ff",
     "dirty": false,
     "schema_version": "stewardship-census/1.0.0",
     "files": [
@@ -14,7 +14,7 @@
       },
       {
         "path": "data/social_posts.csv",
-        "sha256": "e3672d3167451b06eddd7747aaa8110b1f11e5ee4cc6aa5771a60cfdb77644fd"
+        "sha256": "3c2099de5889a2becc03df4c85cd28a862557561f4e889b818224c5e101e354d"
       },
       {
         "path": "data/extracted_entities.csv",
@@ -26,19 +26,19 @@
       },
       {
         "path": "data/archive-data.json",
-        "sha256": "bca40b507ba369c64b20efed4a6a25186243b9e1dea071adee705bc9dd8b9dc5"
+        "sha256": "5e39a655a4a5d498007dfd34d7f769850bb87efa863abfb0ea382816c6042a69"
       },
       {
         "path": "data/archive-core.json",
-        "sha256": "15fee36fbe57decc4bb65e5311f1f55b9f9cb3a1f9ce37104bbb44bc39a78a95"
+        "sha256": "2f33cb49770fe8003a57591d77e829c4ad71a1c8b42cb9e88361c29f11a5bd1b"
       },
       {
         "path": "data/archive-details.json",
-        "sha256": "1f6551b9b1460dd0503332b3df3b95a2b606d4f7616e80e796f65de12bfc8464"
+        "sha256": "8747afd01ddc4aeddc029b7343ef6123e44eba18c75fb405c2d7abe041c249f3"
       },
       {
         "path": "data/archive-entities.json",
-        "sha256": "f57fd5cc65c67c1f097da3ab0da59656dfd600dc02dac9767544f5bb25b630dc"
+        "sha256": "85f878c79dcc2290534425a1969d31595f38190d66d915253b80747b5e5d90a5"
       },
       {
         "path": "data/authored-excerpts.csv",
@@ -48,7 +48,7 @@
   },
   "records": {
     "source": {
-      "total": 31490,
+      "total": 31491,
       "curated": {
         "total": 1218,
         "by_record_type": {
@@ -69,18 +69,18 @@
         }
       },
       "social": {
-        "total": 30272,
+        "total": 30273,
         "by_platform": {
-          "Bluesky": 3642,
+          "Bluesky": 3643,
           "Mastodon": 516,
           "Twitter/X": 26114
         },
         "by_record_type": {
-          "Social Media Post": 30272
+          "Social Media Post": 30273
         },
         "verification": {
           "verified": 29894,
-          "unverified": 378,
+          "unverified": 379,
           "blank": 0
         }
       }
@@ -149,14 +149,14 @@
         "filtered": 0
       },
       "social": {
-        "source": 30272,
+        "source": 30273,
         "published": 25835,
-        "filtered": 4437
+        "filtered": 4438
       }
     },
     "filtered": {
       "classification": "first_match",
-      "total": 4437,
+      "total": 4438,
       "reasons": [
         {
           "id": "curated_unverified",
@@ -4386,7 +4386,7 @@
           "label": "Explicitly unverified",
           "source": "social",
           "order": 5,
-          "count": 278,
+          "count": 279,
           "record_ids": [
             "BSKY-03335",
             "BSKY-03340",
@@ -4665,7 +4665,8 @@
             "BSKY-03735",
             "BSKY-03736",
             "BSKY-03737",
-            "BSKY-03738"
+            "BSKY-03738",
+            "BSKY-03739"
           ]
         },
         {
@@ -4740,39 +4741,39 @@
     },
     "social_source": {
       "url": {
-        "total": 30272,
-        "present": 30234,
+        "total": 30273,
+        "present": 30235,
         "missing": 38
       },
       "raw_text": {
-        "total": 30272,
-        "present": 30267,
+        "total": 30273,
+        "present": 30268,
         "missing": 5
       },
       "summary": {
-        "total": 30272,
+        "total": 30273,
         "present": 65,
-        "missing": 30207
+        "missing": 30208
       },
       "tags": {
-        "total": 30272,
+        "total": 30273,
         "present": 20217,
-        "missing": 10055
+        "missing": 10056
       },
       "concepts": {
-        "total": 30272,
+        "total": 30273,
         "present": 499,
-        "missing": 29773
+        "missing": 29774
       },
       "quote": {
-        "total": 30272,
-        "present": 25864,
+        "total": 30273,
+        "present": 25865,
         "missing": 4408
       },
       "related_ids": {
-        "total": 30272,
+        "total": 30273,
         "present": 8072,
-        "missing": 22200
+        "missing": 22201
       }
     },
     "runtime": {
@@ -4897,7 +4898,7 @@
       },
       "social": {
         "source": {
-          "rows": 30272,
+          "rows": 30273,
           "rows_with_relationship_assertions": 12,
           "relationship_assertions": 12,
           "rows_with_entity_links": 12,
@@ -4914,7 +4915,7 @@
       "social_by_platform": {
         "Bluesky": {
           "source": {
-            "rows": 3642,
+            "rows": 3643,
             "rows_with_relationship_assertions": 10,
             "relationship_assertions": 10,
             "rows_with_entity_links": 10,
@@ -5038,10 +5039,10 @@
   },
   "urls": {
     "source": {
-      "total_rows": 31490,
+      "total_rows": 31491,
       "missing": 38,
-      "external_values": 31452,
-      "unique_external_urls": 31442,
+      "external_values": 31453,
+      "unique_external_urls": 31443,
       "duplicate_external_values": 10,
       "internal_values": 0,
       "malformed_values": 0,
@@ -5061,7 +5062,7 @@
         "berks.psu.edu": 1,
         "blog.bleacherreport.com": 1,
         "bonn-institute.org": 1,
-        "bsky.app": 3604,
+        "bsky.app": 3605,
         "buzzmachine.com": 1,
         "bylinesupplement.com": 1,
         "cascadiadaily.com": 1,
@@ -25749,8 +25750,8 @@
       {
         "metric": "social_source",
         "baseline": 29747,
-        "current": 30272,
-        "delta": 525
+        "current": 30273,
+        "delta": 526
       },
       {
         "metric": "published_curated_source",
